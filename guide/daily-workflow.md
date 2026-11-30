@@ -1,37 +1,37 @@
 # Daily workflow: `genera`
 
-`genera` makes **four videos of four different formats** and schedules them on YouTube and TikTok at the best hours. It is the normal way to publish.
+`genera` makes **six videos of six different formats** and schedules the **whole week** on YouTube and TikTok: **2 videos a day on Tuesday, Thursday and Saturday**. It is the normal way to publish.
 In a chat with Claude Code the word `genera` (or `/genera`) runs the whole flow without questions: the operator has authorized publishing.
 The steps the assistant follows are in `.claude/commands/genera.md`; this page explains what each step does and how to do it by hand.
 
 ## 1. Plan
 
 ```bash
-PYTHONPATH=. .venv/bin/python scripts/genera_batch.py --plan                   # tomorrow
-PYTHONPATH=. .venv/bin/python scripts/genera_batch.py --plan --date 2026-11-17 # a given UTC date (use today's date to publish today)
+PYTHONPATH=. .venv/bin/python scripts/genera_batch.py --plan                   # the next 3 posting days from tomorrow
+PYTHONPATH=. .venv/bin/python scripts/genera_batch.py --plan --date 2026-12-01 # start from a given UTC date (the first 3 Tue/Thu/Sat on or after it)
 ```
 
-The plan shows four rows: hour in UTC and Madrid, format and why it was chosen.
+The plan shows six rows: day, hour in UTC and Madrid, format and why it was chosen. The week is the first three posting days (Tue, Thu, Sat) on or after the start date, so run on Monday for Tue-Sat of that week; on a Wednesday it gives Thu, Sat and next Tue.
 
 **How formats are chosen** (see [Analytics](analytics.md)): the two best proven formats (score = 60 % average percentage viewed + 40 % engaged views, with at least 100 views),
-one exploration (the format with the fewest published videos) and one weighted draw (`FORMAT_WEIGHTS`). `easter` is never picked (it needs game footage) and `news` is never drawn.
-With no analytics available the four are weighted draws. Pass `--avoid fix,top5` to leave out the formats of the previous day.
+one exploration (the format with the fewest published videos) and weighted draws (`FORMAT_WEIGHTS`) for the rest. `easter` is never picked (it needs game footage) and `news` is never drawn.
+With no analytics available all six are weighted draws. Pass `--avoid fix,top5` to leave out the formats of the previous day.
 
-**How hours are chosen:** the default slots are 13:00, 16:00, 19:00 and 22:00 UTC (8-9 am, noon, 3 pm and 6 pm in New York; 14:00, 17:00, 20:00 and 23:00 in Madrid, which is UTC+1).
-`data/batches/log.json` remembers the slot of every scheduled video; once two or more slots have at least two videos with views, slots are ranked by average views.
-The best formats get the best slots.
+**How hours are chosen:** each day has 2 slots. Until there is data they are 13:00 and 19:00 UTC (8-9 am and 3 pm in New York; 14:00 and 20:00 in Madrid, which is UTC+1).
+`data/batches/log.json` remembers the slot of every scheduled video; once two or more slots have at least two videos with views, slots are ranked by average views and the best 2 are used.
+The 3 best formats take the best slot, one on each day; the other 3 take the second slot.
 
 ## 2. Produce and schedule on YouTube
 
 ```bash
-PYTHONPATH=. .venv/bin/python scripts/genera_batch.py --date 2026-11-17 > /tmp/genera.log 2>&1
+PYTHONPATH=. .venv/bin/python scripts/genera_batch.py --date 2026-12-01 > /tmp/genera.log 2>&1
 ```
 
-It takes ten to twenty minutes and nothing needs watching. For every slot it renders the video with the normal pipeline (export only), uploads it to YouTube as **private with `publishAt`**
+It takes 15 to 30 minutes and nothing needs watching. For every slot it renders the video with the normal pipeline (export only), uploads it to YouTube as **private with `publishAt`**
 (YouTube publishes it at that time), sets the cover as the thumbnail, makes a copy under 10 MB for TikTok, and appends the entry to `data/batches/latest.json`:
 title, TikTok caption, hashtags, TikTok copy, cover, slot and YouTube id. The manifest is saved after every video, so a crash loses nothing.
 
-Options: `--seed`, `--avoid`, `--out FILE` (manifest path), `--topics FILE` (see below), `--public-first` (the first video of the plan, whose slot has already passed, is uploaded public right away instead of scheduled; its TikTok copy is published with "Ahora").
+Options: `--count 1-6` (fewer videos fill the days in order), `--seed`, `--avoid`, `--out FILE` (manifest path), `--topics FILE` (see below), `--public-first` (the first video of the plan, whose slot has already passed, is uploaded public right away instead of scheduled; its TikTok copy is published with "Ahora").
 
 ### When a slot fails
 
@@ -43,7 +43,7 @@ If a slot is still lost (`FAILED (nothing uploaded for this slot)`), fill the ga
 
 ```json
 [
-  {"format": "evolution", "why": "retry", "slot": "13:00"},
+  {"format": "evolution", "why": "retry", "date": "2026-12-03", "slot": "13:00"},
   {"format": "top5", "why": "hand-written script", "slot": "16:00", "script": "data/scripts/sample_top5.json"},
   {"format": "decode", "topic": "What does RTX 5070 Ti mean", "source": "data/topic_facts/rtx.txt", "slot": "22:00"}
 ]
@@ -53,9 +53,9 @@ If a slot is still lost (`FAILED (nothing uploaded for this slot)`), fill the ga
 PYTHONPATH=. .venv/bin/python scripts/genera_batch.py --date 2026-11-17 --topics /tmp/retry.json --out data/batches/retry.json
 ```
 
-Each entry takes `format` (use `classic` for the explainer), optionally `slot` (UTC `HH:MM`), `topic` and `source` (a text file the script must be grounded on), or `script`
+Each entry takes `format` (use `classic` for the explainer), optionally `date` (`YYYY-MM-DD`) and `slot` (UTC `HH:MM`), which pin the entry's day and hour (days and slots are otherwise assigned in file order), `topic` and `source` (a text file the script must be grounded on), or `script`
 (a hand-written `MotionProject` JSON, checked by the same validator). Formats that rarely fail: evolution, versus, myth, whatif, hardware, decode, fix.
-YouTube can also refuse uploads for a daily limit (`uploadLimitExceeded`); `scripts/retry_youtube_uploads.py <manifest>` sends the missing ones again a day later.
+YouTube can also refuse uploads for a daily limit of about 6 per rolling 24 h (`uploadLimitExceeded`): a full week of 6 uses all of it, so do not upload anything else the same day; `scripts/retry_youtube_uploads.py <manifest>` sends the missing ones again a day later.
 
 ## 3. Verify YouTube
 
@@ -65,7 +65,7 @@ Every video must be `private` with the right `publishAt`:
 PYTHONPATH=. .venv/bin/python - <<'EOF'
 from services.youtube import youtube_service
 y = youtube_service.get_authenticated_client()
-for v in y.videos().list(part="status,snippet", id="ID1,ID2,ID3,ID4").execute()["items"]:
+for v in y.videos().list(part="status,snippet", id="ID1,ID2,ID3,ID4,ID5,ID6").execute()["items"]:
     print(v["id"], v["status"]["privacyStatus"], v["status"].get("publishAt"), v["snippet"]["title"][:50])
 EOF
 ```
@@ -74,11 +74,11 @@ EOF
 
 TikTok has no API access here, so the assistant drives TikTok Studio in the browser with Claude in Chrome, one entry of `data/batches/latest.json` at a time:
 upload `tiktok_copy`, write `caption`, pick every hashtag from the dropdown, upload `cover`, choose "Programación" and the hour, press "Programar".
-The exact clicks and the traps are in [Publishing](publishing.md#tiktok-studio-step-by-step). Finally check `tiktokstudio/content`: all four must appear with their hour.
+The exact clicks and the traps are in [Publishing](publishing.md#tiktok-studio-step-by-step). Finally check `tiktokstudio/content`: all six must appear with their day and hour.
 
 ## 5. Report
 
-A table with video, format, Madrid hour and YouTube link, and a note of anything that could not be checked. If another video is already scheduled for the same hour, move the new one.
+A table with video, format, day, Madrid hour and YouTube link, and a note of anything that could not be checked. If another video is already scheduled for the same hour, move the new one.
 
 ## Fixed rules
 

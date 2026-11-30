@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""The `genera` command: 4 Motion videos picked from the channel's own numbers, rendered, and scheduled for TOMORROW at the best hours.
+"""The `genera` command: 6 Motion videos picked from the channel's own numbers, rendered, and scheduled for the WHOLE WEEK:
+2 videos a day on Tuesday, Thursday and Saturday, at the best 2 hours.
 
-  python scripts/genera_batch.py --plan            # only show the plan (formats, hours, why) and stop
-  python scripts/genera_batch.py                   # plan + render 4 + schedule them on YouTube + prepare the TikTok copies
-  python scripts/genera_batch.py --date 2026-11-12 # another day (UTC date)
+  python scripts/genera_batch.py --plan            # only show the plan (days, formats, hours, why) and stop
+  python scripts/genera_batch.py                   # plan + render 6 + schedule them on YouTube + prepare the TikTok copies
+  python scripts/genera_batch.py --date 2026-12-01 # start looking for posting days from another UTC date (default: tomorrow)
 
 What it does
  1. Formats: scores every format with the YouTube Analytics numbers (average % viewed 60 %, engaged views 40 %, views-weighted, joined with
-    shorts_history); formats with no data yet count as "unknown" and keep their FORMAT_WEIGHTS prior. The batch is 4 DIFFERENT formats:
-    the 2 best proven ones, 1 exploration (the format with the fewest published videos) and 1 weighted draw. No data at all = weighted draws.
- 2. Hours (UTC): data/batches/log.json remembers the slot of every scheduled video; once a slot has 2+ videos with views, slots are ranked by average views.
-    Until then the default slots below are used (English-speaking tech/gaming audience: US morning/lunch/evening and EU evening).
+    shorts_history); formats with no data yet count as "unknown" and keep their FORMAT_WEIGHTS prior. The batch is 6 DIFFERENT formats:
+    the 2 best proven ones, 1 exploration (the format with the fewest published videos) and weighted draws for the rest. No data at all = weighted draws.
+ 2. Days and hours (UTC): the next 3 posting days (Tue/Thu/Sat) from --date, 2 slots a day. data/batches/log.json remembers the slot of every scheduled video;
+    once slots have 2+ videos with views, they are ranked by average views and the best 2 are used. Until then DAILY_SLOTS_UTC (US morning + EU evening).
+    The 3 best formats take the best slot on each day, the other 3 the second slot.
  3. Renders each video with the normal Motion pipeline (export only), uploads it to YouTube as private + publishAt (scripts/upload_existing.py) and writes
     data/batches/latest.json: title, joined hashtags, TikTok caption, a <10 MB copy for the TikTok upload and the slot in UTC and in Madrid time.
  TikTok has no API here: the assistant finishes it in TikTok Studio (see .claude/commands/genera.md): upload the copy, caption + each hashtag picked from the dropdown,
@@ -31,7 +33,11 @@ from typing import Any, Callable, Dict, List, Optional
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
-DEFAULT_SLOTS_UTC = ["13:00", "16:00", "19:00", "22:00"]  # 8-9 am / noon / 3 pm / 6 pm New York; 2 pm / 5 pm / 8 pm / 11 pm Madrid
+DEFAULT_SLOTS_UTC = ["13:00", "16:00", "19:00", "22:00"]  # candidate hours: 8-9 am / noon / 3 pm / 6 pm New York; 2 pm / 5 pm / 8 pm / 11 pm Madrid
+POST_WEEKDAYS = (1, 3, 5)  # Tuesday, Thursday, Saturday (Monday = 0)
+VIDEOS_PER_DAY = 2
+DAILY_SLOTS_UTC = ["13:00", "19:00"]  # used until the log has enough data to rank slots: 8-9 am New York / 2 pm Madrid, and 3 pm New York / 8 pm Madrid
+WEEK_COUNT = len(POST_WEEKDAYS) * VIDEOS_PER_DAY
 LOG = BASE_DIR / "data" / "batches" / "log.json"
 LATEST = BASE_DIR / "data" / "batches" / "latest.json"
 SMALL_DIR = BASE_DIR / "output" / "tiktok_small"
@@ -142,6 +148,28 @@ def ranked_slots() -> List[str]:
     return sorted(set(DEFAULT_SLOTS_UTC) | set(known), key=lambda s: -known.get(s, 0))[:4]
 
 
+def posting_days(start: date) -> List[date]:
+    """The first 3 posting days (Tue/Thu/Sat) on or after `start`: one week of the schedule."""
+    out: List[date] = []
+    d = start
+    while len(out) < len(POST_WEEKDAYS):
+        if d.weekday() in POST_WEEKDAYS:
+            out.append(d)
+        d += timedelta(days=1)
+    return out
+
+
+def week_slots() -> List[str]:
+    """The 2 hours of each posting day: the best-ranked ones once the log can rank them, else DAILY_SLOTS_UTC."""
+    ranked = ranked_slots()
+    return list(DAILY_SLOTS_UTC) if ranked == DEFAULT_SLOTS_UTC else ranked[:VIDEOS_PER_DAY]
+
+
+def assign_days(n: int, days: List[date], slots: List[str]) -> List[tuple]:
+    """(day, slot) for each of n picks, best pick first: the first len(days) picks take the best slot, one per day, the next ones the second slot."""
+    return [(days[i % len(days)], slots[(i // len(days)) % len(slots)]) for i in range(n)]
+
+
 def small_copy(src: str, dst: Path) -> Path:
     """<10 MB copy for the TikTok upload tool (it caps one call at 10 MB)."""
     from services.voice import get_ffmpeg_bin
@@ -250,15 +278,15 @@ def run_plan(plan: List[Dict[str, Any]], prepare_fn: Callable, finish_fn: Callab
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--plan", action="store_true", help="show the plan and stop")
-    ap.add_argument("--date", help="UTC date to publish on (default: tomorrow)")
+    ap.add_argument("--date", help="UTC date to start from: the schedule uses the first 3 Tue/Thu/Sat on or after it (default: tomorrow)")
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--public-first", action="store_true", help="the first video of the plan (its slot already passed) is uploaded PUBLIC right away instead of scheduled")
     ap.add_argument("--avoid", default="", help="comma-separated formats to leave out (e.g. the ones of the previous day)")
-    ap.add_argument("--count", type=int, default=4, choices=range(1, 5), metavar="1-4", help="how many videos to make (default 4); fewer take the best-ranked slots")
+    ap.add_argument("--count", type=int, default=WEEK_COUNT, choices=range(1, WEEK_COUNT + 1), metavar=f"1-{WEEK_COUNT}", help=f"how many videos to make (default {WEEK_COUNT}, the whole week); fewer fill the days in order, best slot first")
     ap.add_argument("--no-every", action="store_true", help="do not give one slot to an 'Every X at today's price' video (they need prices collected in the last 3 days)")
     ap.add_argument("--out", default=None, help="where to write the batch manifest (default data/batches/latest.json)")
-    ap.add_argument("--topics", default=None, help="JSON file with the 4 videos to make instead of the data-picked formats: [{format, topic, source (path to a text file), why}]; "
-                                                  "format 'classic' = the classic explainer. Slots are assigned in file order (first = best slot)")
+    ap.add_argument("--topics", default=None, help="JSON file with the videos to make instead of the data-picked formats: [{format, topic, source (path to a text file), why, date (YYYY-MM-DD), slot (HH:MM)}]; "
+                                                  "format 'classic' = the classic explainer. Days and slots are assigned in file order unless an entry pins `date` and/or `slot`")
     args = ap.parse_args()
 
     day = datetime.strptime(args.date, "%Y-%m-%d").date() if args.date else (datetime.now(timezone.utc) + timedelta(days=1)).date()
@@ -275,16 +303,17 @@ def main() -> int:
                 picks[at] = every
             else:
                 print(f"  (no 'Every X' video: {note})")
-    slots = ranked_slots()
+    days = posting_days(day)
     plan = []
-    for pick, slot in zip(picks, slots):  # the best formats take the best-ranked slots (a topics file may pin a slot with "slot": "HH:MM")
+    for pick, (d, slot) in zip(picks, assign_days(len(picks), days, week_slots())):  # the best formats take the best slots (a topics file may pin "date" and "slot": "HH:MM")
+        d = datetime.strptime(pick["date"], "%Y-%m-%d").date() if pick.get("date") else d
         slot = pick.get("slot", slot)
-        when = datetime.strptime(f"{day} {slot}", "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
-        plan.append({**pick, "slot": slot, "publish_at": when.strftime("%Y-%m-%dT%H:%M:00Z"), "madrid": (when + timedelta(hours=1)).strftime("%H:%M")})
-    plan.sort(key=lambda p: p["slot"])
-    print(f"\nPlan for {day} (UTC; Madrid = UTC+1):")
+        when = datetime.strptime(f"{d} {slot}", "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+        plan.append({**pick, "date": str(d), "slot": slot, "publish_at": when.strftime("%Y-%m-%dT%H:%M:00Z"), "madrid": (when + timedelta(hours=1)).strftime("%H:%M")})
+    plan.sort(key=lambda p: p["publish_at"])
+    print(f"\nPlan for the week of {days[0]} to {days[-1]} (UTC; Madrid = UTC+1):")
     for p in plan:
-        print(f"  {p['slot']} UTC / {p['madrid']} Madrid  {p['format']:<10} {p['why']}")
+        print(f"  {p['date']} {datetime.strptime(p['date'], '%Y-%m-%d'):%a} {p['slot']} UTC / {p['madrid']} Madrid  {p['format']:<10} {p['why']}")
     try:
         from services.prices import moves
         big = moves(8.0)
@@ -323,11 +352,11 @@ def main() -> int:
         out.write_text(json.dumps(done, ensure_ascii=False, indent=1))  # saved after every video
         if entry["video_id"]:
             log = json.loads(LOG.read_text()) if LOG.is_file() else []
-            LOG.write_text(json.dumps(log + [{"video_id": entry["video_id"], "slot": entry["slot"], "format": entry["format"], "cover_style": entry.get("cover_style"), "date": str(day), **({"family": entry["family"]} if entry.get("family") else {})}], indent=1))
+            LOG.write_text(json.dumps(log + [{"video_id": entry["video_id"], "slot": entry["slot"], "format": entry["format"], "cover_style": entry.get("cover_style"), "date": entry["date"], **({"family": entry["family"]} if entry.get("family") else {})}], indent=1))
 
     run_plan(plan, lambda item: prepare_with_fallback(item, plan), lambda prep: finish_motion_video(prep, export_only=True), publish, args.public_first)
     failed = len(plan) - len(done)
-    notify("Silicon Verdict: batch " + ("finished" if not failed else "finished with gaps"), f"{len(done)} of {len(plan)} videos scheduled on YouTube for {day}" + (" - rerun the failed ones" if failed else " - TikTok is next"))
+    notify("Silicon Verdict: batch " + ("finished" if not failed else "finished with gaps"), f"{len(done)} of {len(plan)} videos scheduled on YouTube for the week of {days[0]}" + (" - rerun the failed ones" if failed else " - TikTok is next"))
     print(f"\nYouTube is scheduled ({len(done)} of {len(plan)}{'; rerun the failed ones with --topics and a pinned slot' if failed else ''}). TikTok: finish in TikTok Studio from {out} (caption, hashtags picked from the dropdown, Programación at each slot).")
     return 0
 

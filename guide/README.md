@@ -5,7 +5,7 @@ Everything you need to run, understand and change the studio. Start with the fir
 | Page | Read it when you want to... |
 |---|---|
 | [Quick start](quick-start.md) | install the project, set the keys and render your first video |
-| [Daily workflow](daily-workflow.md) | make and schedule the four videos of the day (`genera`), retry a failed slot, clean up |
+| [Daily workflow](daily-workflow.md) | make and schedule the six videos of the week (`genera`: 2 a day on Tuesday, Thursday and Saturday), retry a failed slot, clean up |
 | [Formats](formats.md) | know what each of the 20 content formats is, how to call it and what its validator demands |
 | [Pipeline](pipeline.md) | follow a video from topic to upload: scripts, fact-check, voice, render, sound, QA, covers |
 | [Motion engine](motion-engine.md) | change how videos look: scenes, looks, cursor, UI presets, stage visuals, captions |
@@ -33,7 +33,7 @@ Remotion, mixes the sound, runs a quality gate and uploads it. Videos last 62-90
 | **Look** | One of eight visual identities (palette, background, camera, transitions, captions). All are blue |
 | **Stage** | The animated visual behind a text scene (chip, waveform, network...) chosen from what the narration names |
 | **Cursor** | The mouse pointer used as a character: it selects, drags and clicks things only when that means something |
-| **Slot** | One of the four publication hours of a `genera` batch: 13:00, 16:00, 19:00, 22:00 UTC (14:00, 17:00, 20:00, 23:00 in Madrid) |
+| **Slot** | One of the 2 publication hours of each posting day in a `genera` batch: 13:00 and 19:00 UTC by default (14:00 and 20:00 in Madrid), then the 2 best-ranked hours once the log has data |
 | **Story bank** | SQLite table of ready scripts that the pipeline uses before asking an LLM |
 | **Validator** | The code that rejects a script that breaks a rule (length, cold open, open loop, vote...). LLM answers that fail are retried, then fall back to another provider |
 
@@ -48,7 +48,7 @@ services/tech_news.py      today's headlines for the news format
 services/youtube.py        YouTube upload and thumbnails
 services/yt_analytics.py   YouTube Analytics reader
 remotion_studio/src/motion the video itself (React / Remotion)
-scripts/genera_batch.py    the four-videos-a-day command
+scripts/genera_batch.py    the weekly batch command (6 videos: 2 a day on Tue/Thu/Sat)
 data/                      databases, manifests, hand-written scripts (private files are git-ignored)
 output/                    rendered videos, one folder per title (git-ignored)
 docs/                      the public web portal (GitHub Pages), not documentation

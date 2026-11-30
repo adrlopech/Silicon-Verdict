@@ -103,3 +103,20 @@ def test_prepare_with_fallback_swaps_the_format_and_keeps_hand_written_scripts(m
         raise AssertionError("a hand-written script must not be replaced")
     except RuntimeError:
         assert hand["format"] == "tier"
+
+
+def test_week_schedule_is_tue_thu_sat_two_a_day():
+    from datetime import date
+
+    from scripts.genera_batch import assign_days, posting_days
+
+    for start, expected in [
+        (date(2026, 12, 1), [date(2026, 12, 1), date(2026, 12, 3), date(2026, 12, 5)]),  # a Tuesday starts there
+        (date(2026, 12, 2), [date(2026, 12, 3), date(2026, 12, 5), date(2026, 12, 8)]),  # a Wednesday: Thu, Sat, next Tue
+        (date(2026, 12, 6), [date(2026, 12, 8), date(2026, 12, 10), date(2026, 12, 12)]),  # a Sunday
+    ]:
+        assert posting_days(start) == expected
+    days = posting_days(date(2026, 12, 1))
+    slots = assign_days(6, days, ["13:00", "19:00"])
+    assert [s for _, s in slots] == ["13:00"] * 3 + ["19:00"] * 3  # the 3 best picks take the best slot, one per day
+    assert [d for d, _ in slots] == days + days  # every day gets exactly 2 videos
