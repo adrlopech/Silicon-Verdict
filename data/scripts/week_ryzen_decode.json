@@ -1,0 +1,151 @@
+{
+ "topic": "What does Ryzen 7 7800X3D mean: tier, series, model level and suffix",
+ "screen_title": "Ryzen 7 7800X3D",
+ "title": "What Does Ryzen 7 7800X3D Actually Mean? #siliconverdict #ryzen #pcbuild",
+ "description": "Every character in a Ryzen name carries meaning: the tier, the series, the model level and the suffix. Read any Ryzen name in seconds.",
+ "tags": [
+  "ryzen",
+  "amd",
+  "cpu",
+  "7800x3d",
+  "pcbuilding",
+  "decoded",
+  "hardware"
+ ],
+ "pinned_comment": "Ryzen or Core? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "decode",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "Ryzen 7 7800X3D",
+   "narration": "Ryzen 7 7800X3D looks like a serial number, but every character means something.",
+   "durationInFrames": 105,
+   "accentText": "What it means",
+   "kicker": "decoded",
+   "cursor": "select",
+   "icons": [
+    "chip",
+    "search"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Every part",
+   "narration": "Once you know the pattern, you can read any Ryzen name. Stay for the last part.",
+   "durationInFrames": 105,
+   "accentText": "carries meaning"
+  },
+  {
+   "type": "codeBlock",
+   "text": "Breaking it apart",
+   "narration": "Ryzen 7 is the tier, 7 the series, 8 the level, and X3D the extra.",
+   "durationInFrames": 140,
+   "code": [
+    "Ryzen 7 = the family tier",
+    "7800: 7 = the 7000 series",
+    "7800: 8 = the level in it",
+    "X = higher clock speeds",
+    "3D = stacked V-Cache"
+   ],
+   "icons": [
+    "chip",
+    "code"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "First digit",
+   "narration": "The first digit is the generation, so a 7000 part is newer than a 5000 one.",
+   "durationInFrames": 105,
+   "accentText": "is the series"
+  },
+  {
+   "type": "counter",
+   "text": "Ryzen tiers",
+   "narration": "Ryzen has four tiers, 3, 5, 7 and 9, and a bigger number means higher.",
+   "durationInFrames": 130,
+   "value": 4,
+   "unit": "tiers",
+   "accentText": "tiers",
+   "icons": [
+    "chip",
+    "star"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "The suffix",
+   "narration": "And the letters at the end can matter more than the numbers.",
+   "durationInFrames": 105,
+   "accentText": "changes everything"
+  },
+  {
+   "type": "list",
+   "text": "Common suffixes",
+   "narration": "X means higher clocks, X3D adds stacked cache, and G adds stronger built-in graphics.",
+   "durationInFrames": 130,
+   "items": [
+    "X: higher clock speeds",
+    "X3D: extra stacked cache",
+    "G: stronger built-in graphics"
+   ],
+   "icons": [
+    "chip",
+    "check"
+   ]
+  },
+  {
+   "type": "counter",
+   "text": "L3 cache on the 7800X3D",
+   "narration": "The 7800X3D carries 96 megabytes of L3 cache, far more than a regular chip.",
+   "durationInFrames": 130,
+   "value": 96,
+   "unit": "MB",
+   "accentText": "megabytes",
+   "icons": [
+    "chip",
+    "disk"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Cache loves",
+   "narration": "Games reuse the same data constantly, so extra cache keeps the processor from waiting.",
+   "durationInFrames": 105,
+   "accentText": "games"
+  },
+  {
+   "type": "flash",
+   "text": "X3D",
+   "narration": "That is what the X3D means.",
+   "durationInFrames": 70
+  },
+  {
+   "type": "bigText",
+   "text": "Now decode it",
+   "narration": "Now any Ryzen name is a puzzle you can solve in seconds.",
+   "durationInFrames": 105,
+   "accentText": "yourself"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Read the",
+   "narration": "So next time, read the whole name before you compare prices.",
+   "durationInFrames": 105,
+   "accentText": "whole name"
+  },
+  {
+   "type": "outro",
+   "text": "STAY CURIOUS",
+   "narration": "Follow for more tech. Ryzen or Core?",
+   "durationInFrames": 110,
+   "accentText": "Follow for more",
+   "items": [
+    "Ryzen",
+    "Core"
+   ]
+  }
+ ]
+}

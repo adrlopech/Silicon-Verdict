@@ -1,0 +1,160 @@
+{
+ "topic": "Five graphics card myths: VRAM, temperature, PCIe 5.0, Resizable BAR and dust",
+ "screen_title": "GPU Myths Busted",
+ "title": "5 Graphics Card Myths You Still Believe #siliconverdict #gpu #pcbuild",
+ "description": "Five claims about graphics cards, each tested against how the hardware really works. VRAM, temperatures, PCIe 5.0, Resizable BAR and dust.",
+ "tags": [
+  "gpu",
+  "graphicscard",
+  "pcbuilding",
+  "myths",
+  "vram",
+  "pcgaming",
+  "nvidia",
+  "amd"
+ ],
+ "pinned_comment": "Bigger VRAM or better cooling? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "myth",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "GPU myths busted",
+   "narration": "Half of what you believe about graphics cards is simply wrong.",
+   "durationInFrames": 105,
+   "icons": [
+    "gpu",
+    "warning"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Myth or fact?",
+   "narration": "Five claims, five verdicts, and the last one catches most people out.",
+   "durationInFrames": 105,
+   "accentText": "five claims"
+  },
+  {
+   "type": "verdict",
+   "text": "More VRAM means faster",
+   "narration": "First claim: more VRAM always means more speed. Not so, because it only stores data.",
+   "durationInFrames": 150,
+   "verdict": "myth",
+   "accentText": "VRAM is only storage",
+   "kicker": "myth or fact"
+  },
+  {
+   "type": "list",
+   "text": "What VRAM really does",
+   "narration": "VRAM holds textures and frames. Once you have enough, extra gigabytes will not add speed.",
+   "durationInFrames": 130,
+   "items": [
+    "Stores textures",
+    "Holds frame data",
+    "Adds no raw speed"
+   ],
+   "icons": [
+    "gpu",
+    "chip"
+   ]
+  },
+  {
+   "type": "verdict",
+   "text": "80 degrees kills a GPU",
+   "narration": "Second claim: eighty degrees kills a card. Modern GPUs are built to run that warm.",
+   "durationInFrames": 150,
+   "verdict": "myth",
+   "accentText": "Built to run that warm",
+   "kicker": "myth or fact"
+  },
+  {
+   "type": "codeBlock",
+   "text": "Check your temps",
+   "narration": "Open Task Manager and watch the temperature while gaming. Steady numbers mean you are fine.",
+   "durationInFrames": 140,
+   "code": [
+    "Open Task Manager",
+    "Performance > GPU",
+    "Read the temperature"
+   ],
+   "icons": [
+    "thermometer",
+    "gauge"
+   ]
+  },
+  {
+   "type": "verdict",
+   "text": "PCIe 5.0 doubles your fps",
+   "narration": "Third claim: a PCIe five slot doubles your frame rate. In games today, it barely changes anything.",
+   "durationInFrames": 150,
+   "verdict": "myth",
+   "accentText": "Barely changes games",
+   "kicker": "myth or fact"
+  },
+  {
+   "type": "counter",
+   "text": "Slot bandwidth from 4.0 to 5.0",
+   "narration": "The bandwidth really does go up two times, but graphics cards rarely fill even the older slot.",
+   "durationInFrames": 130,
+   "value": 2,
+   "unit": "x",
+   "accentText": "times",
+   "icons": [
+    "bolt",
+    "chip"
+   ]
+  },
+  {
+   "type": "verdict",
+   "text": "Resizable BAR is free speed",
+   "narration": "Fourth claim: Resizable BAR is free performance. It helps in some games and does nothing in others.",
+   "durationInFrames": 150,
+   "verdict": "partly",
+   "accentText": "Helps in some games",
+   "kicker": "myth or fact"
+  },
+  {
+   "type": "verdict",
+   "text": "Dust slows your PC",
+   "narration": "Fifth claim: dust slows your PC down. That one is true, because trapped heat makes chips throttle.",
+   "durationInFrames": 150,
+   "verdict": "fact",
+   "accentText": "Heat makes chips throttle",
+   "kicker": "myth or fact"
+  },
+  {
+   "type": "list",
+   "text": "A five minute clean",
+   "narration": "Power off, unplug, hold the fans still, and blow the dust out with compressed air.",
+   "durationInFrames": 130,
+   "items": [
+    "Power off and unplug",
+    "Hold each fan still",
+    "Blow the dust out"
+   ],
+   "icons": [
+    "fan",
+    "check"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Check before you",
+   "narration": "So before you spend money on a myth, check what really limits your frames.",
+   "durationInFrames": 105,
+   "accentText": "upgrade"
+  },
+  {
+   "type": "outro",
+   "text": "STAY CURIOUS",
+   "narration": "Follow for more tech. Bigger VRAM or better cooling?",
+   "durationInFrames": 110,
+   "accentText": "Follow for more",
+   "items": [
+    "Bigger VRAM",
+    "Better cooling"
+   ]
+  }
+ ]
+}

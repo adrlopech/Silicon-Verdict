@@ -1,0 +1,150 @@
+{
+ "topic": "Wi-Fi standards from 1997 to 2024 with their theoretical top speeds",
+ "screen_title": "30 Years of Wi-Fi",
+ "title": "30 Years of Wi-Fi in 60 Seconds #siliconverdict #wifi #networking",
+ "description": "From 2 megabits in 1997 to 46 gigabits on paper in 2024: the Wi-Fi standards that got us here, and why your real speed is far lower.",
+ "tags": [
+  "wifi",
+  "networking",
+  "router",
+  "history",
+  "evolution",
+  "wifi7",
+  "internet"
+ ],
+ "pinned_comment": "Wi-Fi or Ethernet? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "evolution",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "30 years of Wi-Fi",
+   "narration": "Wi-Fi started at two megabits per second and now promises tens of gigabits.",
+   "durationInFrames": 105,
+   "icons": [
+    "wifi",
+    "globe"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Seven jumps,",
+   "narration": "Seven standards got us here, and the catch is what those numbers really mean.",
+   "durationInFrames": 105,
+   "accentText": "one catch"
+  },
+  {
+   "type": "timeline",
+   "text": "The early years",
+   "narration": "It began in 1997 at 2 megabits, then 11 in 1999, and 54 in 2003.",
+   "durationInFrames": 150,
+   "items": [
+    "1997|802.11: 2 Mbps",
+    "1999|802.11b: 11 Mbps",
+    "2003|802.11g: 54 Mbps"
+   ],
+   "accentText": "three steps",
+   "kicker": "evolution"
+  },
+  {
+   "type": "counter",
+   "text": "802.11g top speed",
+   "narration": "By 2003, 802.11g topped out at 54 megabits per second, enough for early broadband.",
+   "durationInFrames": 130,
+   "value": 54,
+   "unit": "Mbps",
+   "accentText": "megabits",
+   "icons": [
+    "wifi",
+    "bolt"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "In 2009,",
+   "narration": "In 2009, Wi-Fi 4 added multiple antennas, so one router could send several streams at once.",
+   "durationInFrames": 105,
+   "accentText": "MIMO arrived"
+  },
+  {
+   "type": "counter",
+   "text": "Wi-Fi 4 top speed",
+   "narration": "That jump pushed the theoretical top speed to 600 megabits per second.",
+   "durationInFrames": 130,
+   "value": 600,
+   "unit": "Mbps",
+   "accentText": "megabits",
+   "icons": [
+    "wifi",
+    "gauge"
+   ]
+  },
+  {
+   "type": "curve",
+   "text": "The growth",
+   "narration": "And the curve only gets steeper from here.",
+   "durationInFrames": 110,
+   "accentText": "gets steeper"
+  },
+  {
+   "type": "timeline",
+   "text": "The modern era",
+   "narration": "Wi-Fi 5 in 2013, Wi-Fi 6 in 2019, and Wi-Fi 7 in 2024.",
+   "durationInFrames": 150,
+   "items": [
+    "2013|Wi-Fi 5: 6.9 Gbps",
+    "2019|Wi-Fi 6: 9.6 Gbps",
+    "2024|Wi-Fi 7: 46 Gbps"
+   ],
+   "accentText": "three more",
+   "kicker": "evolution"
+  },
+  {
+   "type": "counter",
+   "text": "Wi-Fi 7 theoretical max",
+   "narration": "Wi-Fi 7 promises up to 46 gigabits per second, on paper.",
+   "durationInFrames": 130,
+   "value": 46,
+   "unit": "Gbps",
+   "accentText": "gigabits",
+   "icons": [
+    "wifi",
+    "rocket"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "On paper,",
+   "narration": "Those are lab maximums. Walls, distance and other devices cut real speeds a lot.",
+   "durationInFrames": 105,
+   "accentText": "not at home"
+  },
+  {
+   "type": "list",
+   "text": "What really sets speed",
+   "narration": "Your internet plan, your distance from the router, and the walls in between decide what you get.",
+   "durationInFrames": 130,
+   "items": [
+    "Your plan from the ISP",
+    "Distance to the router",
+    "Walls and interference"
+   ],
+   "icons": [
+    "wifi",
+    "shield"
+   ]
+  },
+  {
+   "type": "outro",
+   "text": "STAY CURIOUS",
+   "narration": "Follow for more tech. Wi-Fi or Ethernet?",
+   "durationInFrames": 110,
+   "accentText": "Follow for more",
+   "items": [
+    "Wi-Fi",
+    "Ethernet"
+   ]
+  }
+ ]
+}

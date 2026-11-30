@@ -1,0 +1,154 @@
+{
+ "topic": "How a mechanical keyboard switch works: linear, tactile, clicky and Hall effect",
+ "screen_title": "Inside a Key Switch",
+ "title": "How a Mechanical Keyboard Switch Really Works #siliconverdict #keyboard #pcsetup",
+ "description": "What happens inside one mechanical key: the three classic switch feels, the travel and actuation numbers, and why magnetic switches are changing keyboards.",
+ "tags": [
+  "keyboard",
+  "mechanicalkeyboard",
+  "switches",
+  "hardware",
+  "pcsetup",
+  "gaming",
+  "halleffect"
+ ],
+ "pinned_comment": "Linear or tactile? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "hardware",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "Inside one key",
+   "narration": "Every key on a mechanical keyboard is its own tiny machine.",
+   "durationInFrames": 105,
+   "icons": [
+    "gear",
+    "bolt"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Three feels,",
+   "narration": "Three feels, one new technology, and the last one is changing keyboards right now.",
+   "durationInFrames": 105,
+   "accentText": "one twist"
+  },
+  {
+   "type": "list",
+   "text": "The classic three",
+   "narration": "Linear feels smooth, tactile has a bump you can feel, and clicky adds an audible click.",
+   "durationInFrames": 130,
+   "items": [
+    "Linear: smooth, no bump",
+    "Tactile: a small bump",
+    "Clicky: bump and sound"
+   ],
+   "icons": [
+    "gear",
+    "check"
+   ]
+  },
+  {
+   "type": "counter",
+   "text": "Typical actuation point",
+   "narration": "Most switches register your press after about 2 millimeters of travel.",
+   "durationInFrames": 130,
+   "value": 2,
+   "unit": "mm",
+   "accentText": "millimeters",
+   "icons": [
+    "gauge",
+    "arrow"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Halfway down",
+   "narration": "Full travel is about 4 millimeters, so a press registers halfway down the key.",
+   "durationInFrames": 105,
+   "accentText": "it already counts"
+  },
+  {
+   "type": "counter",
+   "text": "Rated keystrokes",
+   "narration": "Cherry MX switches are rated for 50 million keystrokes before they wear out.",
+   "durationInFrames": 130,
+   "value": 50,
+   "unit": "M",
+   "accentText": "million",
+   "icons": [
+    "clock",
+    "check"
+   ]
+  },
+  {
+   "type": "codeBlock",
+   "text": "How a switch works",
+   "narration": "Press the stem, two metal contacts touch, and a signal races to your computer.",
+   "durationInFrames": 140,
+   "code": [
+    "Press the stem down",
+    "Metal contacts touch",
+    "Signal goes to the PC"
+   ],
+   "icons": [
+    "bolt",
+    "code"
+   ]
+  },
+  {
+   "type": "bigText",
+   "text": "Magnets, no contacts",
+   "narration": "The newer kind swaps metal contacts for a magnet and a sensor, called Hall effect.",
+   "durationInFrames": 105,
+   "icons": [
+    "magnet",
+    "chip"
+   ]
+  },
+  {
+   "type": "list",
+   "text": "Why magnets win",
+   "narration": "With no contacts to wear out, you can set the actuation point wherever you like.",
+   "durationInFrames": 130,
+   "items": [
+    "No contacts to wear out",
+    "Adjustable actuation",
+    "Faster resets"
+   ],
+   "icons": [
+    "magnet",
+    "check"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Shallow press,",
+   "narration": "A shallow setting makes games feel faster, though it also means more accidental presses.",
+   "durationInFrames": 105,
+   "accentText": "faster reaction"
+  },
+  {
+   "type": "bigText",
+   "text": "Feel beats specs",
+   "narration": "In the end, the feel under your fingers matters more than any spec sheet.",
+   "durationInFrames": 105,
+   "icons": [
+    "heart",
+    "star"
+   ]
+  },
+  {
+   "type": "outro",
+   "text": "STAY CURIOUS",
+   "narration": "Follow for more tech. Linear or tactile?",
+   "durationInFrames": 110,
+   "accentText": "Follow for more",
+   "items": [
+    "Linear",
+    "Tactile"
+   ]
+  }
+ ]
+}

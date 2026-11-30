@@ -1,0 +1,154 @@
+{
+ "topic": "Fix a mouse that feels inconsistent in games by turning off Enhance pointer precision in Windows",
+ "screen_title": "Fix Your Mouse Aim",
+ "title": "Why Your Mouse Feels Off in Games (Fix) #siliconverdict #fps #pcgaming",
+ "description": "Windows ships with mouse acceleration on. Turn off Enhance pointer precision in ten seconds and your aim becomes consistent.",
+ "tags": [
+  "mouse",
+  "aim",
+  "windows",
+  "fix",
+  "pcgaming",
+  "fps",
+  "settings"
+ ],
+ "pinned_comment": "Acceleration on or off? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "fix",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "Mouse feels off?",
+   "narration": "If your aim feels inconsistent, one Windows setting is probably to blame.",
+   "durationInFrames": 105,
+   "accentText": "Fix it",
+   "kicker": "fix it now",
+   "cursor": "select",
+   "icons": [
+    "warning",
+    "gauge"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Windows adds",
+   "narration": "Windows turns on a feature that changes how far your cursor moves, and it hurts your aim.",
+   "durationInFrames": 105,
+   "accentText": "acceleration"
+  },
+  {
+   "type": "flash",
+   "text": "10 SECONDS",
+   "narration": "And the fix takes ten seconds. The last step is the one people skip.",
+   "durationInFrames": 70
+  },
+  {
+   "type": "codeBlock",
+   "text": "Where to look",
+   "narration": "Open Settings, then Bluetooth and devices, Mouse, Additional mouse settings, and Pointer Options.",
+   "durationInFrames": 140,
+   "code": [
+    "Settings > Bluetooth & devices",
+    "Mouse",
+    "Additional mouse settings",
+    "Pointer Options"
+   ],
+   "cursor": "click",
+   "icons": [
+    "gear",
+    "search"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Untick one",
+   "narration": "Untick Enhance pointer precision, then press Apply. That is the acceleration switch.",
+   "durationInFrames": 105,
+   "accentText": "checkbox"
+  },
+  {
+   "type": "counter",
+   "text": "Pointer speed notch",
+   "narration": "Also leave the pointer speed on 6 of 11, because that is the one-to-one setting.",
+   "durationInFrames": 130,
+   "value": 6,
+   "unit": "of 11",
+   "accentText": "notch",
+   "icons": [
+    "gauge",
+    "check"
+   ]
+  },
+  {
+   "type": "list",
+   "text": "If aim still feels off",
+   "narration": "If it still feels off, check your in-game sensitivity, polling rate, and the mouse software.",
+   "durationInFrames": 130,
+   "items": [
+    "Match in-game sensitivity",
+    "Raise the polling rate",
+    "Update the mouse software"
+   ],
+   "cursor": "click",
+   "icons": [
+    "gear",
+    "check"
+   ]
+  },
+  {
+   "type": "counter",
+   "text": "Polling rate",
+   "narration": "At 1000 hertz, your mouse reports its position every single millisecond.",
+   "durationInFrames": 130,
+   "value": 1000,
+   "unit": "Hz",
+   "accentText": "hertz",
+   "icons": [
+    "clock",
+    "bolt"
+   ]
+  },
+  {
+   "type": "codeBlock",
+   "text": "Quick proof",
+   "narration": "To test it, flick your mouse across the pad and check that the distance stays consistent.",
+   "durationInFrames": 140,
+   "code": [
+    "Open any game",
+    "Flick left and right",
+    "Same distance every time"
+   ],
+   "cursor": "click",
+   "icons": [
+    "check",
+    "controller"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Consistency",
+   "narration": "Consistent movement lets your hand learn distances, and that is what builds muscle memory.",
+   "durationInFrames": 105,
+   "accentText": "builds aim"
+  },
+  {
+   "type": "bigText",
+   "text": "Free aim upgrade",
+   "narration": "That is a free aim upgrade, and it costs you nothing.",
+   "durationInFrames": 105,
+   "accentText": "already yours"
+  },
+  {
+   "type": "outro",
+   "text": "STAY CURIOUS",
+   "narration": "Follow for more tech. Acceleration on or off?",
+   "durationInFrames": 110,
+   "accentText": "Follow for more",
+   "items": [
+    "On",
+    "Off"
+   ]
+  }
+ ]
+}

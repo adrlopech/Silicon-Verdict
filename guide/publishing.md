@@ -49,7 +49,8 @@ Per entry of `data/batches/latest.json` (`caption`, `hashtags`, `tiktok_copy`, `
 1. Open `/tiktokstudio/upload`, `find` "file input" and `file_upload` the `tiktok_copy`. Wait about 10 seconds for the form.
 2. **Description:** `tt.focusCaption()`, then real keystrokes (`computer`): `cmd+a`, `Delete`, type the `caption`. The editor ignores programmatic edits and **crashes the page** on `execCommand`, so never edit it from JavaScript.
    For **every hashtag**: type ` #tag` with `computer`, wait about 3 s, then `await tt.pickHashtag('#tag')` (it clicks the exact option; it returns `{ok, suggestions}`).
-   A hashtag typed but not picked stays plain text: `tt.state().hashtags` must list all of them. If `ok` is false the exact tag is not offered (for example `#steamdeck`); delete it and use one of the `suggestions`.
+   A hashtag typed but not picked stays plain text: `tt.state().hashtags` must list all of them.
+   If the dropdown stays empty (`suggestions: []`), type one extra letter, wait 3 s, press BackSpace and call `pickHashtag` again; for `#siliconverdict` the "Historial" chip is more reliable: `tt.fire(document.querySelectorAll('.suggest-item')` entry whose text ends in `siliconverdict`). If `ok` is false the exact tag is not offered (for example `#steamdeck`); delete it and use one of the `suggestions`.
 3. **Cover:** `find` "Editar portada", click it, `find` "Cargar portada file input" and `file_upload` the cover PNG, then press **Guardar** (`await tt.press('Guardar')`).
 4. **Schedule:** `await tt.schedule({date: '2026-11-24', time: '20:00'})` (minutes in steps of 5). It selects "Programación", walks the calendar to the right month, picks the day and the hour and returns `{ok, value}`: check `ok`.
    The time zone shows **Hora local**, the computer's zone: **(GMT+1)** in Madrid, so use the Madrid hour of the plan; if the computer is elsewhere (it showed GMT+0 in Lisbon) convert from the UTC hour.

@@ -1,0 +1,167 @@
+{
+ "topic": "What if your internet speed doubled: download times versus latency",
+ "screen_title": "If Internet Doubled",
+ "title": "What If Your Internet Speed Doubled? #siliconverdict #internet #networking",
+ "description": "Doubling your internet speed halves your download times, but it will not fix lag. Here is the math for a 100 GB game and why ping does not move.",
+ "tags": [
+  "internet",
+  "ping",
+  "latency",
+  "bandwidth",
+  "whatif",
+  "gaming",
+  "networking"
+ ],
+ "pinned_comment": "Faster plan or lower ping? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "whatif",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "Internet speed doubled",
+   "narration": "Doubling your internet speed would not fix your lag, and that surprises most people.",
+   "durationInFrames": 105,
+   "icons": [
+    "wifi",
+    "clock"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Speed and lag",
+   "narration": "Speed and latency are different things, and the second one is the catch.",
+   "durationInFrames": 105,
+   "accentText": "are different"
+  },
+  {
+   "type": "counter",
+   "text": "Minutes at 100 Mbps",
+   "narration": "Right now, a 100 gigabyte game at 100 megabits takes about 133 minutes.",
+   "durationInFrames": 130,
+   "value": 133,
+   "unit": "min",
+   "accentText": "minutes",
+   "icons": [
+    "clock",
+    "disk"
+   ]
+  },
+  {
+   "type": "progressBar",
+   "text": "Time versus today",
+   "narration": "Double the speed and that download takes 67 minutes, just 50 percent of the time.",
+   "durationInFrames": 105,
+   "value": 50,
+   "unit": "%",
+   "accentText": "half the time",
+   "icons": [
+    "clock",
+    "bolt"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Faster plan,",
+   "narration": "So big downloads and updates really do finish twice as fast.",
+   "durationInFrames": 105,
+   "accentText": "faster downloads"
+  },
+  {
+   "type": "counter",
+   "text": "Minutes at 1 Gbps",
+   "narration": "Jump to one gigabit and that download shrinks to roughly 13 minutes.",
+   "durationInFrames": 130,
+   "value": 13,
+   "unit": "min",
+   "accentText": "minutes",
+   "icons": [
+    "clock",
+    "rocket"
+   ]
+  },
+  {
+   "type": "list",
+   "text": "What stays the same",
+   "narration": "But your ping stays put, because distance to the server is what sets it.",
+   "durationInFrames": 130,
+   "items": [
+    "Ping to the server",
+    "Distance to the data center",
+    "Wi-Fi interference"
+   ],
+   "icons": [
+    "globe",
+    "wifi"
+   ]
+  },
+  {
+   "type": "codeBlock",
+   "text": "Test it yourself",
+   "narration": "Run a speed test before and after. The download jumps, but ping barely moves.",
+   "durationInFrames": 140,
+   "code": [
+    "Open a speed test",
+    "Note download and ping",
+    "Compare after upgrading"
+   ],
+   "icons": [
+    "search",
+    "gauge"
+   ]
+  },
+  {
+   "type": "counter",
+   "text": "Light in fiber",
+   "narration": "Light in fiber travels about 200000 kilometers per second, which sets a floor on ping.",
+   "durationInFrames": 130,
+   "value": 200000,
+   "unit": "km/s",
+   "accentText": "per second",
+   "icons": [
+    "bolt",
+    "globe"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Lag is",
+   "narration": "That is why a server across an ocean always feels slower than one nearby.",
+   "durationInFrames": 105,
+   "accentText": "about distance"
+  },
+  {
+   "type": "list",
+   "text": "How to cut lag",
+   "narration": "To cut lag, plug in a cable, choose a nearby server, and pause background uploads.",
+   "durationInFrames": 130,
+   "items": [
+    "Use Ethernet",
+    "Pick a close server",
+    "Pause background uploads"
+   ],
+   "icons": [
+    "wifi",
+    "check"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Pay for speed,",
+   "narration": "So pay for speed if you download a lot, and fix lag with a cable instead.",
+   "durationInFrames": 105,
+   "accentText": "fix lag"
+  },
+  {
+   "type": "outro",
+   "text": "STAY CURIOUS",
+   "narration": "Follow for more tech. Faster plan or lower ping?",
+   "durationInFrames": 110,
+   "accentText": "Follow for more",
+   "items": [
+    "Faster plan",
+    "Lower ping"
+   ]
+  }
+ ]
+}
