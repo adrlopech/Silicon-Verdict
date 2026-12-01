@@ -68,6 +68,7 @@ data/analytics_report.json
 !docs/assets/recent/*.jpg
 !docs/assets/formats/*.jpg
 !docs/assets/looks/*.jpg
+!docs/assets/week/*.jpg
 
 # Batch manifests and slot log (local state)
 data/batches/
