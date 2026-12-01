@@ -76,7 +76,16 @@ TikTok has no API access here, so the assistant drives TikTok Studio in the brow
 upload `tiktok_copy`, write `caption`, pick every hashtag from the dropdown, upload `cover`, choose "Programación" and the hour, press "Programar".
 The exact clicks and the traps are in [Publishing](publishing.md#tiktok-studio-step-by-step). Finally check `tiktokstudio/content`: all six must appear with their day and hour.
 
-## 5. Report
+## 5. Update the portal
+
+```bash
+.venv/bin/python scripts/update_week_schedule.py            # docs/index.html, the Release schedule block, from data/batches/latest.json
+.venv/bin/python scripts/update_week_schedule.py --manifest data/batches/retry.json --merge   # after a retry
+```
+
+It copies the six covers to `docs/assets/week/`, rewrites the week strip and the cards, and `docs/schedule.js` turns each card into a YouTube link at its hour and counts down to the next Short. Commit and push `docs/`.
+
+## 6. Report
 
 A table with video, format, day, Madrid hour and YouTube link, and a note of anything that could not be checked. If another video is already scheduled for the same hour, move the new one.
 
