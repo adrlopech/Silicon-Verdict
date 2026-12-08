@@ -1,0 +1,129 @@
+{
+ "topic": "Tech quiz: what USB stands for, what Wi-Fi means and where the first computer bug came from",
+ "screen_title": "Tech Quiz",
+ "title": "Tech Quiz: Only 1 in 10 Gets All Three #siliconverdict #techquiz #trivia",
+ "description": "Three quick questions about names you use every day: USB, Wi-Fi and the word bug. The last answer is a real insect.",
+ "tags": [
+  "techquiz",
+  "trivia",
+  "usb",
+  "wifi",
+  "computerhistory",
+  "quiz",
+  "tech"
+ ],
+ "pinned_comment": "USB or Wi-Fi question? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "quiz",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "Three questions",
+   "narration": "Three tech names you use every day, and almost nobody knows all three.",
+   "durationInFrames": 105,
+   "icons": [
+    "brain",
+    "bulb"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "No googling",
+   "narration": "Answer before the reveal, and stay for the last one, because it is a real insect.",
+   "durationInFrames": 105,
+   "accentText": "no cheating"
+  },
+  {
+   "type": "quiz",
+   "text": "What does USB mean?",
+   "narration": "Question one. USB stands for Universal Serial Bus, Ultra Speed Bridge, or Unified System Board?",
+   "durationInFrames": 160,
+   "items": [
+    "Universal Serial Bus",
+    "Ultra Speed Bridge",
+    "Unified System Board"
+   ],
+   "value": 1,
+   "kicker": "question 1"
+  },
+  {
+   "type": "card",
+   "text": "Universal Serial Bus",
+   "narration": "It is Universal Serial Bus, because one port replaced many older kinds of plug.",
+   "durationInFrames": 115,
+   "accentText": "one port"
+  },
+  {
+   "type": "quiz",
+   "text": "What does Wi-Fi mean?",
+   "narration": "Question two. Wi-Fi stands for: A, Wireless Fidelity, B, Wide Field, or C, nothing at all?",
+   "durationInFrames": 160,
+   "items": [
+    "Wireless Fidelity",
+    "Wide Field",
+    "Nothing at all"
+   ],
+   "value": 3,
+   "kicker": "question 2"
+  },
+  {
+   "type": "card",
+   "text": "A brand name",
+   "narration": "Surprise: Wi-Fi means nothing. It was invented as a catchy brand name.",
+   "durationInFrames": 115,
+   "accentText": "pure marketing"
+  },
+  {
+   "type": "quiz",
+   "text": "The first bug was?",
+   "narration": "Last question. The famous first computer bug was a typo, a moth, or a virus?",
+   "durationInFrames": 160,
+   "items": [
+    "A typo",
+    "A moth",
+    "A virus"
+   ],
+   "value": 2,
+   "kicker": "question 3"
+  },
+  {
+   "type": "counter",
+   "text": "The year it was found",
+   "narration": "In 1947, engineers found a real moth stuck inside the Harvard Mark II computer.",
+   "durationInFrames": 130,
+   "value": 1947,
+   "unit": "",
+   "accentText": "Harvard Mark II"
+  },
+  {
+   "type": "list",
+   "text": "The answers",
+   "narration": "So the answers were Universal Serial Bus, nothing at all, and a moth.",
+   "durationInFrames": 130,
+   "items": [
+    "1: Universal Serial Bus",
+    "2: Nothing at all",
+    "3: A moth"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Now you know",
+   "narration": "Now share it with the friend who thinks they know tech.",
+   "durationInFrames": 105,
+   "accentText": "share it"
+  },
+  {
+   "type": "outro",
+   "text": "STAY CURIOUS",
+   "narration": "Follow for more tech. Harder question: USB or Wi-Fi?",
+   "durationInFrames": 110,
+   "accentText": "Follow for more",
+   "items": [
+    "USB",
+    "Wi-Fi"
+   ]
+  }
+ ]
+}

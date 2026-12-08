@@ -311,7 +311,7 @@ def main() -> int:
         when = datetime.strptime(f"{d} {slot}", "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
         plan.append({**pick, "date": str(d), "slot": slot, "publish_at": when.strftime("%Y-%m-%dT%H:%M:00Z"), "madrid": (when + timedelta(hours=1)).strftime("%H:%M")})
     plan.sort(key=lambda p: p["publish_at"])
-    print(f"\nPlan for the week of {days[0]} to {days[-1]} (UTC; Madrid = UTC+1):")
+    print(f"\nPlan for {plan[0]['date']} to {plan[-1]['date']} (UTC; Madrid = UTC+1):" if plan else "\nEmpty plan")
     for p in plan:
         print(f"  {p['date']} {datetime.strptime(p['date'], '%Y-%m-%d'):%a} {p['slot']} UTC / {p['madrid']} Madrid  {p['format']:<10} {p['why']}")
     try:

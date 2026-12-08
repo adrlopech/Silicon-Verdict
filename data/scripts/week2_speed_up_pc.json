@@ -1,0 +1,132 @@
+{
+ "topic": "Top 5 free ways to speed up a slow Windows PC",
+ "screen_title": "Speed Up Your PC",
+ "title": "Top 5 Free Ways to Speed Up a Slow PC #siliconverdict #pctips #windows",
+ "description": "Five free fixes for a slow Windows PC, ranked from good to best. No new parts, no paid software, and the best one takes a minute.",
+ "tags": [
+  "pctips",
+  "windows",
+  "slowpc",
+  "techtips",
+  "top5",
+  "pcbuild",
+  "performance"
+ ],
+ "pinned_comment": "Startup apps or full drive? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "top5",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "Slow PC, free fix",
+   "narration": "Your slow PC does not need new parts. It needs five free fixes.",
+   "durationInFrames": 105,
+   "icons": [
+    "gauge",
+    "warning"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Five fixes",
+   "narration": "Here they are, ranked, and the number one fix is the one most people skip.",
+   "durationInFrames": 105,
+   "accentText": "ranked"
+  },
+  {
+   "type": "rank",
+   "text": "Restart properly",
+   "narration": "Number five: restart instead of shutting down, because fast startup keeps old junk in memory.",
+   "durationInFrames": 130,
+   "value": 5,
+   "accentText": "clears memory",
+   "kicker": "top 5"
+  },
+  {
+   "type": "rank",
+   "text": "Free up the drive",
+   "narration": "Number four: a drive that is almost full slows everything down. Delete what you do not need.",
+   "durationInFrames": 130,
+   "value": 4,
+   "accentText": "leave space",
+   "kicker": "top 5"
+  },
+  {
+   "type": "progressBar",
+   "text": "Keep this much free",
+   "narration": "A good rule is to keep at least 10 percent of your system drive empty.",
+   "durationInFrames": 105,
+   "value": 10,
+   "unit": "%",
+   "accentText": "free space"
+  },
+  {
+   "type": "rank",
+   "text": "Update your drivers",
+   "narration": "Number three: old graphics and chipset drivers can make a fast PC feel slow.",
+   "durationInFrames": 130,
+   "value": 3,
+   "accentText": "new drivers",
+   "kicker": "top 5"
+  },
+  {
+   "type": "rank",
+   "text": "Clean the dust",
+   "narration": "Number two: dust traps heat, and a hot processor slows itself down to stay safe.",
+   "durationInFrames": 130,
+   "value": 2,
+   "accentText": "heat throttles",
+   "kicker": "top 5"
+  },
+  {
+   "type": "codeBlock",
+   "text": "Where to look",
+   "narration": "And for number one, open Task Manager, go to Startup apps, and look at the list.",
+   "durationInFrames": 140,
+   "code": [
+    "Ctrl + Shift + Esc",
+    "Startup apps",
+    "Sort by startup impact"
+   ],
+   "icons": [
+    "gear",
+    "search"
+   ]
+  },
+  {
+   "type": "rank",
+   "text": "Kill startup apps",
+   "narration": "Number one: disable the apps that launch with Windows. Each one steals time and memory.",
+   "durationInFrames": 130,
+   "value": 1,
+   "accentText": "faster boot",
+   "kicker": "top 5"
+  },
+  {
+   "type": "card",
+   "text": "One minute",
+   "narration": "It takes about a minute, and you can switch any app back on later.",
+   "durationInFrames": 115,
+   "accentText": "fully reversible"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Try these first",
+   "narration": "So try these five before you spend a cent on new hardware.",
+   "durationInFrames": 105,
+   "accentText": "before buying"
+  },
+  {
+   "type": "outro",
+   "text": "STAY CURIOUS",
+   "narration": "Follow for more tech. Startup apps or a full drive?",
+   "durationInFrames": 110,
+   "accentText": "Follow for more",
+   "items": [
+    "Startup apps",
+    "Full drive"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "topic": "PS5 versus Xbox Series X: graphics power, SSD speed, storage and CPU clock",
+ "screen_title": "PS5 vs Series X",
+ "title": "PS5 vs Xbox Series X: Four Rounds #siliconverdict #ps5 #xbox",
+ "description": "Sony and Microsoft built two very different machines. Four rounds of real specs: graphics power, SSD speed, storage and CPU clock.",
+ "tags": [
+  "ps5",
+  "xboxseriesx",
+  "consoles",
+  "gaming",
+  "specduel",
+  "playstation",
+  "xbox"
+ ],
+ "pinned_comment": "PS5 or Series X? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "versus",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "PS5 vs Series X",
+   "narration": "On paper, one console is stronger. In your hands, the other one loads faster.",
+   "durationInFrames": 105,
+   "icons": [
+    "controller",
+    "gauge"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Four rounds,",
+   "narration": "Four rounds of real specs, and the last round is the one nobody checks.",
+   "durationInFrames": 105,
+   "accentText": "one winner"
+  },
+  {
+   "type": "versus",
+   "text": "Graphics power",
+   "narration": "Round one, graphics. The Series X reaches about 12.2 teraflops, the PS5 about 10.3.",
+   "durationInFrames": 160,
+   "kicker": "round 1",
+   "unit": "TFLOPS",
+   "leftValue": 10.3,
+   "rightValue": 12.2,
+   "accentText": "teraflops",
+   "left": "PS5",
+   "right": "Xbox Series X"
+  },
+  {
+   "type": "card",
+   "text": "More teraflops",
+   "narration": "That extra power shows up as slightly higher resolutions in some games.",
+   "durationInFrames": 115,
+   "accentText": "sharper frames"
+  },
+  {
+   "type": "versus",
+   "text": "SSD raw speed",
+   "narration": "Round two, the SSD. The PS5 reads about 5.5 gigabytes per second, the Series X about 2.4.",
+   "durationInFrames": 160,
+   "kicker": "round 2",
+   "unit": "GB/s",
+   "leftValue": 5.5,
+   "rightValue": 2.4,
+   "accentText": "gigabytes per second",
+   "left": "PS5",
+   "right": "Xbox Series X"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Over twice",
+   "narration": "That is more than twice as fast, which is why PS5 loading screens feel so short.",
+   "durationInFrames": 105,
+   "accentText": "the speed"
+  },
+  {
+   "type": "versus",
+   "text": "Built-in storage",
+   "narration": "Round three, storage. The Series X ships with 1000 gigabytes, the PS5 with 825.",
+   "durationInFrames": 160,
+   "kicker": "round 3",
+   "unit": "GB",
+   "leftValue": 825,
+   "rightValue": 1000,
+   "accentText": "gigabytes",
+   "left": "PS5",
+   "right": "Xbox Series X"
+  },
+  {
+   "type": "versus",
+   "text": "CPU clock",
+   "narration": "And the last round, the processor. Both use eight Zen 2 cores, at 3.5 versus 3.8 gigahertz.",
+   "durationInFrames": 160,
+   "kicker": "round 4",
+   "unit": "GHz",
+   "leftValue": 3.5,
+   "rightValue": 3.8,
+   "accentText": "gigahertz",
+   "left": "PS5",
+   "right": "Xbox Series X"
+  },
+  {
+   "type": "list",
+   "text": "The scoreboard",
+   "narration": "So the Series X wins on power, storage and clock speed, while the PS5 wins on loading.",
+   "durationInFrames": 130,
+   "items": [
+    "Graphics: Series X",
+    "SSD speed: PS5",
+    "Storage: Series X",
+    "CPU clock: Series X"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Games decide",
+   "narration": "But in the end, the games you want matter more than any spec sheet.",
+   "durationInFrames": 105,
+   "accentText": "not specs"
+  },
+  {
+   "type": "outro",
+   "text": "STAY CURIOUS",
+   "narration": "Follow for more tech. PS5 or Series X?",
+   "durationInFrames": 110,
+   "accentText": "Follow for more",
+   "items": [
+    "PS5",
+    "Series X"
+   ]
+  }
+ ]
+}

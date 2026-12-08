@@ -1,0 +1,129 @@
+{
+ "topic": "The first iPhone of 2007 told through its numbers",
+ "screen_title": "First iPhone in Numbers",
+ "title": "The First iPhone in 5 Numbers #siliconverdict #iphone #techhistory",
+ "description": "The phone that started it all, told through five numbers: its screen, its memory, its processor, its camera and its price.",
+ "tags": [
+  "iphone",
+  "apple",
+  "techhistory",
+  "smartphone",
+  "bythenumbers",
+  "2007",
+  "tech"
+ ],
+ "pinned_comment": "Impressive or ancient? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "numbers",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "iPhone, year one",
+   "narration": "The phone that changed everything would lose to almost any phone sold today.",
+   "durationInFrames": 105,
+   "icons": [
+    "phone",
+    "star"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Five numbers",
+   "narration": "Five numbers tell its story, and the last one made people gasp in 2007.",
+   "durationInFrames": 105,
+   "accentText": "tell the story"
+  },
+  {
+   "type": "counter",
+   "text": "Screen width",
+   "narration": "Its 3.5 inch screen was just 320 pixels wide and 480 tall.",
+   "durationInFrames": 130,
+   "value": 320,
+   "unit": "px",
+   "accentText": "pixels wide"
+  },
+  {
+   "type": "card",
+   "text": "Big for 2007",
+   "narration": "That sounds tiny now, but next to keyboard phones it looked enormous.",
+   "durationInFrames": 115,
+   "accentText": "no keyboard"
+  },
+  {
+   "type": "counter",
+   "text": "Memory",
+   "narration": "Inside, it had only 128 megabytes of RAM to run the whole phone.",
+   "durationInFrames": 130,
+   "value": 128,
+   "unit": "MB",
+   "accentText": "of RAM"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "No apps either",
+   "narration": "And there was no App Store at launch. That only arrived a year later.",
+   "durationInFrames": 105,
+   "accentText": "not yet"
+  },
+  {
+   "type": "counter",
+   "text": "Processor",
+   "narration": "Its processor ran at 412 megahertz, roughly a tenth of a modern phone core.",
+   "durationInFrames": 130,
+   "value": 412,
+   "unit": "MHz",
+   "accentText": "megahertz"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Slow, but smooth",
+   "narration": "Yet the touchscreen felt smoother than any phone people had held before.",
+   "durationInFrames": 105,
+   "accentText": "still magic"
+  },
+  {
+   "type": "counter",
+   "text": "Camera",
+   "narration": "The camera had just 2 megapixels, with no video recording at all.",
+   "durationInFrames": 130,
+   "value": 2,
+   "unit": "MP",
+   "accentText": "megapixels"
+  },
+  {
+   "type": "card",
+   "text": "No video at all",
+   "narration": "It could not record video until the iPhone 3GS arrived in 2009.",
+   "durationInFrames": 115,
+   "accentText": "photos only"
+  },
+  {
+   "type": "counter",
+   "text": "Launch price",
+   "narration": "And the last number: it cost 499 dollars, for the smallest model.",
+   "durationInFrames": 130,
+   "value": 499,
+   "unit": "$",
+   "accentText": "dollars"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Small specs,",
+   "narration": "Small numbers, but the idea behind them reshaped the whole industry.",
+   "durationInFrames": 105,
+   "accentText": "huge idea"
+  },
+  {
+   "type": "outro",
+   "text": "STAY CURIOUS",
+   "narration": "Follow for more tech. Impressive or ancient?",
+   "durationInFrames": 110,
+   "accentText": "Follow for more",
+   "items": [
+    "Impressive",
+    "Ancient"
+   ]
+  }
+ ]
+}

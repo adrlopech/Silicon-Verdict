@@ -1,0 +1,168 @@
+{
+ "topic": "Ranking video connectors by maximum bandwidth: DisplayPort, HDMI, Thunderbolt and DVI",
+ "screen_title": "Video Cables Ranked",
+ "title": "Every Video Cable Ranked by Bandwidth #siliconverdict #monitor #pcsetup",
+ "description": "DisplayPort, HDMI, Thunderbolt and DVI ranked by how much data they can carry to your screen, and why the wrong cable can cap your refresh rate.",
+ "tags": [
+  "monitor",
+  "hdmi",
+  "displayport",
+  "pcsetup",
+  "tierlist",
+  "gaming",
+  "cables"
+ ],
+ "pinned_comment": "HDMI or DisplayPort? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "tier",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "Your cable matters",
+   "narration": "The wrong cable can lock your expensive monitor at half its refresh rate.",
+   "durationInFrames": 105,
+   "icons": [
+    "monitor",
+    "bolt"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Seven cables,",
+   "narration": "Seven video connectors, ranked by bandwidth, and the last one placed is the winner.",
+   "durationInFrames": 105,
+   "accentText": "one board"
+  },
+  {
+   "type": "tier",
+   "text": "Video cables ranked",
+   "narration": "First, DVI dual link, at roughly 8 gigabits per second and no audio at all. F tier.",
+   "durationInFrames": 150,
+   "items": [
+    "F|DVI dual link"
+   ],
+   "value": 8,
+   "unit": "Gbps",
+   "accentText": "DVI dual link",
+   "kicker": "tier list"
+  },
+  {
+   "type": "tier",
+   "text": "Video cables ranked",
+   "narration": "HDMI 1.4 manages about 10 gigabits per second, so 4K runs at just 30 hertz. D tier.",
+   "durationInFrames": 150,
+   "items": [
+    "F|DVI dual link",
+    "D|HDMI 1.4"
+   ],
+   "value": 10,
+   "unit": "Gbps",
+   "accentText": "HDMI 1.4",
+   "kicker": "tier list"
+  },
+  {
+   "type": "tier",
+   "text": "Video cables ranked",
+   "narration": "HDMI 2.0 carries 18 gigabits per second, so 4K stops at 60 hertz. C tier.",
+   "durationInFrames": 150,
+   "items": [
+    "F|DVI dual link",
+    "D|HDMI 1.4",
+    "C|HDMI 2.0"
+   ],
+   "value": 18,
+   "unit": "Gbps",
+   "accentText": "HDMI 2.0",
+   "kicker": "tier list"
+  },
+  {
+   "type": "tier",
+   "text": "Video cables ranked",
+   "narration": "DisplayPort 1.4 tops out around 32 gigabits per second. Still solid, B tier.",
+   "durationInFrames": 150,
+   "items": [
+    "F|DVI dual link",
+    "D|HDMI 1.4",
+    "C|HDMI 2.0",
+    "B|DisplayPort 1.4"
+   ],
+   "value": 32,
+   "unit": "Gbps",
+   "accentText": "DisplayPort 1.4",
+   "kicker": "tier list"
+  },
+  {
+   "type": "tier",
+   "text": "Video cables ranked",
+   "narration": "Thunderbolt 4 moves 40 gigabits per second and can drive two 4K screens. A tier.",
+   "durationInFrames": 150,
+   "items": [
+    "F|DVI dual link",
+    "D|HDMI 1.4",
+    "C|HDMI 2.0",
+    "B|DisplayPort 1.4",
+    "A|Thunderbolt 4"
+   ],
+   "value": 40,
+   "unit": "Gbps",
+   "accentText": "Thunderbolt 4",
+   "kicker": "tier list"
+  },
+  {
+   "type": "tier",
+   "text": "Video cables ranked",
+   "narration": "HDMI 2.1 carries 48 gigabits per second, enough for 4K at 120 hertz. Also A tier.",
+   "durationInFrames": 150,
+   "items": [
+    "F|DVI dual link",
+    "D|HDMI 1.4",
+    "C|HDMI 2.0",
+    "B|DisplayPort 1.4",
+    "A|Thunderbolt 4",
+    "A|HDMI 2.1"
+   ],
+   "value": 48,
+   "unit": "Gbps",
+   "accentText": "HDMI 2.1",
+   "kicker": "tier list"
+  },
+  {
+   "type": "tier",
+   "text": "Video cables ranked",
+   "narration": "And the winner, DisplayPort 2.1, with up to 80 gigabits per second. S tier.",
+   "durationInFrames": 150,
+   "items": [
+    "F|DVI dual link",
+    "D|HDMI 1.4",
+    "C|HDMI 2.0",
+    "B|DisplayPort 1.4",
+    "A|Thunderbolt 4",
+    "A|HDMI 2.1",
+    "S|DisplayPort 2.1"
+   ],
+   "value": 80,
+   "unit": "Gbps",
+   "accentText": "DisplayPort 2.1",
+   "kicker": "tier list"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Check the port",
+   "narration": "So check which port your monitor and graphics card both support, and buy that cable.",
+   "durationInFrames": 105,
+   "accentText": "both ends"
+  },
+  {
+   "type": "outro",
+   "text": "STAY CURIOUS",
+   "narration": "Follow for more tech. HDMI or DisplayPort?",
+   "durationInFrames": 110,
+   "accentText": "Follow for more",
+   "items": [
+    "HDMI",
+    "DisplayPort"
+   ]
+  }
+ ]
+}

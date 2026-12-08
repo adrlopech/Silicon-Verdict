@@ -1,0 +1,119 @@
+{
+ "topic": "Why a phone battery dies faster in the cold",
+ "screen_title": "Cold Battery Drain",
+ "title": "Why Your Phone Dies Faster in the Cold #siliconverdict #battery #phone",
+ "description": "A cold phone can jump from 30 percent to zero. The battery is not broken: lithium ions slow down in the cold, and the charge comes back when it warms up.",
+ "tags": [
+  "battery",
+  "phone",
+  "winter",
+  "lithiumion",
+  "smartphone",
+  "everydaytech",
+  "explained"
+ ],
+ "pinned_comment": "Pocket or gloves? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "simple",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "30% to zero?",
+   "narration": "Your phone can drop from thirty percent to dead in the cold, without any warning.",
+   "durationInFrames": 105,
+   "icons": [
+    "battery",
+    "snow"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Not broken,",
+   "narration": "The battery is not broken. The catch is a chemistry problem, and it fixes itself.",
+   "durationInFrames": 105,
+   "accentText": "just cold"
+  },
+  {
+   "type": "card",
+   "text": "Ions carry charge",
+   "narration": "Inside, tiny lithium ions travel between two layers to deliver power.",
+   "durationInFrames": 115,
+   "accentText": "lithium ions"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Cold slows them",
+   "narration": "In the cold, those ions move more slowly, so the battery struggles to deliver current.",
+   "durationInFrames": 105,
+   "accentText": "like syrup"
+  },
+  {
+   "type": "counter",
+   "text": "Danger zone",
+   "narration": "Most phones are rated to work down to 32 degrees Fahrenheit, which is zero Celsius.",
+   "durationInFrames": 130,
+   "value": 32,
+   "unit": "°F",
+   "accentText": "degrees"
+  },
+  {
+   "type": "list",
+   "text": "What the phone sees",
+   "narration": "The voltage dips, the phone thinks the battery is empty, and it shuts down to protect itself.",
+   "durationInFrames": 130,
+   "items": [
+    "Voltage drops",
+    "Charge looks empty",
+    "Phone shuts down"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "The charge",
+   "narration": "But the energy is still there. Warm the phone up, and the percentage comes back.",
+   "durationInFrames": 105,
+   "accentText": "comes back"
+  },
+  {
+   "type": "codeBlock",
+   "text": "How to help it",
+   "narration": "Keep it in an inside pocket, close heavy apps, and charge it only once it is warm.",
+   "durationInFrames": 140,
+   "code": [
+    "Inner pocket, not the bag",
+    "Close heavy apps",
+    "Charge only when warm"
+   ],
+   "icons": [
+    "shield",
+    "check"
+   ]
+  },
+  {
+   "type": "card",
+   "text": "Never charge cold",
+   "narration": "Charging a frozen battery can damage it for good, so let it warm first.",
+   "durationInFrames": 115,
+   "accentText": "wait first"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Body heat",
+   "narration": "In short, your body heat is the best battery case you own.",
+   "durationInFrames": 105,
+   "accentText": "is the fix"
+  },
+  {
+   "type": "outro",
+   "text": "STAY CURIOUS",
+   "narration": "Follow for more tech. Inside pocket or warm gloves?",
+   "durationInFrames": 110,
+   "accentText": "Follow for more",
+   "items": [
+    "Pocket",
+    "Gloves"
+   ]
+  }
+ ]
+}
