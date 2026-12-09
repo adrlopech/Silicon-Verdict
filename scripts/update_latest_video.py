@@ -71,16 +71,33 @@ def _clean_title(t: str) -> str:
     return re.sub(r"\s*#[A-Za-z]\w*", "", t).strip()
 
 
+SERIES_RE = re.compile(r"^(?P<series>[^:#]{2,28}#\d+):\s*(?P<rest>.+)$")
+
+
+def split_series(title: str) -> tuple:
+    """'Myth or Fact #9: 5 Graphics Card Myths' -> ('Myth or Fact #9', '5 Graphics Card Myths'); a title without a numbered series -> ('', title)."""
+    m = SERIES_RE.match(title)
+    return (m.group("series").strip(), m.group("rest").strip()) if m else ("", title)
+
+
 def _day(v: dict) -> str:
     return datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00")).strftime("%d %b %Y").lstrip("0")
 
 
+def _mono(n: str) -> str:
+    return f'<span class="mono" style="--i:url(assets/icons/{n}.svg)" aria-hidden="true"></span>'
+
+
 def wall(videos: list) -> str:
-    """The cards of the 'Latest videos' wall (9:16 covers that open the Short on YouTube)."""
+    """The cards of the 'Latest Shorts' wall: a 9:16 cover with the series as a badge (top left), a play icon on hover and the date (bottom right),
+    then the title clamped to two lines. Each card opens the Short on YouTube."""
     cards = []
     for v in videos:
-        vid, title = v["id"], html.escape(_clean_title(v["snippet"]["title"]))
-        cards.append(f'''<a class="vw-card" href="https://www.youtube.com/shorts/{vid}" target="_blank" rel="noopener" data-vid="{vid}"><span class="vw-cover"><img src="assets/recent/{vid}.jpg" alt="Cover of {title}" width="270" height="480" loading="lazy" decoding="async"></span><span class="vw-meta"><em>{html.escape(_day(v))}</em><b>{title}</b></span></a>''')
+        vid, full = v["id"], _clean_title(v["snippet"]["title"])
+        series, rest = split_series(full)
+        day = _day(v)
+        badge = f'<span class="vw-badge">{html.escape(series)}</span>' if series else ""
+        cards.append(f'''<a class="vw-card" href="https://www.youtube.com/shorts/{vid}" target="_blank" rel="noopener" data-vid="{vid}"><span class="vw-cover"><img src="assets/recent/{vid}.jpg" alt="Cover of {html.escape(full)}" width="270" height="480" loading="lazy" decoding="async">{badge}<span class="vw-play">{_mono('ui-play')}</span><span class="vw-tag"><time datetime="{v["snippet"]["publishedAt"][:10]}">{html.escape(day.rsplit(" ", 1)[0])}</time></span></span><span class="vw-meta"><b>{html.escape(rest)}</b></span></a>''')
     return "\n          ".join(cards)
 
 
@@ -91,7 +108,7 @@ def update_wall(s: str, videos: list) -> str:
     if not m:
         return s
     ids = [v["id"] for v in videos]
-    if re.findall(r'data-vid="([^"]+)"', m.group(0)) == ids:
+    if f"{m.group(1)}\n          {wall(videos)}\n          {m.group(2)}" == m.group(0):
         return s
     for v in videos:
         if not (RECENT_DIR / f"{v['id']}.jpg").exists():
@@ -102,25 +119,40 @@ def update_wall(s: str, videos: list) -> str:
     return pat.sub(lambda mm: f"{mm.group(1)}\n          {wall(videos)}\n          {mm.group(2)}", s)
 
 
+HERO_LOOP = BASE / "docs" / "assets" / "hero"  # drop loop.webm and/or loop.mp4 here (9:16, muted, a few seconds) and the hero cover plays it in a loop
+
+
+def loop_video() -> str:
+    """The looping clip over the hero cover, when docs/assets/hero/loop.webm or loop.mp4 exists (the cover stays as its poster and fallback)."""
+    srcs = [(f, t) for f, t in (("loop.webm", "video/webm"), ("loop.mp4", "video/mp4")) if (HERO_LOOP / f).is_file()]
+    if not srcs:
+        return ""
+    sources = "".join(f'<source src="assets/hero/{f}" type="{t}">' for f, t in srcs)
+    return f'<video class="lt-loop" autoplay muted loop playsinline preload="metadata" poster="assets/latest/cover.jpg" aria-hidden="true" tabindex="-1">{sources}</video>'
+
+
 def card(v: dict, tiktok_id: str | None, fan: list = ()) -> str:
-    """The hero card: the latest cover, big, with the two previous covers fanned out behind it (from the 'Latest videos' wall)."""
+    """The hero card: the latest cover, big, with the two previous covers fanned out behind it (from the 'Latest Shorts' wall), the series as a
+    badge, the title and two compact links (YouTube, TikTok)."""
     vid = v["id"]
     title = _clean_title(v["snippet"]["title"])
+    series, rest = split_series(title)
     day = _day(v)
     yt_url = f"https://www.youtube.com/shorts/{vid}"
     tt_url = f"https://www.tiktok.com/@siliconverdict/video/{tiktok_id}" if tiktok_id else "https://www.tiktok.com/@siliconverdict"
-    mono = lambda n: f'<span class="mono" style="--i:url(assets/icons/{n}.svg)"></span>'  # noqa: E731
-    tiktok = '<span class="mono brand tt"><i class="l1"></i><i class="l2"></i><i class="l3"></i></span>'  # the TikTok logo's three layers, coloured like the other icons (docs/site.css)
+    tiktok = '<span class="mono brand tt" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i></span>'  # the TikTok logo's three layers, coloured like the other icons (docs/site.css)
+    badge = f'<span class="lt-series">{html.escape(series)}</span>' if series else '<span class="lt-series">New Short</span>'
     return f'''<div class="latest" data-vid="{vid}">
-            <div class="lt-bar"><span class="lt-dot"></span><b>Latest video</b><em>{html.escape(day)}</em></div>
+            <div class="lt-bar"><span class="lt-dot" aria-hidden="true"></span><b>Latest video</b> <em><time datetime="{v["snippet"]["publishedAt"][:10]}">{html.escape(day)}</time></em></div>
             <div class="lt-body">
-              <div class="lt-stack">{''.join(f'<img class="lt-fan f{k}" src="assets/recent/{f}.jpg" alt="" width="270" height="480" aria-hidden="true">' for k, f in enumerate(fan[:2], 1))}<a class="lt-cover" href="{yt_url}" target="_blank" rel="noopener" aria-label="Watch {html.escape(title)} on YouTube"><img src="assets/latest/cover.jpg" alt="Cover of {html.escape(title)}" width="404" height="720"><span class="lt-play">{mono('ui-play')}</span></a></div>
+              <div class="lt-stack">{''.join(f'<img class="lt-fan f{k}" src="assets/recent/{f}.jpg" alt="" width="270" height="480" aria-hidden="true" decoding="async">' for k, f in enumerate(fan[:2], 1))}<a class="lt-cover" href="{yt_url}" target="_blank" rel="noopener" aria-label="Watch {html.escape(title)} on YouTube"><img src="assets/latest/cover.jpg" alt="Cover of {html.escape(title)}" width="404" height="720" fetchpriority="high" decoding="async">{loop_video()}<span class="lt-play">{_mono('ui-play')}</span></a></div>
               <div class="lt-info">
+                {badge}
+                <h3>{html.escape(rest)}</h3>
                 <small>New on both channels</small>
-                <h3>{html.escape(title)}</h3>
                 <div class="lt-links">
-                  <a class="lt-btn" href="{yt_url}" target="_blank" rel="noopener">{mono('m/youtube')}<span>Watch on YouTube</span>{mono('ui-arrow-right')}</a>
-                  <a class="lt-btn" href="{tt_url}" target="_blank" rel="noopener">{tiktok}<span>Watch on TikTok</span>{mono('ui-arrow-right')}</a>
+                  <a class="lt-ic" href="{yt_url}" target="_blank" rel="noopener" aria-label="Watch on YouTube">{_mono('m/youtube')}<span>YouTube</span></a>
+                  <a class="lt-ic" href="{tt_url}" target="_blank" rel="noopener" aria-label="Watch on TikTok">{tiktok}<span>TikTok</span></a>
                 </div>
               </div>
             </div>

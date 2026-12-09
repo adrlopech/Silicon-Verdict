@@ -15,6 +15,8 @@
       if (p < 1) requestAnimationFrame(f);
     })(t0);
   }
+  // the page ships the real numbers (no-JS, crawlers); with motion allowed they restart from 0 and count up once on screen
+  if (!RM && 'IntersectionObserver' in window) $$('[data-count]').forEach(function (el) { el.textContent = (el.dataset.pre || '') + '0' + (el.dataset.suf || ''); });
   if ('IntersectionObserver' in window) {
     var co = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { count(e.target); co.unobserve(e.target); } });

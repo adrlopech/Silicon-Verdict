@@ -16,6 +16,9 @@ python3 docs/check_portal.py                    # every local link, script and #
 **CI** (`.github/workflows/ci.yml`) runs on every push to `main` and every pull request, in three jobs: *python* (installs ffmpeg and all of `requirements.txt` plus `requirements-dev.txt`, then `ruff check .` and `pytest`),
 *remotion* (`npm ci` and `tsc --noEmit`) and *portal* (`docs/check_portal.py`). A failing job sends an email: fix it rather than muting it.
 A second workflow, `latest-video.yml`, runs every 15 minutes, reads the channel's public feed and updates the "Latest video" card of the portal (`scripts/update_latest_video.py`); it commits only when a new public video appeared.
+To play a short loop in the hero card instead of the still cover, add `docs/assets/hero/loop.webm` and/or `docs/assets/hero/loop.mp4` (9:16, muted,
+a few seconds) and run `scripts/update_latest_video.py`: the cover stays as the poster and the fallback. The Under the hood timeline
+(`docs/how-it-works.html#changelog`) and `docs/changelog.html` are rebuilt from `git log` by `scripts/build_updates_page.py`.
 
 ## Repository map
 

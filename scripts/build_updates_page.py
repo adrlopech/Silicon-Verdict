@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Builds docs/changelog.html: every push to main with its full message, newest first, from `git log`.
-Run it after a push (python scripts/build_updates_page.py) and commit the page; the portal's 'What's new' keeps only the three latest highlights."""
+"""Builds docs/changelog.html: every push to main with its full message, newest first, from `git log`, and the timeline of
+docs/how-it-works.html#changelog (between the UPDATES markers): one node per change with its type badge (Feature, Pipeline, Fix, Visual, Docs),
+the newest eight shown and the rest behind a "Show full history" button. The hourly "latest video card" commits of the GitHub Action are left out.
+Run it after a push (python scripts/build_updates_page.py) and commit both pages."""
 import html
 import re
 import subprocess
@@ -29,14 +31,53 @@ def kind(subj):
     return (m.group(1), m.group(2) or "", m.group(3)) if m else ("update", "", subj)
 
 
+BOT_SUBJECT = "latest video card follows the newest public upload"
+SHOWN = 8
+HOOD = BASE / "docs" / "how-it-works.html"
+U_START, U_END = "<!-- UPDATES:start -->", "<!-- UPDATES:end -->"
+
+
+def badge(k: str, scope: str) -> str:
+    """The timeline badge of a commit type."""
+    if k == "feat":
+        return "Feature"
+    if k == "fix":
+        return "Fix"
+    if k in ("style", "design") or (k == "docs" and scope == "site"):
+        return "Visual"
+    if k == "docs":
+        return "Docs"
+    return "Pipeline"
+
+
+def timeline(rows: list) -> str:
+    """The Under the hood timeline: newest first, features as bigger nodes, everything past SHOWN folded behind a button."""
+    items = []
+    for i, (h, d, subj) in enumerate(rows):
+        k, scope, text = kind(subj)
+        b = badge(k, scope)
+        when = datetime.strptime(d, "%Y-%m-%d")
+        items.append(f'<li class="ctl-i{" ctl-major" if b == "Feature" else ""}"{" data-more hidden" if i >= SHOWN else ""}>'
+                     f'<time class="ctl-date" datetime="{d}">{when:%d %b}</time> '
+                     f'<span class="ctl-b ctl-{b.lower()}">{b}</span> '
+                     f'<p>{html.escape(text[:1].upper() + text[1:])}</p></li>')
+    more = len(rows) - SHOWN
+    btn = (f'<button class="ctl-more" type="button" aria-expanded="false" data-more-label="Show full history ({more} earlier updates)">Show full history ({more} earlier updates)</button>'
+           if more > 0 else "")
+    return f'{U_START}\n      <ol class="ctl">{"".join(items)}</ol>{btn}\n      {U_END}'
+
+
 def paras(body):
     return "".join(f"<p>{html.escape(p).replace(chr(10), '<br>')}</p>" for p in re.split(r"\n\s*\n", body) if p.strip())
 
 
 def main():
     days = OrderedDict()
+    updates = []
     for h, d, subj, body in commits():
         days.setdefault(d, []).append((h, subj, body))
+        if BOT_SUBJECT not in subj:
+            updates.append((h, d, subj))
     n = sum(len(v) for v in days.values())
     sections = ""
     for d, items in days.items():
@@ -69,7 +110,7 @@ def main():
   <header class="pill-wrap">
     <nav class="navpill" aria-label="Main">
       <a href="index.html" class="brand"><img src="logo.svg" alt="" width="40" height="40"><span>Silicon<b>Verdict</b></span></a>
-      <ul class="pill-links" id="menu"><li><a href="index.html#videos">Videos</a></li><li><a href="index.html#pipeline">How it’s made</a></li><li><a href="index.html#formats">Formats</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="how-it-works.html">Under the hood</a></li></ul>
+      <ul class="pill-links" id="menu"><li><a href="index.html#videos">Videos</a></li><li><a href="index.html#schedule">Schedule</a></li><li><a href="index.html#pipeline">Pipeline</a></li><li><a href="index.html#looks">Looks</a></li><li><a href="how-it-works.html" aria-current="page" class="active">Under the hood</a></li></ul>
       <a class="cta-pill" href="https://www.youtube.com/@SiliconVerdictHQ/shorts" target="_blank" rel="noopener">Watch</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><span></span><span></span></button>
     </nav>
@@ -79,7 +120,7 @@ def main():
       <span class="tile lg" aria-hidden="true"><span class="ui" style="--i:url(assets/icons/ui-sparkles.svg)"></span></span>
       <h1>Every <span class="grad">update</span></h1>
       <p class="lead">{n} changes pushed to the project, newest first, each with the full note written when it was made.</p>
-      <div class="btns"><a class="btn btn-s" href="index.html#changelog">&larr; Back to the portal</a></div>
+      <div class="btns"><a class="btn btn-s" href="how-it-works.html#changelog">&larr; Back to Under the hood</a></div>
     </section>
     {sections}
   </main>
@@ -102,6 +143,13 @@ def main():
 '''
     (BASE / "docs" / "changelog.html").write_text(page, encoding="utf-8")
     print(f"docs/changelog.html: {n} updates in {len(days)} days")
+    hood = HOOD.read_text(encoding="utf-8")
+    if U_START in hood and U_END in hood:
+        hood = hood[:hood.index(U_START)] + timeline(updates) + hood[hood.index(U_END) + len(U_END):]
+        if updates:  # the "Updated" date in the page header
+            hood = re.sub(r"(<b data-updated>)[^<]*(</b>)", lambda m: m.group(1) + datetime.strptime(updates[0][1], "%Y-%m-%d").strftime("%d %b %Y").lstrip("0") + m.group(2), hood)
+        HOOD.write_text(hood, encoding="utf-8")
+        print(f"docs/how-it-works.html: timeline of {len(updates)} updates")
 
 
 if __name__ == "__main__":

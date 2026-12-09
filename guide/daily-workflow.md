@@ -81,9 +81,12 @@ The exact clicks and the traps are in [Publishing](publishing.md#tiktok-studio-s
 ```bash
 .venv/bin/python scripts/update_week_schedule.py            # docs/index.html, the Release schedule block, from data/batches/latest.json
 .venv/bin/python scripts/update_week_schedule.py --manifest data/batches/retry.json --merge   # after a retry
+.venv/bin/python scripts/update_week_schedule.py --rebuild  # same videos, new markup (after a change to the cards)
 ```
 
-It copies the six covers to `docs/assets/week/`, rewrites the week strip and the cards, and `docs/schedule.js` turns each card into a YouTube link at its hour and counts down to the next Short. Commit and push `docs/`.
+It copies the six covers to `docs/assets/week/`, rewrites the week strip and the cards, and `docs/schedule.js` makes the block live: hours in the visitor's
+zone (or Madrid / New York), "Published · Watch ↗" on every slot whose hour has passed, today and the finished days marked in the strip, and the countdown to
+the next Short. Commit and push `docs/`.
 
 ## 6. Report
 
