@@ -61,6 +61,13 @@ Per entry of `data/batches/latest.json` (`caption`, `hashtags`, `tiktok_copy`, `
 To throw an upload away: `await tt.press('Descartar')` and confirm the red "Descartar" of the dialog. Delete a published post: the "..." menu of its row, Eliminar, confirm.
 If TikTok changes its page, the selectors to fix are the ones at the top of `tiktok_studio.js` (`.Picker__*`, `.TimePicker__*`, `.DatePicker__*`, `.mention`, `[role=option]`); `tt.state()` shows what the page offers.
 
+### TikTok API (reserve)
+
+The developer app was approved on 2026-12-10 with `user.info.basic`, `video.publish` and `video.upload`; public posts are allowed.
+Uploads still go through TikTok Studio (it schedules and takes the cover); the API publishes at once and is kept for that case.
+Sign in once with `.venv/bin/python scripts/authenticate_tt.py` (the @siliconverdict account; PKCE, redirect `http://localhost:8080/callback`):
+it saves `data/tiktok_token.json` (git-ignored), with a 24 h access token and a 365-day refresh token.
+
 ### TikTok rules
 
 - Hashtags are single joined words, and they must be picked from the dropdown.
