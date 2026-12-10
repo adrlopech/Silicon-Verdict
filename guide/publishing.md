@@ -68,6 +68,18 @@ Uploads still go through TikTok Studio (it schedules and takes the cover); the A
 Sign in once with `.venv/bin/python scripts/authenticate_tt.py` (the @siliconverdict account; PKCE, redirect `http://localhost:8080/callback`):
 it saves `data/tiktok_token.json` (git-ignored), with a 24 h access token and a 365-day refresh token.
 
+To publish a video **at once** (it goes live the moment it is sent; no scheduling, and the cover is a frame of the video, not the cover image):
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/tiktok_post.py --check                         # token and account
+PYTHONPATH=. .venv/bin/python scripts/tiktok_post.py --video-id <YouTube id> --dry-run   # an entry of data/batches/latest.json, every check, nothing sent
+PYTHONPATH=. .venv/bin/python scripts/tiktok_post.py --video-id <YouTube id>             # publish now
+PYTHONPATH=. .venv/bin/python scripts/tiktok_post.py "video.mp4" --caption "Title" --tags siliconverdict,pcbuild [--cover-ms 2500]
+```
+
+`services/tiktok.py` refreshes the access token by itself, refuses any account but @siliconverdict, checks the privacy level and the
+length the account allows, uploads in chunks and waits for `PUBLISH_COMPLETE`. Run it before `limpieza`, which deletes the video files.
+
 ### TikTok rules
 
 - Hashtags are single joined words, and they must be picked from the dropdown.
