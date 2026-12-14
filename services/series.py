@@ -138,7 +138,7 @@ def move_title_hashtags(project: Any) -> None:
 _STOP = set("""a an the of in on at to for and or vs versus is are was be your you my it its this that these those what why how when which who if
 does do did actually really mean means meaning explained explain every ever all one two three four five rounds round ranked best worst
 today today's price prices seconds second years year minute minutes than more less most can could would should will has have had no not
-part series siliconverdict shorts""".split())
+part series siliconverdict shorts still believe know need things ways""".split())
 
 
 def _words(text: str) -> set:

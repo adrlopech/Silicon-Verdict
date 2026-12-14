@@ -825,3 +825,4 @@ def test_duplicate_topics_are_caught():
     assert duplicate_of("30 Years of Wi-Fi in 60 Seconds", chan)
     assert duplicate_of("What If Your PC Had No Fans?", chan) is None
     assert duplicate_of("How Much RAM Do You Need in 2026?", chan) is None
+    assert duplicate_of("4 Graphics Card Myths That Cost You Money", ["Myth or Fact #9: 5 Graphics Card Myths You Still Believe #siliconverdict #gpu"])

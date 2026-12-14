@@ -102,7 +102,7 @@ class YouTubeService:
             description: Video description (max 5000 characters).
             tags: SEO keyword tags.
             privacy_status: 'private', 'unlisted', or 'public'.
-            is_short: If True, validates/appends #Shorts tag in title/description.
+            is_short: If True, appends #Shorts to the description (never to the title).
             chunk_size: Byte size per upload chunk (default 5MB).
 
         Returns:
@@ -119,9 +119,7 @@ class YouTubeService:
         final_description = description.strip()
 
         if is_short:
-            if "#Shorts" not in final_title and "#shorts" not in final_title:
-                if len(final_title) <= 92:
-                    final_title = f"{final_title} #Shorts"
+            # the title stays clean (hashtags only in the description, see services/series.py); a vertical video under 3 min is a Short without #Shorts
             if "#Shorts" not in final_description and "#shorts" not in final_description:
                 final_description = f"{final_description}\n\n#Shorts #SiliconVerdict #Tech"
 
