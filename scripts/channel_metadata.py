@@ -83,7 +83,7 @@ def main() -> int:
         print("Channel")
         bs = ch["brandingSettings"]
         c = bs.setdefault("channel", {})
-        if c.get("keywords") != KEYWORDS or c.get("description") != DESCRIPTION or c.get("defaultLanguage") != "en":
+        if c.get("keywords") != KEYWORDS or (c.get("description") or "").strip() != DESCRIPTION.strip() or c.get("defaultLanguage") != "en":
             c.update({"keywords": KEYWORDS, "description": DESCRIPTION, "defaultLanguage": "en"})
             call(yt.channels().update(part="brandingSettings", body={"id": ch["id"], "brandingSettings": {"channel": c}}), dry, "set keywords, description and language (en)")
 
@@ -99,21 +99,30 @@ def main() -> int:
             members = [v for v in public if pat.search(v["snippet"]["title"])]
             if len(members) < 2:  # a playlist of one video helps nobody
                 continue
-            pid = have.get(title)
+            pid, created = have.get(title), False
             if not pid:
                 res = call(yt.playlists().insert(part="snippet,status", body={"snippet": {"title": title, "description": desc, "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}),
                            dry, f"create playlist {title} ({len(members)} videos)")
                 pid = res.get("id")
                 if not pid:
                     continue
-                have[title] = pid
+                have[title], created = pid, True
             inside, tok = set(), None
-            while not dry:
-                r = yt.playlistItems().list(playlistId=pid, part="contentDetails", maxResults=50, pageToken=tok).execute()
+            while not dry and not created:  # a playlist created a moment ago is empty, and the API may not list it yet
+                try:
+                    r = yt.playlistItems().list(playlistId=pid, part="contentDetails", maxResults=50, pageToken=tok).execute()
+                except HttpError as e:
+                    if "quota" in str(e).lower():
+                        raise QuotaDone() from e
+                    print(f"    cannot read {title} yet ({e.resp.status}): skipped this run")
+                    inside = None
+                    break
                 inside |= {i["contentDetails"]["videoId"] for i in r["items"]}
                 tok = r.get("nextPageToken")
                 if not tok:
                     break
+            if inside is None:
+                continue
             for v in reversed(members):  # newest first
                 if v["id"] not in inside:
                     call(yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": v["id"]}}}),
