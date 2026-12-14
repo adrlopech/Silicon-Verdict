@@ -153,11 +153,12 @@ def _series_project(fmt="fix", title="Monitor Stuck at 60 Hz in Windows #silicon
     return p
 
 
-def test_series_prefixes_title_kicker_tags_and_description():
+def test_series_title_leads_with_the_search_phrase_and_hashtags_leave_it():
     p = _series_project()
     assert apply_series(p, number=7) == "Fix It Now #7"
-    assert p.title == "Fix It Now #7: Monitor Stuck at 60 Hz in Windows #siliconverdict #monitor #windows"
-    assert p.scenes[0].kicker == "fix it now #7" and "fixitnow" in p.tags and "Part of the Fix It Now series." in p.description
+    assert p.title == "Monitor Stuck at 60 Hz in Windows | Fix It Now #7"
+    assert p.scenes[0].kicker == "fix it now #7" and "fixitnow" in p.tags and "windows" in p.tags
+    assert "Part of the Fix It Now series." in p.description and p.description.rstrip().endswith("#siliconverdict #monitor #windows #fixitnow")
 
 
 def test_series_is_idempotent_and_skips_formats_without_one():
@@ -167,19 +168,33 @@ def test_series_is_idempotent_and_skips_formats_without_one():
     assert apply_series(_series_project(fmt="hardware2")) is None
 
 
+def test_series_renumbers_a_hand_written_label():
+    p = _series_project(fmt="simple", title="Everyday Tech #6: Why Your Phone Dies Faster in the Cold #siliconverdict #battery")
+    apply_series(p, number=8)
+    assert p.title == "Why Your Phone Dies Faster in the Cold | Everyday Tech #8"
+
+
+def test_series_name_already_leading_is_not_repeated():
+    p = _series_project(fmt="top5", title="Top 5 Free Ways to Speed Up a Slow PC #siliconverdict #pctips")
+    apply_series(p, number=4)
+    assert p.title == "Top 5 Free Ways to Speed Up a Slow PC" and p.scenes[0].kicker == "top 5 #4"
+
+
 def test_series_title_stays_within_the_limit():
     p = _series_project(title="A very long title that keeps going and going about a monitor and its refresh rate in Windows and beyond #siliconverdict #monitor #windows")
     apply_series(p, number=123)
-    assert len(p.title) <= 100 and p.title.endswith("#siliconverdict #monitor #windows")
+    assert len(p.title) <= 100 and p.title.endswith("| Fix It Now #123") and "#monitor" not in p.title
 
 
-def test_series_number_counts_different_topics_of_the_format(tmp_db):
+def test_series_number_follows_the_highest_published_number(tmp_db):
     from services.history import record_short_history
-    assert next_number("fix") == 1
-    for topic in ("a", "a", "b"):  # a repeated topic (re-rendered) is one video of the series
+    assert next_number("fix", titles=[]) == 1
+    for topic in ("a", "a", "b"):  # older histories without numbers: different topics
         record_short_history(0, "motion_graphics", "t", "none", topic=topic, title=topic, video_id="x", category="MOTION GRAPHICS FIX")
-    record_short_history(0, "motion_graphics", "t", "none", topic="c", title="c", video_id="x", category="MOTION GRAPHICS DECODE")
-    assert next_number("fix") == 3 and next_number("decode") == 2
+    assert next_number("fix", titles=[]) == 3
+    # the channel's titles decide: a gap or a repeated number never comes back
+    assert next_number("decode", titles=["Decoded #9: What Does Ryzen 7 7800X3D Mean?", "DDR5 Explained | Decoded #4"]) == 10
+    assert next_number("simple", titles=["Everyday Tech #6: A", "Everyday Tech #6: B"]) == 7
 
 
 def test_every_series_has_a_one_word_hashtag():
@@ -799,3 +814,14 @@ def test_every_x_hook_names_the_conflict_from_the_data():
     priced = [(600, {"tier": "C", "kind": "gpu"}), (1850, {"tier": "S", "kind": "gpu"}), (8717, {"tier": "F", "kind": "gpu"})]
     assert hook_line(fam, priced) == "Three RTX 50 cards ranked by value, and the most expensive one gets an F."
     assert hook_line(fam, priced[:2]) == "Two cards."
+
+
+def test_duplicate_topics_are_caught():
+    from services.series import duplicate_of
+    chan = ["Spec Duel #4: PS5 vs Xbox Series X: Four Rounds #siliconverdict #ps5", "Decoded #5: What Does Ryzen 7 7800X3D Actually Mean? #siliconverdict",
+            "Evolution #7: 25 Years of Wi-Fi in 60 Seconds #siliconverdict #wifi", "What If Your CPU Had No Cache? #siliconverdict"]
+    assert duplicate_of("Spec Duel #12: PS5 vs Xbox Series X: Four Rounds", chan)
+    assert duplicate_of("What Does the Ryzen 7 7800X3D Mean?", chan)
+    assert duplicate_of("30 Years of Wi-Fi in 60 Seconds", chan)
+    assert duplicate_of("What If Your PC Had No Fans?", chan) is None
+    assert duplicate_of("How Much RAM Do You Need in 2026?", chan) is None

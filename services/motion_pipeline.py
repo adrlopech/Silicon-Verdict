@@ -614,7 +614,7 @@ def _prepare_project(project: Any) -> None:
     """Cleans a script and gives it its identity: no markers, sane cursors, a look and a series number."""
     from services.looks import choose_look
     from services.motion_generator import add_vote_items, assign_cursors, fix_duplicate_accents, mark_tier_teasers, sanitize_cursors, strip_markers
-    from services.series import apply_series
+    from services.series import apply_series, move_title_hashtags
     strip_markers(project)  # *asterisks* around the accent word (a habit of the models) would be drawn and spoken literally
     sanitize_cursors(project.scenes, project.format)  # scripts written by hand (the banks) predate the rules: no tab, no hover, only pointer moments that mean something
     assign_cursors(project.scenes, project.format)
@@ -627,6 +627,8 @@ def _prepare_project(project: Any) -> None:
     label = apply_series(project)  # "Fix It Now #7": the title, the first frame and a series hashtag repeat from video to video
     if label:
         logger.info("Series: %s", label)
+    else:
+        move_title_hashtags(project)  # hashtags belong in the description, never in the visible title
 
 
 def _stage_footage(project: Any, catalog: Optional[dict], banked_game: bool, public: Path) -> list:
@@ -772,7 +774,7 @@ def finish_motion_video(prep: PreparedVideo, export_only: bool = False, dry_run:
             logger.warning("History not recorded: %s", exc)
         logger.info("Motion Graphics video ready in %.0fs: %s", time.time() - prep.started, out["tiktok"])
         return {"kind": project.kind, "format": project.format, "game": project.game, "youtube_video": str(out["youtube"]), "youtube_url": youtube_url, "tiktok_video": str(out["tiktok"]), "tiktok_metadata": str(meta),
-                "title": project.title, "topic": project.topic, "qa_failures": fails, "uploaded": not export_only and not dry_run,
+                "title": project.title, "tags": list(project.tags), "topic": project.topic, "qa_failures": fails, "uploaded": not export_only and not dry_run,
                 "duration": project.total_frames / FPS, "tiktok_cover": str(out["tiktok"].with_suffix(".png")) if cover else "", "cover_style": style}
     except BaseException:
         from services.story_bank import release_story

@@ -183,8 +183,12 @@ def small_copy(src: str, dst: Path) -> Path:
     return dst
 
 
-def tiktok_caption(title: str) -> Dict[str, Any]:
+def tiktok_caption(title: str, tags_list: Any = None) -> Dict[str, Any]:
+    """The TikTok caption (a series number written without '#') and up to four joined-word hashtags: from the title for old titles, else from
+    the video's tags (#siliconverdict first, then the topic tags, then the series tag)."""
     tags = re.findall(r"#([A-Za-z0-9]+)", re.sub(r"#\d+", "", title))
+    if not tags and tags_list:
+        tags = list(dict.fromkeys(["siliconverdict"] + [re.sub(r"[^0-9A-Za-z]", "", str(t)).lower() for t in tags_list if str(t).strip()]))[:4]
     text = re.sub(r"#(\d+)", r"\1", title)  # "#1" would turn into a hashtag in the TikTok box: write "1"
     text = re.sub(r"\s*#\w+", "", text).strip()
     return {"caption": text, "hashtags": ["#" + t for t in tags]}
@@ -321,6 +325,15 @@ def main() -> int:
             print(f"\nPrice moves of 8% or more since the previous price file: {len(big)} (scripts/price_drops.py) - a good day for an 'Every X' video.")
     except Exception:  # noqa: BLE001 - informative only
         pass
+    from services.series import channel_titles, duplicate_of
+    titles = channel_titles()
+    for p in plan:  # a pinned topic that is already on the channel is caught before anything renders
+        dup = p.get("topic") and duplicate_of(p["topic"], titles)
+        if dup:
+            print(f"  ! {p['topic']} repeats a published video: {dup}")
+    if any(p.get("topic") and duplicate_of(p["topic"], titles) for p in plan) and not args.plan:
+        print("Change the repeated topics first.")
+        return 1
     if args.plan:
         return 0
 
@@ -340,13 +353,18 @@ def main() -> int:
     def publish(p: Dict[str, Any], res: Dict[str, Any], now: bool) -> None:
         """Uploads one finished video to YouTube, makes its TikTok copy and saves the manifest. Runs in a worker thread while the next video renders."""
         video = res["youtube_video"]
+        from services.series import channel_titles, duplicate_of
+        dup = duplicate_of(res["title"], channel_titles())
+        if dup:  # the same topic is already on the channel: never published twice (the slot is left for a retry)
+            print(f"  SKIPPED, same topic as a published video: {res['title']}  ==  {dup}")
+            return
         flags = ["--privacy", "public"] if now else ["--publish-at", p["publish_at"]]  # a slot that already passed: public now, no publishAt
         up = subprocess.run([sys.executable, str(BASE_DIR / "scripts" / "upload_existing.py"), video, *flags], cwd=BASE_DIR, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(BASE_DIR)})
         m = re.search(r"youtu\.be/([\w-]+)", up.stdout)
         if not m:
             print("  YouTube upload failed:", (up.stdout + up.stderr)[-300:])
         small = small_copy(res["tiktok_video"], SMALL_DIR / f"{Path(video).parent.name[:40].replace(' ', '_')}.mp4")
-        entry = {**p, **({"public_now": True} if now else {}), "title": res["title"], **tiktok_caption(res["title"]), "video": video, "tiktok_copy": str(small), "cover": res.get("tiktok_cover") or None, "cover_style": res.get("cover_style"), "video_id": m[1] if m else None}
+        entry = {**p, **({"public_now": True} if now else {}), "title": res["title"], **tiktok_caption(res["title"], res.get("tags")), "video": video, "tiktok_copy": str(small), "cover": res.get("tiktok_cover") or None, "cover_style": res.get("cover_style"), "video_id": m[1] if m else None}
         done.append(entry)
         print(f"  {res['title']}\n  YouTube: {m[0] if m else 'FAILED'}  | TikTok copy: {small}")
         out.write_text(json.dumps(done, ensure_ascii=False, indent=1))  # saved after every video
