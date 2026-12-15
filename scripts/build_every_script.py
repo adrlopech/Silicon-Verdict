@@ -70,6 +70,10 @@ def build(name: str, prices: Dict[str, Any]) -> Dict[str, Any]:
             narration += f" That is {spoken_euros(price - priced[n - 1][0])} more than the {priced[n - 1][1]['label']}."  # a true comparison from the two prices, so the lines stop sounding the same
         narration += f" {fam['loop']}" if n == 0 else ""
         scenes.append(dict(type="tier", text=f"Ranking {fam['cat']}", accentText=fam["criterion"], kicker=f"{n + 1} of {len(priced)}", items=list(board), narration=narration, value=round(price), unit="€", durationInFrames=170))
+    for sc in scenes[1:3]:  # the title's searched question, said out loud in the first three scenes (where the 24-word pace limit leaves room)
+        if len(sc["narration"].split()) <= 20:
+            sc["narration"] = f"Worth it today? {sc['narration']}"
+            break
     if gone and all(price_of(prices, name, i) is None for i in gone["ids"]):
         scenes.append(dict(type="textWithAccent", text=gone["text"], accentText=gone["accent"], narration=gone["narration"], durationInFrames=150))
     extra = fam.get("extra")
@@ -78,7 +82,7 @@ def build(name: str, prices: Dict[str, Any]) -> Dict[str, Any]:
     tk = fam["takeaway"]
     scenes.append(dict(type="textWithAccent", text=tk["text"], accentText=tk["accent"], narration=tk["narration"], durationInFrames=150))
     a, b = fam["vote"]
-    scenes.append(dict(type="outro", text="YOUR PICK?", accentText="Vote below", narration=f"Prices change every day. Which would you buy, {a} or {b}?", items=[a, b], durationInFrames=120))
+    scenes.append(dict(type="outro", text="YOUR PICK?", accentText="Vote below", narration=f"Silicon verdict: I'd buy the {priced[-1][1]['label']}. {a} or {b}?", items=[a, b], durationInFrames=120))
     tags = " ".join(f"#{t}" for t in ["siliconverdict", *fam["hashtags"]])
     return dict(
         topic=f"Every {fam['short']} ranked by gaming value at the prices of {prices['date']}",

@@ -98,3 +98,16 @@ def test_count_limits_the_plan():
     from scripts.genera_batch import pick_formats
     import random
     assert len(pick_formats({}, random.Random(0), n=2)) == 2
+
+
+def test_proven_formats_need_two_videos_and_rank_by_stayed_to_watch():
+    import random
+
+    from scripts.genera_batch import pick_formats
+
+    stats = {"top5": {"videos": 3, "views": 900, "score": 50, "engaged": 62.0, "early_per_video": 300},
+             "fix": {"videos": 2, "views": 500, "score": 40, "engaged": 75.0, "early_per_video": 200},
+             "whatif": {"videos": 1, "views": 950, "score": 70, "engaged": 90.0, "early_per_video": 950}}
+    picks = pick_formats(stats, random.Random(0), n=3)
+    assert [p["format"] for p in picks[:2]] == ["fix", "top5"]  # whatif has one video only: not proven yet
+    assert "stayed to watch" in picks[0]["why"]

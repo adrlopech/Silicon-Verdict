@@ -123,14 +123,14 @@
   {
    "type": "textWithAccent",
    "text": "Faster is not free",
-   "narration": "Higher speed also means higher latency numbers, so real gains are smaller than the headline.",
+   "narration": "My take: higher speed also means higher latency numbers, so real gains are smaller than the headline.",
    "durationInFrames": 110,
    "accentText": "latency too"
   },
   {
    "type": "outro",
    "text": "DDR4 or DDR5?",
-   "narration": "Follow for more. Are you team DDR4 or team DDR5?",
+   "narration": "Silicon verdict: DDR5 for a new build. Team DDR4 or team DDR5?",
    "durationInFrames": 100,
    "accentText": "Follow for more",
    "items": [

@@ -272,10 +272,10 @@ def assign_cursors(scenes, fmt: Optional[str]) -> None:
     limit_cursor(scenes, fmt)
 
 
-SceneType = Literal["bigText", "textWithAccent", "counter", "list", "codeBlock", "progressBar", "outro", "curve", "flash", "footage", "tier", "versus", "verdict", "timeline", "ui", "card", "rank", "quiz", "headline", "split", "units"]
+SceneType = Literal["bigText", "textWithAccent", "counter", "list", "codeBlock", "progressBar", "outro", "curve", "flash", "footage", "tier", "versus", "verdict", "timeline", "ui", "card", "rank", "quiz", "headline", "split", "units", "source"]
 FORMATS = ("myth", "tier", "whatif", "easter", "evolution", "versus", "hardware", "simple", "fix", "decode", "top5", "eli5", "fails", "numbers", "quiz", "stop", "rumor", "review", "news", "priced")   # content formats on top of the two kinds (curiosity / game); "easter" is always a game video; "hardware" and "simple" are the old Hardware / Everyday-with-mascot categories, now told in the Motion style; "fix" and "decode" come from the Nov 2026 niche research (notes/niche_research_2026-11.md)
 TIER_LETTERS = ("S", "A", "B", "C", "D", "F")
-SPLIT_DEMOS = ("bars", "res", "speed", "size", "ago")
+SPLIT_DEMOS = ("bars", "res", "speed", "size", "ago", "balance")
 # How often `--motion-format any` picks each topic. Our three TikTok breakouts (800+ views) were the number-driven formats (what-if, versus, evolution) and the niche research
 # found "fix it now" and "decoded" to be the biggest unserved clusters; tier lists and myths stalled at the first test wave (notes/content_style_study_2026-11.md).
 FORMAT_WEIGHTS = {"whatif": 3, "versus": 3, "evolution": 3, "fix": 3, "decode": 3, "hardware": 2, "simple": 1, "myth": 1, "tier": 1, "top5": 2, "eli5": 2, "fails": 2, "numbers": 2, "quiz": 2, "stop": 2, "rumor": 2, "review": 1, "priced": 2, "easter": 1, "classic": 1, "curiosity": 1, "game": 1}
@@ -307,7 +307,7 @@ class MotionSceneModel(BaseModel):
     fx: Optional[str] = Field(default=None, description="An animated element that illustrates the line (plane, rocket, satellite, waves, bolts, embers, snow, drops, packets, coins, equalizer). Optional: it is picked automatically from the scene's words when empty")
     toggle: Optional[str] = Field(default=None, description="With cursor=toggle: the switch of the Control Center panel the cursor flips: airplane, wifi, bluetooth or airdrop")
     cursor: Optional[str] = Field(default=None, description="The pointer acts in this scene ONLY when the action means something: select (drags across the key phrase of a bigText / textWithAccent scene), drag (progressBar: pulls the bar to its value; tier: carries the new chip into its row), click (codeBlock or list: presses the setting or the step), toggle (first scene only, only for a video about a phone/computer setting: opens a Control Center panel and flips a switch). Empty = no pointer in this scene")
-    demo: Optional[str] = Field(default=None, description="split scenes only: what each panel draws: bars (a big figure and a proportional bar), res (the same shape drawn with few and with many pixels), speed (two runners racing at the two speeds), size (two squares whose AREAS follow the figures) or ago (a counter of how long ago, for then-versus-now). The figures are leftValue and rightValue, `unit` is shared, left and right are the labels")
+    demo: Optional[str] = Field(default=None, description="split scenes only: what each panel draws: bars (a big figure and a proportional bar), res (the same shape drawn with few and with many pixels), speed (two runners racing at the two speeds), size (two squares whose AREAS follow the figures) or ago (a counter of how long ago, for then-versus-now) or balance (a seesaw that tips toward the side that weighs more: for what matters more). The figures are leftValue and rightValue, `unit` is shared, left and right are the labels")
     preset: Optional[str] = Field(default=None, description="ui scenes only: the drawn interface (display, taskmgr, bios, terminal, gpupanel, gamemenu, frametime, speedtest, wifilist, router, keycaps, filemgr, diskbar, battery, tabmem, speclabel, leaderboard, partpicker, dimm, permissions); its data goes in items, value, accentText, leftValue, rightValue, unit and code as the UI PRESETS rules say")
     callout: Optional[str] = Field(default=None, description="Set by the pipeline from the narration, never by the model: a short tag (a figure or a key term) that pops up in the middle of a long scene")
     calloutCue: Optional[float] = Field(default=None, description="Set by the pipeline from the voice timing, never by the model: seconds after the scene starts at which the narrator says the callout")
@@ -394,11 +394,13 @@ LANGUAGE: everything (scene text, narration, title, description, tags, comment) 
 FACTS: only TRUE, verifiable statements; figures must be real and approximate (about / roughly) - never invent numbers.
 
 STORY (11 to 19 scenes, aim for 13+, each 60-150 frames at 30 fps):
-1. First scene: a COLD OPEN hook (bigText or textWithAccent), see the RETENTION RULES at the end.
+1. First scene: a COLD OPEN hook, see the RETENTION RULES at the end. bigText or textWithAccent, or SHOW it: a counter with the shocking figure, a split / versus with the contrast, or a ui scene with the setting (shown beats said).
 2. Then build the idea step by step, ONE idea per scene, using a variety of scene types:
    - bigText: 1-4 words, huge. textWithAccent: a short white line (max 7 words) + accentText (1-3 words, the emotional/key word). card: the same fields as textWithAccent inside a framed glass card with a quote mark: use it for a key claim or the takeaway, it breaks a run of plain headlines.
    - counter: caption text + accentText, value = a REAL final number > 0, optional unit.
    - list: heading text + 2-4 short items. codeBlock: 2-8 real, short code/shell lines + headline text. progressBar: caption + value 0-100 + unit.
+   - source: an official source backs the key claim (use it at most once, for the claim a viewer would doubt): kicker = "Who · what" ("Microsoft · Windows docs", "NVIDIA · spec sheet", "JEDEC · DDR5 standard"),
+     text = a PARAPHRASE (at most 10 words) of what that source documents, accentText = the key 1-3 words. Only organisations and documents that really exist and really say it; never a person, never a quotation.
    - curve: caption about acceleration / easing / growth. flash: ONE word on a full accent-coloured screen (a rhythm break; use one or two per video, at least four scenes apart, on the key word of the story).
 3. Last scene: type outro, text = a punchy 1-3 word closer, accentText = a short call to action (the pipeline replaces both with the vote when the outro asks one).
 Every scene except footage/flash/tier/timeline/versus/verdict floats 1-3 eye-catching `icons` (neon objects) that visually match what that scene is about
@@ -426,6 +428,13 @@ RETENTION RULES (they decide whether people keep watching; the validator checks 
 - HOOK. Scene 1 opens with a number, a concrete claim or a tension ("One of these seven cards is worth its price."), never "Let us", "Let's", "What if" (unless the format is whatif) or "Did you know".
   It states a conflict or a verdict, not the topic: "Six USB generations ranked by speed" is a label; "That new USB-C cable might run at year-2000 speed" is a hook.
 - YOU. Speak to the viewer: say what each fact does to THEIR PC, money or time ("your SSD becomes the bottleneck"), not to "users" or "the system".
+- SHOWN, NOT SAID. When the hook is a figure, a contrast or a setting, scene 1 SHOWS it (counter, split, versus or ui) instead of writing it as a headline: the viewer decides to stay in the first second.
+- SEARCH WORDS. The title's searched phrase (the part before any "|") is also SAID in the narration of the first three scenes (best in scene 1 or 2), in the same words people type ("how much RAM do you need"), so search and the
+  viewer both know at once what the video answers. Simplest: scene 2's narration asks the title's question in the title's own words ("So, is sixteen gigs of RAM still enough for gaming?").
+- HUMAN VOICE. The narrator is a person with taste, not a reader of facts (YouTube demotes scripts that sound mass-produced). Every script has:
+  a) ONE first-person take in the second half: the narrator's own opinion, said plainly and backed by the facts shown ("Honestly, I'd skip it.", "My take: buy the cheaper one and keep the change.", "I'd turn this off first.").
+  b) ONE short dry aside or joke tied to the topic, in the middle ("Yes, your RGB counts as a feature now."). Never mean, never about the viewer.
+  c) The SIGNATURE: the outro narration starts with "Silicon verdict:" and a one-line verdict, then the vote ("Silicon verdict: sixteen gigs is plenty. Team sixteen or team thirty-two?").
 - ACCENT. `accentText` adds words that are NOT in `text` (the headline and the accent are drawn one under the other): never repeat the headline's last word in the accent."""
 
 def ui_rules() -> str:
@@ -772,6 +781,8 @@ def _scene_problems(i: int, s: MotionSceneModel, fmt: Optional[str]) -> List[str
     if t == "quiz":
         out = [] if (s.items and len(s.items) == 3) else [f"scene {i}: a quiz scene needs exactly 3 options in `items`"]
         return out + ([] if (s.value and int(s.value) in (1, 2, 3)) else [f"scene {i}: a quiz scene needs `value` = the correct option (1, 2 or 3)"])
+    if t == "source" and not re.search(r"\S\s*[·|]\s*\S", s.kicker or ""):
+        return [f"scene {i}: a source scene needs `kicker` = \"Who · what\" (the organisation and its document, e.g. \"Microsoft · Windows docs\")"]
     if t == "headline" and not (s.kicker or "").strip():
         return [f"scene {i}: a headline scene needs `kicker` = the outlet"]
     return []
@@ -894,6 +905,8 @@ def _format_problems(p: MotionProject, fmt: Optional[str]) -> List[str]:
             out.append(OWN_SCENE_MESSAGES[scene_type])
     if n("split") and fmt not in (None, "versus", "evolution", "whatif", "numbers", "fails", "hardware", "priced"):
         out.append("split scenes belong only to versus, evolution, whatif, numbers, fails, hardware and priced videos")
+    if n("source") > 1:
+        out.append(f"use at most one source scene per video, got {n('source')}")
     present = {t: n(t) for t in FORMAT_SCENE_TYPES}
     if fmt not in ("myth", "tier", "versus", "evolution", "review", "fails") and any(present.values()):
         out.append("tier / versus / verdict / timeline scenes belong only to their own format")
@@ -911,6 +924,9 @@ OPEN_LOOP = re.compile(
     r"gets (?:worse|weirder|stranger|better)|the (?:last|final|third|second|next) (?:one|reason|part|step|round|rule|trick)|you will not believe|that is not even|that is not the)\b", re.I)
 HEADLINE = ("bigText", "textWithAccent")
 HOOK_MAX_WORDS = 16  # the prompt asks for 14; two more words of tolerance
+FIRST_PERSON = re.compile(r"\b(I|I'd|I'm|I'll|I've|[Mm]y|[Mm]e)\b")  # the narrator's own take (case-sensitive "I" so "i.e." and roman numerals do not count)
+SIGNATURE = re.compile(r"^\W*silicon verdict\b", re.I)
+HOOK_TYPES = ("bigText", "textWithAccent", "counter", "split", "versus", "ui")  # the hook may SHOW the figure / contrast / setting instead of writing it
 SCENE_MAX_WORDS = 17  # about 6.5 s of speech: beyond that the screen sits still for too long (the audit found 6 s on average)
 
 
@@ -946,6 +962,30 @@ def retention_problems(p: MotionProject) -> List[str]:
     return out
 
 
+def search_phrase(title: str) -> str:
+    """The searched phrase of a title: the part before " | " (the series label), without hashtags."""
+    return re.sub(r"#\w+", "", (title or "").split("|", 1)[0]).strip()
+
+
+def voice_problems(p: MotionProject) -> List[str]:
+    """The human-voice rules (Dec 2026): a first-person take in the second half, the "Silicon verdict:" signature in the outro, and the title's searched words said in the first three scenes."""
+    from services.series import _words
+
+    out: List[str] = []
+    half = p.scenes[len(p.scenes) // 2:]
+    if not any(FIRST_PERSON.search(s.narration) for s in half):
+        out.append("the second half needs ONE first-person take: the narrator's own opinion (\"Honestly, I'd skip it.\", \"My take: buy the cheaper one.\")")
+    if p.scenes and not SIGNATURE.search(p.scenes[-1].narration):
+        out.append("the outro narration must start with the signature \"Silicon verdict:\" and a one-line verdict, then the vote")
+    wanted = {w for w in _words(search_phrase(p.title)) if not any(c.isdigit() for c in w)}
+    if wanted:
+        said = _words(" ".join(s.narration for s in p.scenes[:3]))
+        hit = len(wanted & said)
+        if hit * 2 < len(wanted):
+            out.append(f"say the title's searched words in the first three scenes (missing: {', '.join(sorted(wanted - said))}): the narration must name what the video answers in the words people search")
+    return out
+
+
 def _said(value: float, narration: str) -> bool:
     """True when `value` appears in the narration as digits or as a spoken number (loose: any digit within 6 % or any number word)."""
     text = narration.lower().replace(",", "")
@@ -965,7 +1005,7 @@ def make_validator(catalog: Optional[Dict[str, dict]] = None, facts: Optional[st
         out: List[str] = _format_problems(p, fmt)
         out += _ui_problems(p, fmt)
         if retention:
-            out += retention_problems(p)
+            out += retention_problems(p) + voice_problems(p)
         n = len(p.scenes)
         compact = fmt in ("tier", "versus")  # these formats are built from a fixed run of format scenes, so they have fewer, wordier scenes
         if not (8 if compact else 10) <= n <= 21:
@@ -979,8 +1019,8 @@ def make_validator(catalog: Optional[Dict[str, dict]] = None, facts: Optional[st
             out.append(f"narration has {words} words across {n} scenes (about {est:.0f} s): it must come to 61-{MAX_SECONDS:.0f} s (aim for roughly 135-190 words, about 11 per scene)")
         if p.scenes and p.scenes[-1].type != "outro":
             out.append("the last scene must be type outro")
-        if p.scenes and p.scenes[0].type not in ("bigText", "textWithAccent"):
-            out.append("the first scene must be bigText or textWithAccent")
+        if p.scenes and p.scenes[0].type not in HOOK_TYPES:
+            out.append("the first scene must be bigText or textWithAccent, or show the hook: counter, split, versus or ui")
         flashes = [i for i, s in enumerate(p.scenes) if s.type == "flash"]
         if len(flashes) > 2 or any(b - a < 4 for a, b in zip(flashes, flashes[1:])):
             out.append("at most two flash scenes, at least four scenes apart")
@@ -1017,7 +1057,7 @@ def make_validator(catalog: Optional[Dict[str, dict]] = None, facts: Optional[st
             if not 5 <= len(used_media) <= 11:
                 out.append(f"{len(used_media)} footage scenes (need 6-10)")
         for i, s in enumerate(p.scenes, 1):
-            limit = 4 if s.type == "bigText" else 10 if s.type == "headline" else 7
+            limit = 4 if s.type == "bigText" else 10 if s.type in ("headline", "source") else 7
             if len(s.text.split()) > limit and s.type != "footage":
                 out.append(f"scene {i}: text longer than {limit} words")
             if s.type == "footage" and (len(s.text.split()) > 7 or not s.mediaId):

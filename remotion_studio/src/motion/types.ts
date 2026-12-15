@@ -1,5 +1,5 @@
 /** Data contract of the MotionGraphic composition. Everything shown on screen comes from these props (no text lives in the code). */
-export type SceneType = 'bigText' | 'textWithAccent' | 'counter' | 'list' | 'codeBlock' | 'progressBar' | 'outro' | 'curve' | 'flash' | 'footage' | 'tier' | 'versus' | 'verdict' | 'timeline' | 'ui' | 'card' | 'rank' | 'quiz' | 'headline' | 'split' | 'units';
+export type SceneType = 'bigText' | 'textWithAccent' | 'counter' | 'list' | 'codeBlock' | 'progressBar' | 'outro' | 'curve' | 'flash' | 'footage' | 'tier' | 'versus' | 'verdict' | 'timeline' | 'ui' | 'card' | 'rank' | 'quiz' | 'headline' | 'split' | 'units' | 'source';
 
 export type SceneFx = 'plane' | 'rocket' | 'satellite' | 'waves' | 'bolts' | 'embers' | 'snow' | 'drops' | 'packets' | 'coins' | 'equalizer' | 'signalbars' | 'notifications' | 'batteryfill' | 'clock' | 'padlock' | 'magnify' | 'bits';
 export type ToggleKey = 'airplane' | 'wifi' | 'bluetooth' | 'airdrop';
@@ -31,13 +31,14 @@ export interface MotionScene {
   fx?: SceneFx; // an animated element related to what the scene says (a plane flying across, signal waves, lightning...); picked from the scene's words when empty
   toggle?: ToggleKey; // with cursor 'toggle': which switch of the Control Center panel the cursor flips (airplane mode switches the radios off)
   cursor?: CursorAction; // the pointer acts in this scene only when the action means something: select (highlights the key phrase as it is spoken), drag (pulls a progress bar, drops the new tier chip), click (presses a step or a setting: code and list scenes), toggle (flips a Control Center switch)
-  demo?: string; // split scenes: what each panel draws (bars, res, speed, size, ago); its figures are leftValue / rightValue and unit
+  demo?: string; // split scenes: what each panel draws (bars, res, speed, size, ago, balance: a seesaw that tips toward the side that weighs more); its figures are leftValue / rightValue and unit
   preset?: string; // ui scenes: which drawn interface (display, taskmgr, bios, terminal, gpupanel, gamemenu, frametime, speedtest, wifilist, router, keycaps, filemgr, diskbar, battery, tabmem, speclabel, leaderboard, partpicker, dimm, permissions); its data lives in text / items / value / accentText / leftValue / rightValue / code
   callout?: string; // a short tag (a figure or a key term) that pops up mid-scene, set by the pipeline from the narration
   calloutCue?: number; // seconds after the scene starts at which the narrator says it
   accentCue?: number; // seconds after the scene starts at which the narrator says the accent phrase: it pulses then (set by the pipeline from the voice timing)
   cursorCue?: number; // seconds after the scene starts at which the narrator says the phrase the pointer acts on (set by the pipeline from the voice timing; the pointer arrives then)
   transition?: string; // how this scene enters (see transitions.ts); varied automatically when empty
+  save?: boolean; // list scenes: shows the "Screenshot this" badge (set by MotionGraphic on the video's last checklist, never by the model)
   narration?: string; // spoken line (used by the pipeline for the voice; not drawn)
   durationInFrames: number;
 }

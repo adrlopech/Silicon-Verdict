@@ -27,7 +27,7 @@
   {
    "type": "textWithAccent",
    "text": "One unit,",
-   "narration": "One unit: a launch-price disc PS5, four hundred ninety-nine dollars. Stay for the last one.",
+   "narration": "Tech prices in consoles. One unit: a launch-price disc PS5. Stay for the last one.",
    "durationInFrames": 120,
    "accentText": "everything priced"
   },
@@ -112,14 +112,14 @@
   {
    "type": "textWithAccent",
    "text": "Next price tag",
-   "narration": "Next time you see a price tag, ask how many consoles it really is.",
+   "narration": "Honestly, I'd count every price tag in consoles. It hurts, but it works.",
    "durationInFrames": 110,
    "accentText": "ask this"
   },
   {
    "type": "outro",
    "text": "Priced in PS5s",
-   "narration": "Follow for more. Which price shocked you most: the stand or the Mac Pro?",
+   "narration": "Silicon verdict: the stand is the real shock. The stand or the Mac Pro?",
    "durationInFrames": 110,
    "accentText": "Follow for more",
    "items": [

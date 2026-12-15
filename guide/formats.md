@@ -74,8 +74,11 @@ Beyond the shared rules, `_format_problems` rejects a script when:
 | `rank` | `value` = position 5..1, `text` = item, `accentText` = why |
 | `quiz` | `items` = 3 options, `value` = correct option 1-3 |
 | `units` | `unit` = the unit's name (same in every scene), `value` = how many units, `text` = the thing, `accentText` = its own price or size |
-| `split` | `demo` = bars / res / speed / size / ago, `left` / `right` labels, `leftValue` / `rightValue`, `unit`. Allowed in versus, evolution, whatif, numbers, fails, hardware and priced |
+| `split` | `demo` = bars / res / speed / size / ago / balance (a seesaw that tips toward the side that weighs more), `left` / `right` labels, `leftValue` / `rightValue`, `unit`. Allowed in versus, evolution, whatif, numbers, fails, hardware and priced |
+| `source` | `kicker` = "Who · what" ("Microsoft · Windows docs"), `text` = a paraphrase of what that source documents (at most 10 words), `accentText` = the key words. At most one per video, any format; never a person or a quotation |
 | `headline` | `text` = headline, `kicker` = outlet in capitals, `accentText` = meaning, `unit` = how long ago |
+
+The last list of 3+ items in a video gets a "Screenshot this" badge (`SaveBadge`, set by `MotionGraphic`): it asks the viewer to keep the checklist.
 
 Demos: `remotion_studio/src/motion/sample_formats.json` (tier, versus, verdict, timeline) and `sample_ui.json`. Hand-written samples of the newer formats are in `data/scripts/sample_*.json`.
 

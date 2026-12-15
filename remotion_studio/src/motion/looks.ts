@@ -9,7 +9,7 @@ import type { Reveal } from './anim';
  * Every look is BLUE: the channel's colour in eight tonalities (cyan, ocean, indigo, cobalt, glass, paper, ice, blueprint), so the channel is recognisable
  * but two videos in a row never look alike. The pipeline picks one per video (services/looks.py) and passes its name in the props.
  */
-export type BgStyle = 'glow' | 'aurora' | 'mesh' | 'orbs' | 'dots' | 'blueprint' | 'mono' | 'stripes' | 'bokeh' | 'circuit' | 'waves' | 'spotlight' | 'rain';
+export type BgStyle = 'glow' | 'aurora' | 'mesh' | 'orbs' | 'dots' | 'blueprint' | 'mono' | 'stripes' | 'bokeh' | 'circuit' | 'waves' | 'spotlight' | 'rain' | 'plain';
 export type HudStyle = 'mono' | 'story' | 'brackets' | 'ticks';
 export type CameraStyle = 'drift' | 'push' | 'orbit' | 'handheld' | 'still';
 export type CaptionStyle = 'pill' | 'plain' | 'underline' | 'mono' | 'oneword' | 'twotone' | 'wordpill' | 'karaoke' | 'box' | 'bounce';
@@ -35,6 +35,7 @@ export interface Look {
   captions: CaptionStyle;
   scale: number; // headline size multiplier: bolder looks set the type bigger so the frame is filled
   decor: DecorStyle; // a design element that fills the empty lower part of text scenes
+  marker?: string; // the accent phrase is drawn as heavy ink over a highlighter stroke of this colour (instead of the italic serif in the accent colour)
 }
 
 export const LOOKS: Record<string, Look> = {
@@ -81,6 +82,9 @@ export const LOOKS: Record<string, Look> = {
   // deep sea: vertical streaks of cyan light falling through dark water
   deepsea: { name: 'deepsea', accent: '#35D0FF', accent2: '#0A5AA8', background: '#021426', text: '#FFFFFF', light: false, bg: 'rain', floorGrid: false, particles: 'dots', hud: 'mono', align: 'left', upper: false, sans: SPACE, camera: 'push',
     transitions: ['pushUp', 'shutter', 'zoomThrough', 'pushDown', 'glitch'], captions: 'karaoke', scale: 1.08, decor: 'bars' },
+  // NEW (Dec 2026): studio, the clean editorial look of long-form explainers: black heavy type on warm white, one electric blue, a yellow highlighter on the key phrase
+  studio: { name: 'studio', accent: '#1F5BFF', accent2: '#0A1220', background: '#F5F5F2', text: '#0B0B0F', light: true, bg: 'plain', floorGrid: false, particles: 'none', hud: 'story', align: 'left', upper: true, sans: SANS, camera: 'still',
+    transitions: ['pushLeft', 'wipe', 'fade', 'pushUp', 'zoomOut'], captions: 'underline', scale: 1.1, decor: 'none', marker: '#FFD43B' },
 };
 
 export const LOOK_NAMES = Object.keys(LOOKS);

@@ -10,6 +10,7 @@ import { Tier, Timeline, Verdict, Versus } from './formats';
 import { UiScene } from './ui';
 import { Headline, Quiz, Rank } from './scenes2';
 import { Split, Units } from './scenes3';
+import { Source } from './scenes4';
 import { CursorLayer } from './cursor';
 import { Captions, captionSpaceFor, chunkCaptions } from './captions';
 import { Callout, Decor, Shock } from './decor';
@@ -44,6 +45,7 @@ const SCENES: Record<MotionScene['type'], React.FC<{ scene: MotionScene }>> = {
   headline: Headline,
   split: Split,
   units: Units,
+  source: Source,
 };
 
 /** One scene wrapper: it enters with its own transition (varied per scene), drifts under a slow camera move, lands with an impact ring and thematic objects,
@@ -181,7 +183,12 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, theme = de
     const bigs = pickSeries<BigFxName>(scenes, BIG_FX, `${salt}b`, 5, (i) => (NO_EXTRAS.has(scenes[i].type) || i % 3 !== 0 ? null : STAGE_SCENES.has(scenes[i].type) && visuals[i] ? BIG_FX_LIGHT : BIG_FX));
     const segments = scenes.map((sc, i) => ({ start: starts[i], len: sc.durationInFrames }));
     const rehookAt = rehookIndex(starts, scenes.map((sc) => sc.durationInFrames));
-    return { starts, total: at, sceneIcons, fxs, visuals, reveals, moves, bigs, segments, rehookAt };
+    // the video's last checklist (a list of 3+ steps) asks the viewer to screenshot it: saves are a strong signal for Shorts
+    let saveAt = -1;
+    scenes.forEach((sc, i) => {
+      if (sc.type === 'list' && (sc.items?.length ?? 0) >= 3) saveAt = i;
+    });
+    return { starts, total: at, sceneIcons, fxs, visuals, reveals, moves, bigs, segments, rehookAt, saveAt };
   }, [scenes, title, lookName, hasCaptions]);
   const { starts, total: start, sceneIcons, fxs, visuals, reveals, moves, bigs, segments, rehookAt } = plan;
   // which scene is current (decides the light/dark variant of the shared background)
@@ -202,7 +209,8 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, theme = de
           <Background light={light} background={th.background} accent={th.accent} />
           {!flash && look.floorGrid && <Grid accent={th.accent} light={light} />}
           <Particles accent={th.accent} accent2={th.accent2} light={light} style={look.particles} />
-          {scenes.map((scene, i) => {
+          {scenes.map((scene0, i) => {
+            const scene = i === plan.saveAt ? { ...scene0, save: true } : scene0;
             const C = SCENES[scene.type] ?? BigText;
             const last = i === scenes.length - 1;
             return (

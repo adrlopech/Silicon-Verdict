@@ -3,6 +3,7 @@ import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { MONO, SANS } from './fonts';
 import { Accent, EASE_OUT, SafeBox, Words, clamp, fit, useTheme } from './primitives';
 import { BRAND_BLUE, MotionScene } from './types';
+import { Balance } from './scenes4';
 
 type P = { scene: MotionScene };
 
@@ -13,7 +14,9 @@ const fmt = (v: number) => (Math.abs(v) >= 100 || Number.isInteger(v) ? Math.rou
 /** A/B comparison in two stacked panels with the labels of each side on its corner and a divider chip between them.
  *  `demo` chooses what each panel draws: bars (default: a big figure and a proportional bar), res (the same shape drawn with few and with many pixels), speed (two runners racing at the two speeds),
  *  size (two squares whose AREAS follow the figures) or ago (a counter that counts up to how long ago, for then-versus-now). The figures come from leftValue / rightValue and `unit`. */
-export const Split: React.FC<P> = ({ scene }) => {
+export const Split: React.FC<P> = ({ scene }) => (scene.demo === 'balance' ? <Balance scene={scene} /> : <SplitPanels scene={scene} />);
+
+const SplitPanels: React.FC<P> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { theme, light } = useTheme();

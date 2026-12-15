@@ -51,7 +51,7 @@ A scene carries `text`, optional `accentText`, `kicker`, `value`, `items`, `code
 
 ## Looks
 
-Eight visual identities, all blue (`looks.ts`, chosen by `services/looks.py`): *obsidian*, *ocean*, *indigo*, *cobalt*, *glass*, *paper* (light), *ice* (blue monochrome), *blueprint*.
+Fifteen visual identities, all built on the channel blue (`looks.ts`, chosen by `services/looks.py`): *obsidian*, *ocean*, *indigo*, *cobalt*, *glass*, *paper* (light), *ice* (blue monochrome), *blueprint*, *neon*, *midnight*, *steel*, *electric*, *frost*, *deepsea* and *studio* (Dec 2026: black heavy type on warm white, the accent phrase under a yellow highlighter stroke, `marker` in the look; first choice for fix, decode, myth, simple, eli5, stop, rumor and review).
 A look sets the palette, the background (glow, aurora, gradient mesh, frosted spheres, dot matrix, grid), the particles, the headline typeface, left or centred layout, capitals,
 the camera move (drift, push, orbit, handheld, still), the pool of transitions, the HUD (mono line, story segments, corner brackets, ruler ticks) and the caption style.
 `choose_look` uses the format's affinities (`AFFINITY` in `services/looks.py`), never one of the last three looks (kept in `shorts_history.preset` as `remotion_motion:<look>`), and varies the pick by a hash of the topic.
@@ -135,6 +135,15 @@ A `ui` scene draws an interface that the cursor really uses. The data contract o
 3. **Visual break**: never three headline scenes in a row.
 4. **Two-option vote**: the outro narration ends with "A or B?" and `pinned_comment` repeats it ("A or B? Reply with one word.", at most 120 characters).
 5. **Pace**: at most 17 words of narration per scene (24 in tier/versus), so the screen changes every 5-6 seconds.
+
+Generated scripts also pass `voice_problems()` (Dec 2026, from the lessons of the mr miro channel: YouTube demotes AI scripts that read as mass-produced):
+
+6. **Human voice**: one first-person take in the second half ("Honestly, I'd skip it.") and, in the prompt only, one dry aside or joke tied to the topic.
+7. **Signature**: the outro narration starts with "Silicon verdict:" and a one-line verdict, then the vote.
+8. **Search words said**: at least half of the meaningful words of the title's searched phrase (before " | ", digits aside) are said in the first three scenes.
+9. **Shown hook**: scene 1 may be a counter, split, versus or ui scene (the figure or the contrast shown) instead of a headline (`HOOK_TYPES`).
+
+The banked scripts are not held to 6-8; the "Every X" builder adds "Worth it today?" early and the signature with the S-tier pick.
 
 All 241 banked scripts (`docs/generated_scripts/bank/` and the unused `story_bank` rows) were brought up to these rules on 9 Nov 2026 by `scripts/update_bank_scripts.py` (idempotent; `--dry-run`, `--backup`).
 `tests/test_motion_validators.py` fails if a banked script breaks a rule.

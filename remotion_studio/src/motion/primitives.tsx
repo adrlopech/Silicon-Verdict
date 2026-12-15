@@ -181,6 +181,14 @@ export const Background: React.FC<{ light: boolean; background: string; accent: 
       </AbsoluteFill>
     );
   }
+  if (look.bg === 'plain') {
+    // flat warm white, a barely visible paper grain at the edges: nothing competes with the type
+    return (
+      <AbsoluteFill style={{ background: base }}>
+        <AbsoluteFill style={{ background: 'radial-gradient(ellipse 90% 70% at 50% 45%, transparent 60%, rgba(10,18,32,0.06) 100%)' }} />
+      </AbsoluteFill>
+    );
+  }
   if (look.bg === 'mono') {
     return (
       <AbsoluteFill style={{ background: base }}>
@@ -354,6 +362,16 @@ export const Accent: React.FC<{ text?: string; size: number; delay?: number }> =
   const raw = spring({ frame: frame - delay, fps, config: { damping: 10, stiffness: 130, mass: 0.9 } });
   const s = Math.min(1, raw);
   const ul = interpolate(frame, [delay + 16, delay + 32], [0, 1], { ...clamp, easing: EASE_OUT }); // the underline is drawn after the phrase lands
+  if (look.marker) {
+    // editorial highlighter: heavy upright ink, the marker stroke sweeps in behind it (again when the narrator says it)
+    const sweep = cue != null ? interpolate(frame, [cue - 4, cue + 10], [0, 1], { ...clamp, easing: EASE_OUT }) : interpolate(frame, [delay + 8, delay + 22], [0, 1], { ...clamp, easing: EASE_OUT });
+    const msize = fit(size * 0.92, text.length, 900, look.upper ? 0.72 : 0.6, 44);
+    return (
+      <div data-cursor="accent" style={{ maxWidth: 940, fontFamily: look.sans, fontWeight: 900, fontSize: msize, lineHeight: 1.08, letterSpacing: -msize * 0.03, textTransform: look.upper ? 'uppercase' : 'none', color: light ? '#0B0B0F' : theme.text, opacity: s, transformOrigin: look.align === 'left' ? '0% 50%' : '50% 50%', transform: `translateY(${(1 - raw) * msize * 0.3}px) scale(${1 + 0.06 * pulse})` }}>
+        <span style={{ backgroundImage: `linear-gradient(${look.marker}, ${look.marker})`, backgroundRepeat: 'no-repeat', backgroundPosition: '0 62%', backgroundSize: `${sweep * 100}% 78%`, padding: '0 10px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone' }}>{text}</span>
+      </div>
+    );
+  }
   return (
     <div data-cursor="accent" style={{ maxWidth: 888, fontFamily: SERIF, fontStyle: 'italic', fontWeight: 400, fontSize: size, lineHeight: 1.0, color: theme.accent, opacity: s, transformOrigin: look.align === 'left' ? '0% 50%' : '50% 50%', transform: `translateY(${(1 - raw) * size * 0.5}px) scale(${(0.6 + 0.4 * raw) * (1 + 0.14 * pulse)}) rotate(${(1 - raw) * -5}deg)`, filter: `blur(${(1 - s) * 10}px)`, textShadow: light ? 'none' : `0 0 ${size * (0.35 + pulse * 0.5)}px ${theme.accent}${pulse > 0.05 ? 'CC' : '66'}` }}>
       <span style={{ backgroundImage: `linear-gradient(90deg, ${theme.accent}, ${theme.accent2 ?? theme.accent})`, backgroundRepeat: 'no-repeat', backgroundPosition: '0 100%', backgroundSize: `${ul * 100}% ${Math.max(3, Math.round(size * 0.04))}px`, paddingBottom: Math.round(size * 0.07), boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone' }}>

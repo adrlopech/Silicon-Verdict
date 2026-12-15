@@ -436,7 +436,7 @@ def test_python_and_remotion_agree_on_the_looks():
 
 
 def test_every_format_has_valid_affinities():
-    assert all(set(v) <= set(LOOKS) for v in AFFINITY.values()) and len(LOOKS) == 14
+    assert all(set(v) <= set(LOOKS) for v in AFFINITY.values()) and len(LOOKS) == 15
 
 
 def test_a_look_is_not_reused_within_the_last_videos():
@@ -826,3 +826,57 @@ def test_duplicate_topics_are_caught():
     assert duplicate_of("What If Your PC Had No Fans?", chan) is None
     assert duplicate_of("How Much RAM Do You Need in 2026?", chan) is None
     assert duplicate_of("4 Graphics Card Myths That Cost You Money", ["Myth or Fact #9: 5 Graphics Card Myths You Still Believe #siliconverdict #gpu"])
+
+
+# ---- ideas from long-form explainers (Dec 2026): source card, balance demo, studio look ----
+def test_source_scene_needs_who_and_what_and_appears_once():
+    from services.motion_generator import _format_problems
+
+    good = MotionSceneModel(type="source", text="Windows uses spare RAM as cache", kicker="Microsoft · Windows docs", narration="Microsoft documents it.", durationInFrames=90)
+    vague = MotionSceneModel(type="source", text="Windows uses spare RAM as cache", kicker="Experts", narration="Experts say so.", durationInFrames=90)
+    proj = lambda sc: MotionProject(topic="t", screen_title="Test", title="A test title #siliconverdict", description="One.", tags=["a"] * 6, pinned_comment="Why?", scenes=sc, format="fix")  # noqa: E731
+    assert not any("source" in p for p in _format_problems(proj([good]), "fix"))
+    assert any("Who · what" in p for p in _format_problems(proj([vague]), "fix"))
+    assert any("at most one source" in p for p in _format_problems(proj([good, good]), "fix"))
+
+
+def test_balance_is_a_split_demo():
+    from services.motion_generator import SPLIT_DEMOS, _format_problems
+
+    tip = MotionSceneModel(type="split", demo="balance", text="What matters more?", left="RAM", right="GPU", leftValue=5, rightValue=60, unit="%", narration="RAM adds five percent, the GPU sixty percent.", durationInFrames=120)
+    assert "balance" in SPLIT_DEMOS
+    proj = MotionProject(topic="t", screen_title="Test", title="A test title #siliconverdict", description="One.", tags=["a"] * 6, pinned_comment="Why?", scenes=[tip], format="versus")
+    assert not any("demo" in p for p in _format_problems(proj, "versus"))
+
+
+def test_studio_look_is_registered_on_both_sides():
+    ts = (Path(__file__).resolve().parents[1] / "remotion_studio" / "src" / "motion" / "looks.ts").read_text(encoding="utf-8")
+    assert "studio: { name: 'studio'" in ts and "marker:" in ts
+    assert "studio" in LOOKS and "studio" in AFFINITY["myth"]
+
+
+# ---- human voice, shown hook and spoken search words (Dec 2026, from mr miro's channel lessons) ----
+def _voice_project(take="Honestly, I'd buy the cheaper one.", outro="Silicon verdict: sixteen is plenty. Team sixteen or team thirty-two?", first="How much RAM do you need for gaming?", first_type="bigText"):
+    lines = [first, "Most people overbuy.", "Windows uses spare memory as a cache.", "Games use about ten gigabytes today.", "Browsers eat the rest.", take, "Thirty-two helps creators.", outro]
+    types = [first_type, "card", "counter", "list", "textWithAccent", "card", "list", "outro"]
+    scenes = [MotionSceneModel(type=t, text="Short line", narration=n, durationInFrames=90, value=10 if t == "counter" else None) for t, n in zip(types, lines)]
+    return MotionProject(topic="t", screen_title="Test", title="How Much RAM Do You Need in 2026? #siliconverdict", description="One.", tags=["a"] * 6, pinned_comment="16 or 32? Reply with one word.", scenes=scenes)
+
+
+def test_voice_needs_a_take_the_signature_and_the_search_words():
+    from services.motion_generator import search_phrase, voice_problems
+
+    assert voice_problems(_voice_project()) == []
+    assert any("first-person take" in p for p in voice_problems(_voice_project(take="Creators need more.")))
+    assert any("Silicon verdict" in p for p in voice_problems(_voice_project(outro="Team sixteen or team thirty-two?")))
+    assert any("searched words" in p for p in voice_problems(_voice_project(first="Your PC wastes memory.")))
+    assert search_phrase("Intel or AMD for Gaming? | Spec Duel #13") == "Intel or AMD for Gaming?"
+
+
+def test_the_hook_may_show_the_figure():
+    from services.motion_generator import HOOK_TYPES
+
+    assert {"counter", "split", "versus", "ui"} <= set(HOOK_TYPES)
+    probs = make_validator(retention=True)(_voice_project(first_type="counter"))
+    assert not any("first scene must be" in p for p in probs)
+    assert any("first scene must be" in p for p in make_validator(retention=True)(_voice_project(first_type="list")))

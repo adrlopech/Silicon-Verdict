@@ -5,6 +5,7 @@ import { useLook } from './looks';
 import { MONO, SANS } from './fonts';
 import { BRAND_BLUE, MotionScene, SAFE_BOTTOM, SAFE_TOP } from './types';
 import { VoteCards, voteOptions } from './polish';
+import { SaveBadge } from './scenes4';
 
 type P = { scene: MotionScene };
 
@@ -89,6 +90,7 @@ export const ListScene: React.FC<P> = ({ scene }) => {
   const itemSize = fit(70, Math.max(1, ...items.map((t) => t.length)), 760, 0.52, 42);
   return (
     <SafeBox gap={46}>
+      {scene.save && <SaveBadge />}
       <Kicker text={scene.kicker} />
       <Words text={scene.text} size={100} />
       <Accent text={scene.accentText} size={120} delay={8} />

@@ -7,8 +7,8 @@
   python scripts/genera_batch.py --date 2026-12-01 # start looking for posting days from another UTC date (default: tomorrow)
 
 What it does
- 1. Formats: scores every format with the YouTube Analytics numbers (average % viewed 60 %, engaged views 40 %, views-weighted, joined with
-    shorts_history); formats with no data yet count as "unknown" and keep their FORMAT_WEIGHTS prior. The batch is 6 DIFFERENT formats:
+ 1. Formats: scores every format with the YouTube Analytics numbers (stayed-to-watch % = engaged views / views first, then views in the first 3 days;
+    a format needs 2+ published videos to count as proven; views-weighted, joined with shorts_history); formats with no data yet count as "unknown" and keep their FORMAT_WEIGHTS prior. The batch is 6 DIFFERENT formats:
     the 2 best proven ones, 1 exploration (the format with the fewest published videos) and weighted draws for the rest. No data at all = weighted draws.
  2. Days and hours (UTC): the next 3 posting days (Tue/Thu/Sat) from --date, 2 slots a day. data/batches/log.json remembers the slot of every scheduled video;
     once slots have 2+ videos with views, they are ranked by average views and the best 2 are used. Until then DAILY_SLOTS_UTC (US morning + EU evening).
@@ -59,6 +59,7 @@ def format_stats() -> Dict[str, Dict[str, float]]:
         prev = out.setdefault(name, {"videos": 0, "views": 0, "score": 0.0})
         tot = prev["views"] + g["views"]
         prev["score"] = (prev["score"] * prev["views"] + score * g["views"]) / tot if tot else score
+        prev["engaged"] = (prev.get("engaged", 0.0) * prev["views"] + g["engaged"] * g["views"]) / tot if tot else g["engaged"]  # % of viewers who stayed instead of swiping away
         prev["videos"] += g["videos"]
         prev["views"] = tot
     for g in early_groups(rep["videos"], "format"):  # the fair comparison: views in each video's first 3 days, whatever its age
@@ -70,6 +71,9 @@ def format_stats() -> Dict[str, Dict[str, float]]:
     return out
 
 
+PROVEN_MIN_VIDEOS = 2  # one video is not evidence: the same idea can get 300 K views on one channel and 2 K on another
+
+
 def pick_formats(stats: Dict[str, Dict[str, float]], rng: random.Random, n: int = 4, avoid: Optional[List[str]] = None) -> List[Dict[str, Any]]:
     from services.motion_generator import FORMAT_WEIGHTS, FORMATS
     pool = [f for f in FORMATS if f not in ("easter",) and f in FORMAT_WEIGHTS and f not in (avoid or [])]
@@ -79,10 +83,13 @@ def pick_formats(stats: Dict[str, Dict[str, float]], rng: random.Random, n: int 
         if fmt not in [c["format"] for c in chosen]:
             chosen.append({"format": fmt, "why": why})
 
-    proven = sorted([f for f in pool if stats.get(f, {}).get("videos", 0) >= 1 and stats[f]["views"] >= 100], key=lambda f: (-stats[f].get("early_per_video", 0.0), -stats[f]["score"]))
+    # the one number that decides a Short's reach is how many viewers STAYED instead of swiping away (engaged views / views); raw views of a new channel are noise,
+    # so a format needs PROVEN_MIN_VIDEOS videos before it counts as proven, and proven formats are ranked by stayed-to-watch first, early views second
+    proven = sorted([f for f in pool if stats.get(f, {}).get("videos", 0) >= PROVEN_MIN_VIDEOS and stats[f]["views"] >= 100],
+                    key=lambda f: (-stats[f].get("engaged", 0.0), -stats[f].get("early_per_video", 0.0), -stats[f]["score"]))
     for f in proven[:2]:
         early = f", {stats[f]['early_per_video']:.0f} views per video in 3 days (n={stats[f]['early_videos']})" if stats[f].get("early_videos") else ""
-        add(f, f"proven: {stats[f]['score']:.0f} points over {stats[f]['videos']} video(s), {stats[f]['views']:.0f} views{early}")
+        add(f, f"proven: {stats[f].get('engaged', 0.0):.0f} % stayed to watch over {stats[f]['videos']} video(s), {stats[f]['views']:.0f} views{early}")
     explore = sorted(pool, key=lambda f: (stats.get(f, {}).get("videos", 0), -FORMAT_WEIGHTS.get(f, 1)))
     for f in explore:
         if len(chosen) >= 3:
