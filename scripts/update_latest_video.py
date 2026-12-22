@@ -72,11 +72,13 @@ def _clean_title(t: str) -> str:
 
 
 SERIES_RE = re.compile(r"^(?P<series>[^:#]{2,28}#\d+):\s*(?P<rest>.+)$")
+SERIES_END_RE = re.compile(r"^(?P<rest>.+?)\s*\|\s*(?P<series>[^|#]{2,28}#\d+)$")  # search-first titles carry the series at the end
 
 
 def split_series(title: str) -> tuple:
-    """'Myth or Fact #9: 5 Graphics Card Myths' -> ('Myth or Fact #9', '5 Graphics Card Myths'); a title without a numbered series -> ('', title)."""
-    m = SERIES_RE.match(title)
+    """'Myth or Fact #9: 5 Graphics Card Myths' -> ('Myth or Fact #9', '5 Graphics Card Myths'); '5 Graphics Card Myths | Myth or Fact #9' -> the same;
+    a title without a numbered series -> ('', title)."""
+    m = SERIES_RE.match(title) or SERIES_END_RE.match(title)
     return (m.group("series").strip(), m.group("rest").strip()) if m else ("", title)
 
 
@@ -112,7 +114,7 @@ def update_wall(s: str, videos: list) -> str:
         return s
     for v in videos:
         if not (RECENT_DIR / f"{v['id']}.jpg").exists():
-            save_cover(v["id"], RECENT_DIR / f"{v['id']}.jpg", height=480)
+            save_cover(v["id"], RECENT_DIR / f"{v['id']}.jpg", height=960)
     for f in RECENT_DIR.glob("*.jpg"):
         if f.stem not in ids:
             f.unlink()

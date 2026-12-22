@@ -91,22 +91,22 @@ def main():
                      f'<h3>{html.escape(text)}</h3>{paras(body)}</article>')
         sections += f'<section class="updays"><h2 class="up-day">{label}<small>{len(items)} update{"s" if len(items) != 1 else ""}</small></h2>{rows}</section>'
     page = f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="paper">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Every update — Silicon Verdict</title>
   <meta name="description" content="Every push to the Silicon Verdict project, in detail, newest first.">
-  <meta name="theme-color" content="#05070C">
+  <meta name="theme-color" content="#0A3FD1">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="site.css">
-  <script src="looks.js"></script>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="inner.css">
 </head>
 <body>
   <div id="progress"></div>
-  <div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
   <header class="pill-wrap">
     <nav class="navpill" aria-label="Main">
       <a href="index.html" class="brand"><img src="logo.svg" alt="" width="40" height="40"><span>Silicon<b>Verdict</b></span></a>
@@ -116,9 +116,9 @@ def main():
     </nav>
   </header>
   <main class="container">
-    <section class="hero">
-      <span class="tile lg" aria-hidden="true"><span class="ui" style="--i:url(assets/icons/ui-sparkles.svg)"></span></span>
-      <h1>Every <span class="grad">update</span></h1>
+    <section class="hero"><div class="pobs" aria-hidden="true"><span class="po po1"><img src="assets/objects/ram.svg" alt="" width="900" height="520"></span><span class="po po2"><img src="assets/objects/fan.svg" alt="" width="900" height="520"></span></div>
+      
+      <h1>Every <mark>update</mark></h1>
       <p class="lead">{n} changes pushed to the project, newest first, each with the full note written when it was made.</p>
       <div class="btns"><a class="btn btn-s" href="how-it-works.html#changelog">&larr; Back to Under the hood</a></div>
     </section>
@@ -137,7 +137,7 @@ def main():
   </footer>
   <script src="site.js"></script>
   <script src="nav.js"></script>
-  <script src="premium.js" defer></script>
+  <script src="inner.js"></script>
 </body>
 </html>
 '''

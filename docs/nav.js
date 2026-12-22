@@ -28,7 +28,7 @@
   var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
   var tick = function () {
     var cur = -1, vh = window.innerHeight;
-    secs.forEach(function (s, n) { if (s && s.getBoundingClientRect().top < vh * .4) cur = n; });
+    secs.forEach(function (s, n) { if (!s) return; var r = s.getBoundingClientRect(); if (r.top < vh * .4 && r.bottom > vh * .4) cur = n; });
     links.forEach(function (a, n) { a.classList.toggle('active', n === cur); });
   };
   window.addEventListener('scroll', tick, { passive: true });

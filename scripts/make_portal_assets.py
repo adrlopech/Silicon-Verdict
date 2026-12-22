@@ -107,5 +107,5 @@ if __name__ == "__main__":
     tile_png(32).save(DOCS / "favicon-32.png")
     tile_png(192).save(DOCS / "icon-192.png")
     tile_png(180, rounded=False).convert("RGB").save(DOCS / "apple-touch-icon.png")
-    og_image().save(DOCS / "og-image.png")
+    # og-image.png now comes from the home page itself: scripts/make_readme_art.mjs and make_readme_art.py
     print("ok")

@@ -61,7 +61,10 @@ a few seconds) and run `scripts/update_latest_video.py`: the cover stays as the 
 
 ## The portal
 
-`docs/` is a static site (GitHub Pages, `.nojekyll`): `index.html` (hero, formats, cursor, looks), `changelog.html` (built from `git log` by `scripts/build_updates_page.py`), `terms.html`, `privacy.html`,
+`docs/` is a static site (GitHub Pages, `.nojekyll`) in the poster language of the covers (Anton capitals, yellow marker, cobalt and ink; both fonts are local files). `base.css` holds the colours, navigation, buttons and footer of every page.
+The home page (`index.html`, `home.css`, `home.js`) is driven by the scroll: a PC comes apart and a real Short plays frame by frame in a phone (120 stills in `assets/scrub/`: six moments of twenty frames), then the rail of Shorts, the seven steps, the deck of formats and the ring of looks.
+The class `fx` on `<html>` switches that on; without JavaScript or with reduced motion the same markup is a plain page, so keep both working. The inner pages use `site.css` (layouts) with `inner.css` and `inner.js`. The drawn PC parts in `assets/objects/` are exports of `remotion_studio/src/motion/hero.tsx`.
+After a visible change of the home page, refresh the README art and the share image with `scripts/make_readme_art.mjs` and `scripts/make_readme_art.py`. Other pages: `changelog.html` (built from `git log` by `scripts/build_updates_page.py`), `terms.html`, `privacy.html`,
 `callback.html` and the TikTok developer verification files. Pages rebuild on every push. After editing, run `python3 docs/check_portal.py`.
 Assets of the portal come from `scripts/make_portal_assets.py` and `scripts/make_brand_assets.py`.
 
