@@ -5,8 +5,8 @@ import time
 from scripts.genera_batch import run_plan
 
 
-def make_plan(n: int, fmt: str = "myth"):
-    return [{"format": fmt, "slot": f"{13 + 3 * i:02d}:00", "name": f"v{i}"} for i in range(n)]
+def make_plan(n: int, fmt: str = ""):
+    return [{"format": fmt or ["myth", "tier", "fix", "top5"][i], "slot": f"{13 + 3 * i:02d}:00", "name": f"v{i}"} for i in range(n)]
 
 
 def test_stages_overlap_and_order_is_kept():
@@ -120,3 +120,48 @@ def test_week_schedule_is_tue_thu_sat_two_a_day():
     slots = assign_days(6, days, ["13:00", "19:00"])
     assert [s for _, s in slots] == ["13:00"] * 3 + ["19:00"] * 3  # the 3 best picks take the best slot, one per day
     assert [d for d, _ in slots] == days + days  # every day gets exactly 2 videos
+
+
+def test_two_scripts_are_written_at_once_but_never_two_of_a_format():
+    running, peak, lock, together = set(), [0], threading.Lock(), []
+
+    def prepare(p):
+        with lock:
+            running.add(p["name"]); peak[0] = max(peak[0], len(running)); together.append(sorted(running))
+        time.sleep(0.1)
+        with lock:
+            running.discard(p["name"])
+        return p["name"]
+    done = []
+    plan = [{"format": f, "slot": "13:00", "name": f"{f}{i}"} for i, f in enumerate(["fix", "tier", "top5", "top5", "myth"])]
+    run_plan(plan, prepare, lambda prep: time.sleep(0.05) or {"res": prep}, lambda p, res, now: done.append(p["name"]))
+    assert done == [p["name"] for p in plan] and peak[0] == 2
+    assert not any({"top52", "top53"} <= set(t) for t in together)
+
+
+def test_a_video_waits_for_the_previous_one_of_its_format_and_ends_overlap():
+    events, lock, render = [], threading.Lock(), threading.Lock()
+
+    def log(*e):
+        with lock:
+            events.append(e)
+
+    def finish(prep):
+        with render:
+            log("render", prep); time.sleep(0.05)
+        log("mix", prep); time.sleep(0.15); log("end", prep)
+        return {"res": prep}
+    plan = [{"format": f, "slot": "13:00", "name": n} for f, n in (("fix", "a"), ("tier", "b"), ("tier", "c"))]
+    run_plan(plan, lambda p: log("prepare", p["name"]) or p["name"], finish, lambda p, res, now: None)
+    assert events.index(("render", "b")) < events.index(("end", "a"))  # b renders while the sound of a is mixed
+    assert events.index(("prepare", "c")) > events.index(("end", "b"))  # c needs the series number b leaves behind
+
+
+def test_hand_written_scripts_are_checked_before_the_batch(tmp_path, monkeypatch):
+    import scripts.genera_batch as gb
+
+    good = {"format": "versus", "script": "data/scripts/sample_split.json"}
+    assert gb.script_errors([good, {"format": "fix"}]) == []
+    (tmp_path / "broken.json").write_text("{}")
+    errors = gb.script_errors([{"format": "fix", "script": str(tmp_path / "broken.json")}, {"format": "fix", "script": "data/scripts/none.json"}, {**good, "format": "fix"}])
+    assert len({e.split(": ")[0] for e in errors}) == 3

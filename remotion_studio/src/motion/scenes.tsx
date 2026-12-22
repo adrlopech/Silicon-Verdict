@@ -12,16 +12,16 @@ type P = { scene: MotionScene };
 export const BigText: React.FC<P> = ({ scene }) => (
   <SafeBox>
     <Kicker text={scene.kicker} />
-    <Words text={scene.text} size={scene.text.length > 18 ? 150 : 190} upper />
-    {scene.accentText && <Accent text={scene.accentText} size={150} delay={14} />}
+    <Words text={scene.text} size={scene.hook ? 132 : scene.text.length > 18 ? 150 : 190} upper />
+    {scene.accentText && <Accent text={scene.accentText} size={scene.hook ? 112 : 150} delay={scene.hook ? 0 : 14} />}
   </SafeBox>
 );
 
 export const TextWithAccent: React.FC<P> = ({ scene }) => (
   <SafeBox gap={12}>
     <Kicker text={scene.kicker} />
-    <Words text={scene.text} size={scene.text.split(' ').length > 3 ? 112 : 136} />
-    <Accent text={scene.accentText} size={scene.text.split(' ').length > 3 ? 150 : 176} delay={12} />
+    <Words text={scene.text} size={scene.hook ? 116 : scene.text.split(' ').length > 3 ? 112 : 136} />
+    <Accent text={scene.accentText} size={scene.hook ? 112 : scene.text.split(' ').length > 3 ? 150 : 176} delay={scene.hook ? 0 : 12} />
   </SafeBox>
 );
 
@@ -64,10 +64,10 @@ export const Counter: React.FC<P> = ({ scene }) => {
   const dots = 12;
   const numSize = fit(210, digits + (scene.unit ? scene.unit.length * 0.55 + 0.4 : 0), 900, 0.62, 80);
   return (
-    <SafeBox gap={40}>
+    <SafeBox gap={scene.compact ? 18 : 40}>
       <Kicker text={scene.kicker} />
-      <Words text={scene.text} size={104} />
-      <Accent text={scene.accentText} size={132} delay={10} />
+      <Words text={scene.text} size={scene.compact ? 80 : 104} />
+      <Accent text={scene.accentText} size={scene.compact ? 88 : 132} delay={10} />
       <div data-cursor="number" style={{ fontFamily: MONO, fontWeight: 500, fontSize: numSize, letterSpacing: 6, color: light ? '#0A1220' : theme.text, textShadow: light ? 'none' : `0 0 40px ${theme.accent}55`, marginTop: 10 }}>
         {shown.toLocaleString('en-US')}
         {scene.unit && <span style={{ fontSize: numSize * 0.38, color: theme.accent, marginLeft: 14 }}>{scene.unit}</span>}
@@ -248,21 +248,33 @@ export const Flash: React.FC<P> = ({ scene }) => {
   );
 };
 
+/** The last screen: this video's verdict, stamped, and the two options of the vote as big A / B cards. Everything is readable within half a second: the scene is short and the loop follows. */
 export const Outro: React.FC<P> = ({ scene }) => {
   const vote = voteOptions(scene);
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { theme } = useTheme();
-  const s = spring({ frame: frame - 4, fps, config: { damping: 14, stiffness: 90 } });
-  const longest = Math.max(1, ...scene.text.split(/\s+/).map((w) => w.length));
-  const outroSize = fit(scene.text.length > 8 ? 170 : 230, longest, 900, 0.74, 70);
+  const { theme, light } = useTheme();
+  const look = useLook();
+  const asks = /\?\s*$/.test(scene.text) || !vote; // "YOUR PICK?" or a sign-off: there is no verdict to stamp
+  const s = spring({ frame: frame - 1, fps, config: { damping: 13, stiffness: 210, mass: 0.7 } });
+  const words = scene.text.split(/\s+/);
+  const longest = Math.max(1, ...words.map((w) => w.length));
+  const size = fit(vote ? (scene.text.length > 16 ? 122 : 150) : scene.text.length > 8 ? 170 : 230, longest, 900, 0.74, 70);
+  const bar = interpolate(frame, [6, 20], [0, 1], { ...clamp, easing: EASE_OUT });
   return (
     <>
-      <Burst delay={8} color={theme.accent} cy={SAFE_TOP + 560} />
-      <SafeBox gap={26}>
-        <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: outroSize, letterSpacing: -outroSize * 0.025, maxWidth: 940, lineHeight: 1.02, color: theme.text, textTransform: 'uppercase', transform: `scale(${0.7 + 0.3 * s})`, opacity: Math.min(1, s * 1.5), textShadow: `0 0 60px ${theme.accent}77` }}>{scene.text}</div>
-        <Accent text={scene.accentText} size={vote ? 96 : 120} delay={16} />
-        {vote && <VoteCards a={vote[0]} b={vote[1]} delay={26} />}
+      <Burst delay={4} color={theme.accent} cy={SAFE_TOP + 420} />
+      <SafeBox gap={30}>
+        {!asks && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '14px 30px 14px 20px', borderRadius: 999, background: theme.accent, color: light ? '#FFFFFF' : '#05070C', fontFamily: look.sans, fontWeight: 900, fontSize: 38, letterSpacing: 2, textTransform: 'uppercase', transform: `scale(${0.8 + 0.2 * s})`, transformOrigin: look.align === 'left' ? '0% 50%' : '50% 50%' }}>
+            <svg width={44} height={44} viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" strokeWidth={3.6} strokeLinecap="round" strokeLinejoin="round" /></svg>
+            Silicon Verdict
+          </div>
+        )}
+        <div style={{ fontFamily: look.sans, fontWeight: 900, fontSize: size, letterSpacing: -size * 0.025, maxWidth: 900, lineHeight: 1.02, color: light ? '#0B0B0F' : theme.text, textTransform: 'uppercase', transform: `scale(${1.18 - 0.18 * s})`, transformOrigin: look.align === 'left' ? '0% 50%' : '50% 50%', opacity: Math.min(1, s * 2), textShadow: light ? 'none' : `0 0 60px ${theme.accent}77` }}>{scene.text}</div>
+        {!asks && <div style={{ width: 260 * bar, height: 10, borderRadius: 5, background: `linear-gradient(90deg, ${theme.accent}, ${theme.accent2 ?? theme.accent})` }} />}
+        {!vote && <Accent text={scene.accentText} size={120} delay={12} />}
+        {vote && <VoteCards a={vote[0]} b={vote[1]} delay={9} />}
       </SafeBox>
     </>
   );

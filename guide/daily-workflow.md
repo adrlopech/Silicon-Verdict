@@ -21,7 +21,10 @@ With no analytics available all six are weighted draws. Pass `--avoid fix,top5` 
 `data/batches/log.json` remembers the slot of every scheduled video; once two or more slots have at least two videos with views, slots are ranked by average views and the best 2 are used.
 The 3 best formats take the best slot, one on each day; the other 3 take the second slot.
 
-## 2. Produce and schedule on YouTube
+## 2. Write the scripts, then produce and schedule on YouTube
+
+Since 2026-12-22 the assistant writes the six scripts by hand (`data/scripts/*.json`) and passes them with `--topics FILE`: no LLM call, no banked script. With `--plan --topics FILE` all of them are validated
+at once before any voice credit is spent. A hand-written script has no automatic fact-check: its figures are verified while writing.
 
 ```bash
 PYTHONPATH=. .venv/bin/python scripts/genera_batch.py --date 2026-12-01 > /tmp/genera.log 2>&1

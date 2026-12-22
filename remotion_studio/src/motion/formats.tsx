@@ -134,7 +134,7 @@ export const Versus: React.FC<P> = ({ scene }) => {
           {scene.unit && <span style={{ fontSize: 40, color, marginLeft: 8 }}>{scene.unit}</span>}
         </div>
         <div style={{ width: 230, height: h, borderRadius: '22px 22px 6px 6px', background: `linear-gradient(180deg, ${color}, ${color}55)`, boxShadow: glow ? `0 0 ${60 * glow}px ${color}` : `0 0 18px ${color}44`, opacity: winner === 'none' || isWin ? 1 : 1 - 0.35 * crown }} />
-        <div style={{ marginTop: 18, height: 50, fontFamily: SANS, fontWeight: 900, fontSize: fit(46, (label ?? '').length, 380, 0.6, 26), textTransform: 'uppercase', letterSpacing: 1, color: text, textAlign: 'center' }}>{label}</div>
+        <div style={{ marginTop: 18, height: 50, fontFamily: SANS, fontWeight: 900, fontSize: fit(46, (label ?? '').length, 380, 0.76, 22), whiteSpace: 'nowrap', textTransform: 'uppercase', letterSpacing: 0, color: text, textAlign: 'center' }}>{label}</div>
       </div>
     );
   };

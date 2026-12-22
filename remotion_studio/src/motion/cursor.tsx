@@ -15,6 +15,8 @@ import { CursorAction, FPS, HEIGHT, MotionScene, SAFE_BOTTOM, TIER_DROP, TIER_GR
  */
 const KNOWN: CursorAction[] = ['click', 'select', 'drag', 'toggle'];
 
+export const LAYOUT_EVENT = 'sv-layout';
+
 type Box = { x: number; y: number; w: number; h: number };
 type Targets = Partial<Record<'text' | 'accent' | 'item' | 'number' | 'code' | 'bar' | 'fill' | 'newitem' | 'target', Box[]>>;
 const KINDS = ['text', 'accent', 'item', 'number', 'code', 'bar', 'fill', 'newitem', 'target'] as const;
@@ -146,6 +148,18 @@ export const CursorLayer: React.FC<Props> = ({ scenes, starts, current, accent }
   const pending = useRef<number | null>(null); // the open delayRender handle, if any
   const handledFrame = useRef(-1); // the last frame whose targets were measured
   const needsTargets = !!action && action !== 'toggle';
+  // a scene shell may lift its text after its first layout: it announces it (LAYOUT_EVENT) and the targets are measured again before the frame is captured
+  const live = useRef({ current, needsTargets });
+  live.current = { current, needsTargets };
+  useLayoutEffect(() => {
+    const again = () => {
+      if (!live.current.needsTargets) return;
+      const m = measure(live.current.current);
+      setTargets((prev) => (same(prev, m) ? prev : m));
+    };
+    window.addEventListener(LAYOUT_EVENT, again);
+    return () => window.removeEventListener(LAYOUT_EVENT, again);
+  }, []);
   // the targets are measured from the live DOM once per frame; the frame waits (delayRender) until the measurement has been applied
   if (needsTargets && handledFrame.current !== frame && pending.current === null) pending.current = delayRender('cursor targets');
   useLayoutEffect(() => {

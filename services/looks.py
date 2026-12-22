@@ -33,7 +33,11 @@ AFFINITY = {
     "priced": ("cobalt", "neon", "obsidian", "electric", "indigo", "ocean"),
     None: LOOKS,
 }
+LIGHT_LOOKS = ("studio", "paper")  # after two dark videos the next one is light, whatever its format: a feed of dark blue covers reads as one video
 AVOID_LAST = 3  # a look is not used again until three other videos have been made
+
+
+_picked: List[str] = []  # looks chosen by this process, newest first
 
 
 def recent_looks(limit: int = AVOID_LAST) -> List[str]:
@@ -51,8 +55,16 @@ def recent_looks(limit: int = AVOID_LAST) -> List[str]:
 
 def choose_look(fmt: Optional[str], topic: str = "", recent: Optional[List[str]] = None) -> str:
     """The look of a video: from the format's affinities, skipping the recent ones, starting at a point set by the topic so the same format varies from video to video."""
-    recent = recent_looks() if recent is None else recent
+    live = recent is None
+    recent = _picked[:AVOID_LAST] + recent_looks() if recent is None else recent  # the videos of a batch are prepared before the previous one reaches the history
     pool = list(AFFINITY.get(fmt, LOOKS))
+    if len(recent) >= 2 and not set(recent[:2]) & set(LIGHT_LOOKS):
+        pool = list(LIGHT_LOOKS)
+    elif recent and recent[0] in LIGHT_LOOKS:
+        pool = [x for x in pool if x not in LIGHT_LOOKS] or [x for x in LOOKS if x not in LIGHT_LOOKS]
     fresh = [x for x in pool if x not in recent[:AVOID_LAST]] or [x for x in LOOKS if x not in recent[:AVOID_LAST]] or pool
     start = int(hashlib.sha256((topic or "").lower().encode()).hexdigest(), 16)
-    return fresh[start % len(fresh)]
+    look = fresh[start % len(fresh)]
+    if live:
+        _picked.insert(0, look)
+    return look

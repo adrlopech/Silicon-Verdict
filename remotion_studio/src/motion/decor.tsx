@@ -22,7 +22,7 @@ export const Decor: React.FC<{ scene: MotionScene; index: number; total: number 
   if (look.decor === 'number') {
     return (
       <AbsoluteFill style={{ pointerEvents: 'none' }}>
-        <div style={{ position: 'absolute', right: 36 - (1 - p) * 60, bottom: bottom - 40, fontFamily: look.sans, fontWeight: 900, fontSize: 470, lineHeight: 0.78, letterSpacing: -20, color: 'transparent', WebkitTextStroke: `4px ${theme.accent}`, opacity: 0.2 * p }}>{n}</div>
+        <div style={{ position: 'absolute', right: 36 - (1 - p) * 60, bottom: bottom - 40, fontFamily: look.sans, fontWeight: 900, fontSize: 470, lineHeight: 0.78, letterSpacing: -20, color: theme.accent, opacity: 0.1 * p }}>{n}</div>
       </AbsoluteFill>
     );
   }
@@ -73,7 +73,7 @@ export const Decor: React.FC<{ scene: MotionScene; index: number; total: number 
 };
 
 /** A short tag (a figure or a key term) that pops up in the corner mid-scene, as the narrator says it: a second visual beat inside a long scene. */
-export const Callout: React.FC<{ scene: MotionScene }> = ({ scene }) => {
+export const Callout: React.FC<{ scene: MotionScene; plain?: boolean }> = ({ scene, plain = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { theme, light } = useTheme();
@@ -85,7 +85,7 @@ export const Callout: React.FC<{ scene: MotionScene }> = ({ scene }) => {
   if (f < -2 || f > 84) return null;
   const pop = spring({ frame: f, fps, config: { damping: 11, stiffness: 190, mass: 0.7 } });
   const fade = interpolate(f, [66, 84], [1, 0], clamp);
-  const left = look.align === 'left';
+  const left = look.align === 'left' || (plain && !STAGE_SCENES.has(scene.type)); // over a countdown the tag stays in the corner, never on the numbers
   // over a stage the tag is an annotation: a thin leader line runs from it up to a pulsing ring on the visual, as in a magnified illustration
   const staged = STAGE_SCENES.has(scene.type);
   const tagTop = HEIGHT - SAFE_BOTTOM - captionSpace - 118;
@@ -97,7 +97,7 @@ export const Callout: React.FC<{ scene: MotionScene }> = ({ scene }) => {
   const lineLen = Math.hypot(tagX - ringX, tagTop - ringY - 34);
   return (
     <>
-    {staged && (
+    {staged && !plain && (
       <svg width={1080} height={HEIGHT} style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none', opacity: fade }}>
         <line x1={ringX} y1={ringY + 30} x2={tagX} y2={tagTop} stroke={theme.accent} strokeWidth={3} strokeLinecap="round" strokeDasharray={lineLen} strokeDashoffset={lineLen * (1 - draw)} style={{ filter: `drop-shadow(0 0 6px ${theme.accent})` }} />
         <circle cx={ringX} cy={ringY} r={26 * ringPulse} fill="none" stroke={theme.accent} strokeWidth={4} opacity={draw} style={{ filter: `drop-shadow(0 0 10px ${theme.accent})` }} />

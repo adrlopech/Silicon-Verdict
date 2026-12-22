@@ -110,6 +110,10 @@ def test_retention_rejects_a_greeting_hook():
     assert any("cold open" in p for p in retention_problems(_retention_project(_narrs(n0="So today we look at why your chip name is misleading."))))
 
 
+def test_retention_rejects_a_hook_that_announces_the_list():
+    assert any("cold open" in p for p in retention_problems(_retention_project(_narrs(n0="Here are five reasons your gaming PC is so loud."))))
+
+
 def test_retention_rejects_a_long_hook():
     long_hook = "Your chip is called three nanometer but nothing inside it measures three nanometers and that surprises almost every single person."
     assert any("words" in p for p in retention_problems(_retention_project(_narrs(n0=long_hook))))
@@ -880,3 +884,151 @@ def test_the_hook_may_show_the_figure():
     probs = make_validator(retention=True)(_voice_project(first_type="counter"))
     assert not any("first scene must be" in p for p in probs)
     assert any("first scene must be" in p for p in make_validator(retention=True)(_voice_project(first_type="list")))
+
+
+# ---- hook and ending rebuilt from the retention curves (21 Dec 2026) ----
+def test_scene_two_must_pay_instead_of_announcing_the_list():
+    from services.motion_generator import AGENDA
+
+    for bad in ("Five checks before you pay, and the last one is the one most people skip.", "Four rounds of real specs, and the last round decides most builds.", "Here they are, ranked, and the number one fix is free.",
+                "Seven sizes ranked for 2026, and the sweet spot is the last one placed.", "There are five checks, and the last one catches even experienced builders.", "Stay to the end, the catch comes last."):
+        assert AGENDA.search(bad), bad
+        assert any("scene 2 announces" in x for x in retention_problems(_retention_project(_narrs(n1=bad))))
+    for good in ("4 gigabytes cannot even run Windows comfortably anymore. F tier.", "Two sticks run in dual channel, so one stick halves your bandwidth.", "Ask for the receipt, because some warranties move to the new owner."):
+        assert not AGENDA.search(good), good
+
+
+def test_the_outro_shows_this_videos_verdict():
+    from services.motion_generator import VOTE_TITLE, add_vote_items
+
+    def outro(text, narration):
+        o = SimpleNamespace(type="outro", text=text, accentText="Vote below", items=None, narration=narration)
+        add_vote_items(SimpleNamespace(scenes=[o], pinned_comment="32 GB or 64 GB? Reply with one word."))
+        return o
+    assert outro("32 GB is plenty", "Silicon verdict: buy thirty-two. 32 or 64?").text == "32 GB is plenty"  # the script's own verdict
+    said = outro("STAY CURIOUS", "Silicon verdict: buy the bigger kit. 32 or 64?")
+    assert (said.text, said.accentText) == ("Buy the bigger kit", None) and said.items == ["32 GB", "64 GB"]
+    assert outro("Your pick?", "Silicon verdict: buy the bigger kit only if you edit video every single day. 32 or 64?").text == VOTE_TITLE  # too long to read in a glance
+
+
+def test_the_hook_turns_at_its_pause_or_turning_word():
+    from services.motion_pipeline import hook_beat
+
+    line = "A cheap used graphics card can be a steal, or a dead card in disguise.".split()
+    assert line[hook_beat(line)] == "or"
+    assert hook_beat("One two three four five six".split()) == 3
+    cues = sound_cues([0, 90], ["bigText", "outro"], [{"dur": 90, "beat": 1.5}, {"dur": 80}])
+    assert ("sfx_boom.wav", 1.5, "beat") in cues and any(f == "sfx_swish.wav" and at > 5 for f, at, _ in cues)
+
+
+def test_the_video_ends_with_its_last_word(tmp_path, monkeypatch):
+    import subprocess
+
+    from services import voice_synthesizer
+    from services.motion_pipeline import FPS, MIN_VIDEO_SECONDS, OUTRO_TAIL_FRAMES, narrate_scenes
+    from services.voice import get_ffmpeg_bin
+    p = _voice_project()
+    p.scenes[-1].durationInFrames = 150  # the script's own minimum would leave two seconds of silence
+
+    def fake(text, path, **_kw):
+        n = len(text.split())
+        subprocess.run([get_ffmpeg_bin(), "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", str(n), str(path)], check=True, capture_output=True)
+        return path, float(n), [{"word": w, "start": float(i), "end": i + 0.8} for i, w in enumerate(text.split())]
+    monkeypatch.setattr(voice_synthesizer, "synthesize_voice_with_timestamps", fake)
+    monkeypatch.setattr("services.audio.normalize_phonetics_us_english", lambda t: t)
+    clips, continuous = narrate_scenes(p, tmp_path)
+    assert continuous and p.scenes[0].beatCue
+    assert abs(p.scenes[-1].durationInFrames - clips[-1][2] * FPS - OUTRO_TAIL_FRAMES) <= 1
+    assert p.total_frames >= MIN_VIDEO_SECONDS * FPS  # still over a minute: the missing time is held on earlier sentences
+
+
+# ---- objects, second beats and light / dark rotation (22 Dec 2026) ----
+def test_every_third_video_is_light_and_never_two_in_a_row():
+    from services.looks import LIGHT_LOOKS
+
+    seen = []
+    for i, fmt in enumerate(["top5", "versus", "whatif", "tier", "fix", "evolution"] * 4):
+        seen.insert(0, choose_look(fmt, f"topic {i}", recent=list(seen)))
+    light = [x in LIGHT_LOOKS for x in seen]
+    assert not any(a and b for a, b in zip(light, light[1:]))
+    assert all(any(light[i:i + 3]) for i in range(len(light) - 2))
+
+
+def test_a_batch_remembers_the_looks_it_has_just_given(monkeypatch):
+    from services import looks
+
+    monkeypatch.setattr(looks, "_picked", [])
+    monkeypatch.setattr(looks, "recent_looks", lambda *a: [])  # nothing recorded yet: the videos are still rendering
+    got = [looks.choose_look("versus", "same topic") for _ in range(4)]
+    assert len(set(got[:3])) == 3 and any(g in looks.LIGHT_LOOKS for g in got[:3])
+
+
+def test_long_scenes_get_a_second_beat_that_lands_with_the_callout():
+    from services.motion_pipeline import synthetic_captions
+
+    sc = _voiced(["A cheap card can be a steal, or a dead one.", "Two words.", "Your drive is almost full, so the whole system slows down a lot.", "The new standard needs a good cable and it runs at 80 Gbps today."])
+    synthetic_captions(SimpleNamespace(scenes=sc, captions=None))
+    assert sc[0].beatCue and sc[1].beatCue is None and sc[2].beatCue
+    assert sc[3].callout and sc[3].beatCue == sc[3].calloutCue
+
+
+def test_abstract_filler_is_never_picked():
+    ts = (LOOKS_TS.parent / "visuals.tsx").read_text(encoding="utf-8")
+    assert "new Set<VisualName>(['orbit', 'layers', 'radar'])" in ts and "FALLBACK" not in ts
+
+
+def test_a_badly_filled_optional_scene_becomes_a_text_scene():
+    from services.motion_generator import soften_broken_scenes
+
+    p = _voice_project()
+    p.scenes[2] = MotionSceneModel(type="ui", preset="taskmgr", text="Check the list", accentText="startup apps", narration="Open the task manager and look.", durationInFrames=90)
+    p.scenes[4] = MotionSceneModel(type="split", text="Two speeds", accentText="same price", narration="One of them is twice as fast.", durationInFrames=90)
+    assert soften_broken_scenes(p, None) == 2
+    assert all(p.scenes[i].type in ("card", "textWithAccent") for i in (2, 4)) and p.scenes[2].narration == "Open the task manager and look."
+    assert soften_broken_scenes(p, None) == 0
+
+
+def test_the_drawn_figure_follows_the_reviewers_correction():
+    from services.motion_generator import _apply_fixes, _Issue
+
+    def fixed(line, value=5.0):
+        p = _voice_project()
+        p.scenes[2] = MotionSceneModel(type="progressBar", text="Speed left", accentText="of normal", value=value, unit="%", narration="Speed drops to 5 percent.", durationInFrames=90)
+        _apply_fixes(p, [_Issue(scene=3, problem="exaggerated", definitely_wrong=True, fixed_narration=line)])
+        return p.scenes[2]
+    assert fixed("Speed drops to roughly 40 percent of normal.").value == 40
+    several = fixed("Speed drops to between 30 and 40 percent of normal.")
+    assert several.type != "progressBar" and several.value is None
+    assert fixed("Speed really does drop to 5 percent of normal.").value == 5
+
+
+def test_small_slips_are_settled_without_the_model():
+    from services.motion_generator import soften_broken_scenes
+
+    p = _voice_project()
+    p.scenes[2] = MotionSceneModel(type="ui", preset="taskmgr", text="No accent here", narration="Open the task manager and look.", durationInFrames=90)
+    p.scenes[6] = MotionSceneModel(type="card", text="Thirty-two helps creators", accentText="only them", narration="Thirty-two helps creators.", durationInFrames=90)
+    soften_broken_scenes(p, None)
+    assert p.scenes[2].type in ("card", "textWithAccent") and [p.scenes[5].type, p.scenes[6].type] == ["card", "textWithAccent"]
+
+
+def test_a_disputed_scene_is_dropped_but_never_the_hook_or_the_outro():
+    from services.motion_generator import _Issue, without_disputed
+
+    def issue(n):
+        return _Issue(scene=n, problem="false", definitely_wrong=True)
+    p = _voice_project()
+    kept = without_disputed(p, [issue(4)], lambda q: [])
+    assert len(kept.scenes) == len(p.scenes) - 1 and p.scenes[3].narration not in [s.narration for s in kept.scenes]
+    assert without_disputed(p, [issue(1)], lambda q: []) is None and without_disputed(p, [issue(len(p.scenes))], lambda q: []) is None
+    assert without_disputed(p, [issue(2), issue(3), issue(4)], lambda q: []) is None  # too much is in doubt: another script
+    assert without_disputed(p, [issue(4)], lambda q: ["too short"]) is None
+
+
+def test_a_tie_has_no_winner():
+    from services.motion_generator import soften_broken_scenes
+
+    p = _voice_project()
+    p.scenes[3] = MotionSceneModel(type="versus", text="Refresh rate", left="HDMI", right="DP", leftValue=120, rightValue=120, winner="left", unit="Hz", narration="Both reach 120 hertz.", durationInFrames=90)
+    soften_broken_scenes(p, "versus")
+    assert p.scenes[3].winner == "none"

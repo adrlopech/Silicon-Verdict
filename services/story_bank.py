@@ -5,6 +5,7 @@ Series: 'motion' -> MotionProject (filled by hand, never auto-refilled).
 """
 import json
 import logging
+import threading
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 
@@ -15,6 +16,7 @@ logger = logging.getLogger(__name__)
 MODELS: Dict[str, Any] = {}  # extra series (the tests register fakes); 'motion' is resolved lazily in _model()
 
 
+_POP_LOCK = threading.Lock()  # two videos prepared at once must never take the same story
 _POPPED: Dict[int, int] = {}  # id(story) -> bank row it came from, so a failed render can give it back
 
 
@@ -90,7 +92,7 @@ def pop_story(series: str, accept=None) -> Optional[Any]:
     With `accept(story) -> bool`, stories it rejects are skipped and stay in the bank (e.g. a game blacklisted for now)."""
     _ensure()
     cls = _model(series)
-    with get_db_connection() as conn:
+    with _POP_LOCK, get_db_connection() as conn:
         rows = conn.execute("SELECT id, payload FROM story_bank WHERE series = ? AND used_at IS NULL ORDER BY id", (series,)).fetchall()
         for row in rows:
             story = cls.model_validate_json(row["payload"])

@@ -26,10 +26,10 @@
   },
   {
    "type": "textWithAccent",
-   "text": "Four rounds,",
-   "narration": "Four rounds, same memory, and the last round has a catch.",
+   "text": "Two channels",
+   "narration": "Every DDR5 stick is split into two smaller channels, so it answers two requests at once.",
    "durationInFrames": 100,
-   "accentText": "one catch"
+   "accentText": "inside every stick"
   },
   {
    "type": "versus",
@@ -61,7 +61,7 @@
   {
    "type": "versus",
    "text": "Operating voltage",
-   "narration": "Round two, power. DDR5 runs at one point one volts, DDR4 at one point two, so lower wins.",
+   "narration": "Round two, power, and the last round has the catch. DDR5 runs at one point one volts, DDR4 at one point two.",
    "durationInFrames": 140,
    "accentText": "lower wins",
    "kicker": "round 2",

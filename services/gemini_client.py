@@ -37,6 +37,7 @@ STATE_FILE = settings.BASE_DIR / "data" / "gemini_state.json"
 SHORT_COOLDOWN = 25.0        # seconds a model rests after a 503/504/500/timeout
 MAX_MINUTE_COOLDOWN = 90.0   # per-minute 429s never park a model longer than this
 LONG_WAIT_THRESHOLD = 15 * 60
+HANG_COOLDOWN = 600.0  # a model that hung until the timeout rests this long (a refusal, which takes a second, rests SHORT_COOLDOWN)
 MAX_WAIT_FOR_MODEL = 45.0    # we only sleep for a model that is back within this many seconds
 _TEXT_MODEL_RE = re.compile(r"^gemini-[\d.]+-flash(-lite)?$")
 
@@ -120,6 +121,8 @@ def _classify(exc: Exception) -> Tuple[str, float]:
         return "minute", min(max(delay or 30, 5), MAX_MINUTE_COOLDOWN)
     if re.search(r"\b(400|401|403|404)\b", text) or any(k in up for k in ("INVALID_ARGUMENT", "NOT_FOUND", "PERMISSION_DENIED", "API_KEY_INVALID")):
         return "unusable", 0
+    if any(k in up for k in ("504", "DEADLINE", "TIMEOUT", "TIMED OUT")):
+        return "transient", HANG_COOLDOWN  # it cost a whole minute to find out: do not pay it again for the next script of the batch
     if any(k in up for k in ("503", "504", "500", "UNAVAILABLE", "DEADLINE", "INTERNAL", "TIMEOUT", "TIMED OUT", "CONNECTION", "READ ERROR", "REMOTEPROTOCOL")):
         return "transient", SHORT_COOLDOWN * random.uniform(0.8, 1.6)
     return "other", SHORT_COOLDOWN
@@ -149,6 +152,15 @@ def model_chain(client: genai.Client) -> List[str]:
     return [m for m in ordered if m not in _dead_models]
 
 
+MAX_REPAIRS = 3
+
+
+def _repair_turns(prompt: str, answer: str, problems: List[str]) -> List[Any]:
+    """The conversation that asks a model to fix a rejected answer (its own or another model's), as _compatible_one_model does for the other providers."""
+    fix = "That answer was rejected for these reasons. Fix ALL of them, keep everything else, and return the complete corrected JSON object: " + "; ".join(map(str, problems))
+    return [types.Content(role=role, parts=[types.Part.from_text(text=text)]) for role, text in (("user", prompt), ("model", answer), ("user", fix))]
+
+
 def _gemini_structured(
     prompt: str,
     system_instruction: Optional[str],
@@ -173,6 +185,9 @@ def _gemini_structured(
     tries: dict = {}
     max_calls = max_passes * 2
     calls = 0
+    draft: Optional[Tuple[str, List[str]]] = None  # the best rejected answer and what is wrong with it: the next model repairs it instead of writing another one from scratch
+    writer: Optional[str] = None  # who wrote the draft: it gets the first chance to fix it (a model that has just answered is awake, and a small fix takes it seconds)
+    repairs = outages = 0
 
     while calls < max_calls:
         chain = model_chain(client)
@@ -191,6 +206,8 @@ def _gemini_structured(
         if time.time() - start > max_total_seconds:
             raise GeminiUnavailable(f"time budget exhausted ({last_error})")
         model = min(ready, key=lambda m: (tries.get(m, 0), chain.index(m)))  # least-tried first, chain order breaks ties
+        if draft and repairs == 0 and writer in ready:
+            model = writer
         tries[model] = tries.get(model, 0) + 1
         calls += 1
         try:
@@ -201,6 +218,8 @@ def _gemini_structured(
             if max_output_tokens:
                 cfg["max_output_tokens"] = max_output_tokens
             contents = [types.Part.from_bytes(data=b, mime_type="image/jpeg") for b in (images or [])] + [prompt] if images else prompt
+            if draft and not images:
+                contents = _repair_turns(prompt, *draft)
             res = client.models.generate_content(model=model, contents=contents, config=types.GenerateContentConfig(**cfg))
             _count_use(model)
             obj = schema.model_validate_json(res.text) if schema is not None else json.loads(res.text)
@@ -209,6 +228,12 @@ def _gemini_structured(
                 if problems:
                     last_error = f"rejected by validator: {problems}"
                     logger.warning("Response from '%s' rejected: %s", model, problems)
+                    repairs = repairs + 1 if draft else 0
+                    if draft is None or len(problems) <= len(draft[1]):
+                        draft = (res.text, problems)
+                        writer = model
+                    if repairs >= MAX_REPAIRS:  # this draft does not get better: a fresh one is worth more than another patch
+                        draft, repairs = None, 0
                     continue
             usage = getattr(res, "usage_metadata", None)
             tokens = (
@@ -219,6 +244,8 @@ def _gemini_structured(
         except Exception as exc:
             last_error = str(exc)[:220].replace("\n", " ")
             kind, secs = _classify(exc)
+            if kind in ("unusable", "daily"):  # the model leaves the chain: it never got to try the script
+                calls -= 1
             if kind == "unusable" and "NO LONGER AVAILABLE" in last_error.upper():
                 _park(model, 24 * 3600, "retired for this account")  # persisted: later runs never try it again today
             elif kind == "unusable":
@@ -228,6 +255,9 @@ def _gemini_structured(
                 _park(model, secs, "daily free-tier quota exhausted")
             else:
                 _park(model, secs, f"{kind}: {last_error[:80]}")
+                if kind == "transient" and outages < max_passes:  # a server that did not answer is not an attempt at the script
+                    outages += 1
+                    calls -= 1
     raise GeminiUnavailable(last_error)
 
 

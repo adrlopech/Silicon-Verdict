@@ -55,7 +55,7 @@ export const Background: React.FC<{ light: boolean; background: string; accent: 
   if (look.bg === 'orbs') {
     // frosted glass spheres drifting over midnight blue
     const orb = (x: number, y: number, d: number, i: number) => (
-      <div key={i} style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, width: d, height: d, marginLeft: -d / 2, marginTop: -d / 2, borderRadius: '50%', background: `radial-gradient(circle at 32% 28%, ${accent}55 0%, ${a2}33 38%, transparent 72%)`, border: '1.5px solid rgba(255,255,255,0.14)', boxShadow: `inset 0 0 ${d * 0.16}px rgba(255,255,255,0.10), 0 0 ${d * 0.3}px ${a2}33`, backdropFilter: 'blur(2px)' }} />
+      <div key={i} style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, width: d, height: d, marginLeft: -d / 2, marginTop: -d / 2, borderRadius: '50%', background: `radial-gradient(circle at 32% 28%, ${accent}55 0%, ${a2}33 38%, transparent 72%)`, border: '1.5px solid rgba(255,255,255,0.14)', boxShadow: `inset 0 0 ${d * 0.16}px rgba(255,255,255,0.10), 0 0 ${d * 0.3}px ${a2}33`  }} />
     );
     return (
       <AbsoluteFill style={{ background: `linear-gradient(180deg, ${base}, #071433)` }}>
@@ -89,7 +89,7 @@ export const Background: React.FC<{ light: boolean; background: string; accent: 
           const d = 150 + random(`bk-d${i}`) * 330;
           const x = random(`bk-x${i}`) * 110 - 5 + Math.sin(frame / (90 + i * 13) + i) * 4;
           const y = ((random(`bk-y${i}`) * 140 - frame * (0.015 + random(`bk-s${i}`) * 0.03) * 10 / 10 * 1) % 130 + 130) % 130 - 15;
-          return <div key={i} style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, width: d, height: d, marginLeft: -d / 2, marginTop: -d / 2, borderRadius: '50%', background: `radial-gradient(circle, ${i % 3 ? accent : a2}${i % 2 ? '55' : '33'} 0%, ${a2}22 55%, transparent 72%)`, filter: 'blur(6px)' }} />;
+          return <div key={i} style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, width: d, height: d, marginLeft: -d / 2, marginTop: -d / 2, borderRadius: '50%', background: `radial-gradient(circle, ${i % 3 ? accent : a2}${i % 2 ? '55' : '33'} 0%, ${a2}22 55%, transparent 72%)` }} />;
         })}
         {vignette}
       </AbsoluteFill>
@@ -322,10 +322,10 @@ export const Words: React.FC<{ text: string; size: number; delay?: number; stagg
     <div data-cursor="text" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: look.align === 'left' ? 'flex-start' : 'center', columnGap: size * 0.28, rowGap: size * 0.06, fontFamily: look.sans, fontWeight: weight, fontSize: size, lineHeight: 1.04, letterSpacing: -size * 0.025, color: color ?? (light ? '#0A1220' : theme.text), textShadow: light ? 'none' : '0 4px 26px rgba(0,0,0,0.55)' }}>
       {words.map((w, i) => {
         if (mode === 'slam') {
-          // the hook: every word is already on screen at frame 0 (nothing to wait for while the viewer decides to swipe) and lands with a punch from slightly larger
+          // the hook: every word is already on screen at frame 0 (nothing to wait for while the viewer decides to swipe) and settles from slightly larger (5 %: more would make the words overlap on the very first frame, which is also the frame the loop comes back to)
           const raw = spring({ frame: frame - delay - i * 2, fps, config: { damping: 12, stiffness: 220, mass: 0.7 } });
           return (
-            <span key={i} style={{ display: 'inline-block', transform: `scale(${1 + 0.22 * (1 - raw)})` }}>
+            <span key={i} style={{ display: 'inline-block', transform: `scale(${1 + 0.05 * (1 - raw)})` }}>
               {w}
             </span>
           );

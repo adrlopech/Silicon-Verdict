@@ -30,21 +30,20 @@ const RULES: [RegExp, VisualName][] = [
   [/\b(scan\w*|weather|storms?|hurricanes?|rain|detect\w*|search|track\w*|radar|clouds?|wind)\b/i, 'radar'],
   [/\b(grew|growth|bigger|larger|times|increase\w*|compare\w*|double\w*|record|views|million|thousand|more than|jump|up from|rise|rose)\b/i, 'bars'],
 ];
-const FALLBACK: VisualName[] = ['orbit', 'bars', 'layers', 'radar', 'network'];
+const ABSTRACT = new Set<VisualName>(['orbit', 'layers', 'radar']); // decoration that explains nothing: no longer picked, even when a script names it
 
 /** The stage of every scene: what the words name first, but never one the video already showed (a gauge behind the hook AND behind the takeaway reads as a template);
- *  only when all of them have been used, the rule falls back to "not within the last three scenes". */
+ *  a scene whose words name none gets none (no abstract filler). */
 export const pickVisuals = (scenes: MotionScene[]): (VisualName | null)[] => {
   const out: (VisualName | null)[] = [];
   scenes.forEach((s, i) => {
     if (!STAGE_SCENES.has(s.type)) { out.push(null); return; }
     const recent = out.slice(Math.max(0, i - 3), i);
     const named = (s.visual ?? '') as VisualName;
-    if (VISUAL_NAMES.includes(named)) { out.push(named); return; }
+    if (VISUAL_NAMES.includes(named) && !ABSTRACT.has(named)) { out.push(named); return; }
     const hay = [s.text, s.accentText, s.kicker, s.narration, ...(s.items ?? [])].filter(Boolean).join(' ');
-    const wanted = RULES.filter(([re]) => re.test(hay)).map(([, v]) => v);
-    const pool = [...wanted, ...FALLBACK, ...VISUAL_NAMES];
-    out.push(pool.find((v) => !out.includes(v)) ?? pool.find((v) => !recent.includes(v)) ?? pool[0]);
+    const wanted = RULES.filter(([re]) => re.test(hay)).map(([, v]) => v).filter((v) => !ABSTRACT.has(v));
+    out.push(wanted.find((v) => !out.includes(v)) ?? wanted.find((v) => !recent.includes(v)) ?? null);
   });
   return out;
 };

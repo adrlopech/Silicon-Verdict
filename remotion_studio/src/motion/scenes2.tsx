@@ -10,30 +10,26 @@ type P = { scene: MotionScene };
 
 /* ───────────── RANK (Top 5) ───────────── */
 
-/** One entry of a countdown: a giant position number, the item and the one-line why. The five positions are shown as a strip so the viewer sees how far the countdown has got. */
+/** One entry of a countdown: the strip of five positions with the current one big, the item and the one-line why. The lower half belongs to the object the line names (hero.tsx). */
 export const Rank: React.FC<P> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { theme, light } = useTheme();
   const look = useLook();
   const n = Math.round(scene.value ?? 1);
-  const pop = spring({ frame: frame - 2, fps, config: { damping: 11, stiffness: 150, mass: 0.9 } });
-  const glow = 0.5 + 0.5 * Math.sin(frame / 9);
-  const left = look.align === 'left';
+  const pop = spring({ frame: frame - 2, fps, config: { damping: 11, stiffness: 170, mass: 0.8 } });
   const ink = light ? '#0A1220' : theme.text;
   return (
-    <SafeBox gap={26}>
-      <Kicker text={scene.kicker ?? 'top 5'} />
+    <SafeBox gap={22}>
       <div style={{ display: 'flex', gap: 18, alignItems: 'center' }}>
         {[5, 4, 3, 2, 1].map((k) => {
           const now = k === n;
           const done = k > n;
-          return <div key={k} style={{ width: now ? 74 : 52, height: now ? 74 : 52, borderRadius: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: MONO, fontWeight: 700, fontSize: now ? 40 : 28, color: now ? '#05070C' : ink, background: now ? theme.accent : 'transparent', border: `2px solid ${theme.accent}${done ? '99' : '44'}`, opacity: done ? 0.55 : 1, boxShadow: now ? `0 0 34px ${theme.accent}99` : 'none' }}>{done ? '✓' : k}</div>;
+          return <div key={k} style={{ width: now ? 168 : 62, height: now ? 168 : 62, borderRadius: now ? 44 : 20, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: now ? look.sans : SANS, fontWeight: 900, fontSize: now ? 126 : 32, lineHeight: 1, color: now ? (light ? '#FFFFFF' : '#05070C') : ink, background: now ? theme.accent : 'transparent', border: now ? 'none' : `3px solid ${theme.accent}${done ? '99' : '55'}`, opacity: done ? 0.55 : 1, boxShadow: now && !light ? `0 0 44px ${theme.accent}77` : 'none', transform: now ? `scale(${0.5 + 0.5 * pop}) rotate(${(1 - pop) * -10}deg)` : undefined }}>{done ? '✓' : k}</div>;
         })}
       </div>
-      <div style={{ position: 'relative', fontFamily: SANS, fontWeight: 900, fontSize: 560, lineHeight: 0.84, letterSpacing: -26, color: 'transparent', WebkitTextStroke: `10px ${theme.accent}`, textShadow: light ? 'none' : `0 0 ${60 + glow * 40}px ${theme.accent}77`, opacity: Math.min(1, pop * 1.6), transform: `scale(${0.55 + 0.45 * Math.min(1.06, pop)}) rotate(${(1 - Math.min(1, pop)) * -8}deg)`, margin: '6px 0 -16px' }}>{n}</div>
-      <Words text={scene.text} size={scene.text.split(' ').length > 3 ? 104 : 126} delay={10} />
-      <Accent text={scene.accentText} size={scene.text.split(' ').length > 3 ? 120 : 140} delay={18} />
+      <Words text={scene.text} size={scene.text.split(' ').length > 3 ? 98 : 112} delay={5} />
+      <Accent text={scene.accentText} size={104} delay={12} />
     </SafeBox>
   );
 };

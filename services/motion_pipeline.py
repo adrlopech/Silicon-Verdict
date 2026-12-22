@@ -3,8 +3,10 @@ import logging
 import re
 import shutil
 import subprocess
+import threading
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -118,7 +120,7 @@ def cursor_cues(project: Any, words: list, counts: list, cuts: list) -> None:
 
 CALLOUT_UNITS = {"hz", "ghz", "mhz", "gb", "mb", "tb", "ms", "ns", "fps", "w", "v", "nm", "gbps", "mbps", "%", "x", "mm", "c", "k"}
 CALLOUT_MIN_WORDS = 11  # a scene this long (about 4.5 s of speech) gets a second visual beat
-CALLOUT_SKIP = {"flash", "tier", "ui", "footage", "outro", "counter", "progressBar"}
+CALLOUT_SKIP = {"flash", "tier", "ui", "footage", "outro", "counter", "progressBar", "rank"}
 
 
 def pick_callout(tokens: list) -> Optional[tuple]:
@@ -134,6 +136,16 @@ def pick_callout(tokens: list) -> Optional[tuple]:
         if i > 0 and (w.isupper() and len(w) > 1 or (w[0].isupper() and len(w) > 2 and not tokens[i - 1].endswith((".", "!", "?")))):
             return (w, i)
     return None
+
+
+BEAT_MIN_WORDS = 7  # about 2.5 s of speech: from here on a scene needs a second visual beat
+
+
+def hook_beat(tokens: list) -> int:
+    """The word at which the hook turns ("...can be a steal, | or a dead card in disguise"): the first word after a pause or a turning word, the closest to the middle; the middle word when there is none."""
+    n = len(tokens)
+    turns = [i for i in range(2, n - 1) if re.search(r"[,.;:!?]$", tokens[i - 1]) or _norm_word(tokens[i]) in ("but", "or", "and", "yet", "while", "until", "because", "might", "would", "still")]
+    return min(turns, key=lambda i: abs(i - n * 0.5)) if turns else n // 2
 
 
 def _caption_tokens(scene: Any, normalised: str, count: int) -> list:
@@ -159,10 +171,13 @@ def build_captions(project: Any, words: list, texts: list, counts: list, cuts: l
             hit = next((w for t, w in zip(toks, sw) if first and _norm_word(t) == first), None)
             if hit:
                 scene.accentCue = round(max(0.0, hit["start"] - cuts[k]), 2)
-        if scene.type not in CALLOUT_SKIP and len(toks) >= CALLOUT_MIN_WORDS and sw:
+        if len(sw) >= (4 if k == 0 else BEAT_MIN_WORDS):
+            scene.beatCue = round(max(0.0, sw[min(hook_beat(toks), len(sw) - 1)]["start"] - cuts[0]), 2)
+        if scene.type not in CALLOUT_SKIP and len(toks) >= CALLOUT_MIN_WORDS and sw and k > 0:
             found = pick_callout(toks)
             if found and found[1] < len(sw):
                 scene.callout, scene.calloutCue = found[0], round(max(0.0, sw[found[1]]["start"] - cuts[k]), 2)
+                scene.beatCue = scene.calloutCue  # the object reacts as the tag lands: one beat, not two
         start += scene.durationInFrames
     project.captions = out
 
@@ -171,10 +186,12 @@ def synthetic_captions(project: Any) -> None:
     """The same, without a voice (silent previews): the words are spread over each scene at a natural pace, so the captions and the accent pulse can be judged visually."""
     from services.motion_generator import CaptionWord, WORDS_PER_SECOND
     out, start = [], 0
-    for scene in project.scenes:
+    for k, scene in enumerate(project.scenes):
         toks = _tokens(scene.narration)
         t0 = start + round(VOICE_LEAD * FPS)
         step = FPS / WORDS_PER_SECOND
+        if len(toks) >= (4 if k == 0 else BEAT_MIN_WORDS):
+            scene.beatCue = round((VOICE_LEAD * FPS + hook_beat(toks) * step) / FPS, 2)
         for i, tok in enumerate(toks):
             out.append(CaptionWord(w=tok, s=int(t0 + i * step), e=int(t0 + (i + 1) * step) - 1))
         if scene.accentText and toks:
@@ -182,12 +199,17 @@ def synthetic_captions(project: Any) -> None:
             idx = next((i for i, t in enumerate(toks) if first and _norm_word(t) == first), None)
             if idx is not None:
                 scene.accentCue = round((VOICE_LEAD * FPS + idx * step) / FPS, 2)
-        if scene.type not in CALLOUT_SKIP and len(toks) >= CALLOUT_MIN_WORDS:
+        if scene.type not in CALLOUT_SKIP and len(toks) >= CALLOUT_MIN_WORDS and k > 0:  # the hook has its own second beat
             found = pick_callout(toks)
             if found:
                 scene.callout, scene.calloutCue = found[0], round((VOICE_LEAD * FPS + found[1] * step) / FPS, 2)
+                scene.beatCue = scene.calloutCue
         start += scene.durationInFrames
     project.captions = out
+
+
+OUTRO_TAIL_FRAMES = 14  # after the last word: the time the loop back to the hook takes (LoopBack in MotionGraphic.tsx)
+OUTRO_MIN_FRAMES = 75
 
 
 def narrate_scenes(project: Any, work_dir: Path):
@@ -248,13 +270,14 @@ def narrate_scenes(project: Any, work_dir: Path):
     cursor_cues(project, words, counts, cuts)
     for k, _p, dur in clips:
         scenes[k].durationInFrames = max(scenes[k].durationInFrames, math.ceil(dur * FPS))
+    if scenes[-1].type == "outro":  # the video ends with the question, not with silence: a dead tail is where the last viewers leave instead of looping
+        scenes[-1].durationInFrames = max(OUTRO_MIN_FRAMES, math.ceil(clips[-1][2] * FPS) + OUTRO_TAIL_FRAMES)
     if project.total_frames > settings.MAX_VIDEO_SECONDS * FPS:
         raise RuntimeError(f"narrated video would last {project.total_frames / FPS:.1f}s (> {settings.MAX_VIDEO_SECONDS:.0f} s ceiling); script too long")
     deficit = int(MIN_VIDEO_SECONDS * FPS) - project.total_frames  # monetisation needs more than 60 s: the extra time is held where a sentence ends, never in the middle of one
     if deficit > 0:
         ends = [k for k, sc in enumerate(scenes) if sc.narration.strip()[-1:] in ".!?"] or [len(scenes) - 1]
-        if (len(scenes) - 1) not in ends:
-            ends.append(len(scenes) - 1)
+        ends = [k for k in ends if k < len(scenes) - 1] or [len(scenes) - 1]  # never on the outro: it ends with its last word
         per = math.ceil(deficit / len(ends))
         for k in ends:
             scenes[k].durationInFrames += per
@@ -345,14 +368,15 @@ def scene_audio_info(scenes: list) -> list:
     """What the sound design needs to know about each scene (see sound_cues)."""
     return [{"cursor": s.cursor, "dur": s.durationInFrames, "cue": getattr(s, "cursorCue", None), "verdict": getattr(s, "verdict", None),
              "callout_at": getattr(s, "calloutCue", None) if getattr(s, "callout", None) else None,
-             "price": bool(getattr(s, "value", None)) and s.type == "tier"} for s in scenes]
+             "beat": getattr(s, "beatCue", None), "price": bool(getattr(s, "value", None)) and s.type == "tier"} for s in scenes]
 
 
 # Mean level (dB, ffmpeg volumedetect) of each effect file, and the mean level each kind of cue is brought to. The old flat multipliers left sfx_whoosh (mean -5.9 dB) louder than the voice;
 # now every cue sits well under it. Without a voice (silent previews) the effects are 6 dB louder.
 SFX_MEAN = {"sfx_blip.wav": -11.8, "sfx_boom.wav": -14.3, "sfx_chime.wav": -17.9, "sfx_click.wav": -25.1, "sfx_ding.wav": -15.9, "sfx_error.wav": -10.9, "sfx_glitch.wav": -17.3, "sfx_hit.wav": -15.5,
             "sfx_pop.wav": -13.7, "sfx_riser.wav": -19.7, "sfx_slide.wav": -19.8, "sfx_sparkle.wav": -17.1, "sfx_swish.wav": -18.1, "sfx_tick.wav": -21.2, "sfx_type.wav": -24.2, "sfx_whoosh.wav": -5.9, "sfx_whoosh_soft.wav": -20.5}
-CUE_TARGET_DB = {"rehook": -30, "first": -31, "flash": -30, "riser": -35, "click": -33, "select": -35, "grab": -33, "verdict": -32, "outro": -33, "tick": -37, "pop": -34}
+BEAT_SOUND_SCENES = ("bigText", "textWithAccent", "card", "rank")
+CUE_TARGET_DB = {"turn": -38, "rehook": -30, "beat": -31, "first": -31, "flash": -30, "riser": -35, "click": -33, "select": -35, "grab": -33, "verdict": -32, "outro": -33, "tick": -37, "pop": -34}
 WHOOSH_TARGET_DB = -38
 
 
@@ -383,6 +407,10 @@ def sound_cues(scene_starts: list, kinds: Optional[list], info: Optional[list] =
     cues += [("sfx_riser.wav", max(0.0, scene_starts[i] / FPS - 0.95), "riser") for i in reveals]
     cues += [("sfx_hit.wav", scene_starts[i] / FPS, "flash") for i, k in enumerate(kinds) if k == "flash"]
     if info:
+        if info[0].get("beat"):  # the hook turns: its object reacts on screen (hero.tsx)
+            cues.append(("sfx_boom.wav", scene_starts[0] / FPS + info[0]["beat"], "beat"))
+        if kinds[-1] == "outro":  # the whip back to the first frame
+            cues.append(("sfx_swish.wav", max(0.0, (scene_starts[-1] + info[-1]["dur"]) / FPS - 0.4), "select"))
         mid = rehook_index(scene_starts, [x["dur"] for x in info])
         if mid >= 0:
             cues.append(("sfx_boom.wav", scene_starts[mid] / FPS, "rehook"))
@@ -397,6 +425,8 @@ def sound_cues(scene_starts: list, kinds: Optional[list], info: Optional[list] =
                 cues.append(("sfx_pop.wav", at + 0.55, "pop"))
                 if sc.get("price"):  # the price card counts up under the board
                     cues += [("sfx_tick.wav", at + 0.95 + k * 0.1, "tick") for k in range(4)]
+            if i > 0 and sc.get("beat") and sc.get("callout_at") is None and not act and kind in BEAT_SOUND_SCENES:
+                cues.append(("sfx_swish.wav", at + sc["beat"], "turn"))  # the scene's object reacts, very softly
             if sc.get("callout_at") is not None:
                 cues.append(("sfx_pop.wav", at + sc["callout_at"], "pop"))
             if kind == "verdict":
@@ -452,12 +482,12 @@ def add_sound(raw: Path, out: Path, scene_starts: list, voice_clips: Optional[li
         n += 1
     dur = _duration(raw)
     mix = out.with_name(out.stem + "_mix.wav")
-    graph = ";".join(parts + ["".join(labels) + f"amix=inputs={len(labels)}:duration=longest:normalize=0[mix]"])
-    subprocess.run([ff, "-y", *ins, "-filter_complex", graph, "-map", "[mix]", "-t", f"{dur:.2f}", "-ar", "48000", "-ac", "2", str(mix)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     target = "loudnorm=I=-14:TP=-2:LRA=11"
     norm = target
-    try:  # pass 1: measure
-        log = subprocess.run([ff, "-hide_banner", "-i", str(mix), "-af", target + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    graph = ";".join(parts + ["".join(labels) + f"amix=inputs={len(labels)}:duration=longest:normalize=0,atrim=duration={dur:.2f},asplit[mix][heard]", f"[heard]{target}:print_format=json[measured]"])
+    log = subprocess.run([ff, "-hide_banner", "-y", *ins, "-filter_complex", graph, "-map", "[mix]", "-t", f"{dur:.2f}", "-ar", "48000", "-ac", "2", str(mix), "-map", "[measured]", "-f", "null", "-"],
+                         check=True, capture_output=True, text=True).stderr  # pass 1: the loudness is measured while the mix is written
+    try:
         m = _json.loads(log[log.rindex("{"):log.rindex("}") + 1])
         if all(k in m and m[k] not in ("-inf", "inf") for k in ("input_i", "input_tp", "input_lra", "input_thresh", "target_offset")):
             norm = f"{target}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
@@ -672,6 +702,10 @@ def _write_outputs(project: Any, video: Path, cover: Optional[Path]) -> tuple:
     return out, meta
 
 
+_RENDER_LOCK = threading.Lock()  # one render at a time (two share the GPU and gain nothing); the sound of a video is mixed while the next one renders
+_VOICE_LOCK = threading.Lock()  # two scripts may be written at once, but look, series number and voice go one video at a time (they read what the previous one chose, and ElevenLabs limits parallel requests)
+
+
 @dataclass
 class PreparedVideo:
     """Everything that is decided before the render starts: the script, the footage and the narration. Made by `prepare_motion_video`, consumed by `finish_motion_video`."""
@@ -716,10 +750,11 @@ def prepare_motion_video(topic: Optional[str] = None, kind: str = "auto", fmt: s
     work = Path(settings.TMP_DIR) / f"run_motion_{run_id}"
     public = work / "public"
     try:
-        _prepare_project(project)
-        public.mkdir(parents=True, exist_ok=True)
-        used_entries = _stage_footage(project, catalog, banked_game, public)
-        clips, continuous = narrate_scenes(project, work / "voice")  # the narration decides how long each scene lasts
+        with _VOICE_LOCK:
+            _prepare_project(project)
+            public.mkdir(parents=True, exist_ok=True)
+            used_entries = _stage_footage(project, catalog, banked_game, public)
+            clips, continuous = narrate_scenes(project, work / "voice")  # the narration decides how long each scene lasts
     except BaseException:
         from services.story_bank import release_story  # a script taken from the bank is only spent by a video that was actually produced
         release_story(project)
@@ -735,18 +770,20 @@ def finish_motion_video(prep: PreparedVideo, export_only: bool = False, dry_run:
 
     project, work, run_id = prep.project, prep.work, prep.run_id
     try:
-        raw = render_motion(project.to_props(), work / "raw.mp4", prep.public)
+        with _RENDER_LOCK:
+            raw = render_motion(project.to_props(), work / "raw.mp4", prep.public)
         style = cover_style(project.title)
-        cover = render_cover(project.to_props(), work / "cover.png", prep.public, style)
         starts, acc = [], 0
         for sc in project.scenes:
             starts.append(acc)
             acc += sc.durationInFrames
-        video = add_sound(raw, work / "motion_master.mp4", starts, prep.clips, lead=0.0 if prep.continuous else VOICE_LEAD, kinds=[sc.type for sc in project.scenes],
-                         music_file=music_bed(project.format, project.topic), info=scene_audio_info(project.scenes))
-
-        fails = qa_motion(video)
-        still = static_stretches(video)
+        with ThreadPoolExecutor(max_workers=2) as side:  # the cover and the check for frozen stretches only need the silent render: they run while the sound is mixed
+            cover_job = side.submit(render_cover, project.to_props(), work / "cover.png", prep.public, style)
+            still_job = side.submit(static_stretches, raw)
+            video = add_sound(raw, work / "motion_master.mp4", starts, prep.clips, lead=0.0 if prep.continuous else VOICE_LEAD, kinds=[sc.type for sc in project.scenes],
+                              music_file=music_bed(project.format, project.topic), info=scene_audio_info(project.scenes))
+            fails = qa_motion(video)
+            cover, still = cover_job.result(), still_job.result()
         if still:
             logger.warning("Static stretches (%d s or more with almost nothing moving): %s", STATIC_SECONDS, ", ".join(f"{a:.1f}-{b:.1f}s" for a, b in still))
         if fails:

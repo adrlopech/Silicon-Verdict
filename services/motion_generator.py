@@ -180,13 +180,27 @@ def vote_options(pinned: str) -> Optional[List[str]]:
 
 
 VOTE_TITLE, VOTE_ACCENT = "YOUR PICK?", "Vote below"
+VERDICT_MAX_WORDS = 7  # a verdict drawn on the last screen must be read in one glance
+_GENERIC_OUTRO = re.compile(r"stay curious|follow|your pick|vote|comment|subscribe|thanks|^\W*silicon verdict\W*$", re.I)
+_VERDICT_LINE = re.compile(r"^\W*silicon verdict\s*[:,.-]\s*(.+?[.!])(?:\s|$)", re.I)
 _FOLLOW = re.compile(r"[^.!?]*\bfollow\b[^.!?]*[.!]\s*", re.I)
+
+
+def verdict_line(outro: Any) -> Optional[str]:
+    """The short verdict the last screen shows: the outro's own headline when it says something about this video, else the verdict sentence of its narration ("Silicon verdict: buy the 32 gig kit. A or B?"
+    -> "Buy the 32 gig kit"). None when neither is short enough or both are generic."""
+    said = _VERDICT_LINE.match(outro.narration or "")
+    for raw in (outro.text, said.group(1) if said else ""):
+        t = re.sub(r"^\W*silicon verdict\s*[:,-]\s*", "", raw or "", flags=re.I).strip(" .!")  # the stamp above it already says the name
+        if t and len(t.split()) <= VERDICT_MAX_WORDS and "?" not in t and not _GENERIC_OUTRO.search(t):
+            return t[0].upper() + t[1:]
+    return None
 
 
 def add_vote_items(project: Any) -> None:
     """Gives the outro its two vote options (drawn as A / B cards) from the pinned comment, which repeats the same choice the narration ends with. Existing items are kept.
-    With a vote on screen the outro is about the vote: its headline asks for the pick (not "STAY CURIOUS / Follow for more" over the cards) and its narration drops the
-    "Follow for more" sentence, so the last thing said is the question."""
+    With a vote on screen the headline is this video's verdict (or "YOUR PICK?" when the script has none; never "STAY CURIOUS / Follow for more" over the cards) and the narration drops
+    the "Follow for more" sentence, so the last thing said is the question."""
     outro = project.scenes[-1] if project.scenes else None
     if outro is None or outro.type != "outro":
         return
@@ -196,7 +210,8 @@ def add_vote_items(project: Any) -> None:
             outro.items = opts
     if not outro.items or len(outro.items) != 2:
         return
-    outro.text, outro.accentText = VOTE_TITLE, VOTE_ACCENT
+    line = verdict_line(outro)
+    outro.text, outro.accentText = (line, None) if line else (VOTE_TITLE, VOTE_ACCENT)
     rest = _FOLLOW.sub("", outro.narration or "").strip()
     if rest.endswith("?") and len(rest.split()) >= 3:
         outro.narration = rest
@@ -303,7 +318,7 @@ class MotionSceneModel(BaseModel):
     mediaSeconds: Optional[float] = Field(default=None, description="Set by the pipeline, never by the model")
     credit: Optional[str] = Field(default=None, description="Set by the pipeline, never by the model")
     evidence: Optional[str] = Field(default=None, description="GAME videos only: a VERBATIM quote (6-30 words) copied from the SOURCE TEXT that supports this scene's claim about the game; empty if the scene makes no claim about the game")
-    visual: Optional[str] = Field(default=None, description="Text scenes: the animated stage drawn behind the text (crowd, memory, cores, network, bars, wave, gauge, map, city, layers, matrix, radar, orbit). Optional: it is picked automatically from the scene's words when empty")
+    visual: Optional[str] = Field(default=None, description="Text scenes: the animated stage drawn behind the text (crowd, memory, cores, network, bars, wave, gauge, map, city, matrix). Optional: it is picked automatically from the scene's words when empty")
     fx: Optional[str] = Field(default=None, description="An animated element that illustrates the line (plane, rocket, satellite, waves, bolts, embers, snow, drops, packets, coins, equalizer). Optional: it is picked automatically from the scene's words when empty")
     toggle: Optional[str] = Field(default=None, description="With cursor=toggle: the switch of the Control Center panel the cursor flips: airplane, wifi, bluetooth or airdrop")
     cursor: Optional[str] = Field(default=None, description="The pointer acts in this scene ONLY when the action means something: select (drags across the key phrase of a bigText / textWithAccent scene), drag (progressBar: pulls the bar to its value; tier: carries the new chip into its row), click (codeBlock or list: presses the setting or the step), toggle (first scene only, only for a video about a phone/computer setting: opens a Control Center panel and flips a switch). Empty = no pointer in this scene")
@@ -312,6 +327,7 @@ class MotionSceneModel(BaseModel):
     callout: Optional[str] = Field(default=None, description="Set by the pipeline from the narration, never by the model: a short tag (a figure or a key term) that pops up in the middle of a long scene")
     calloutCue: Optional[float] = Field(default=None, description="Set by the pipeline from the voice timing, never by the model: seconds after the scene starts at which the narrator says the callout")
     accentCue: Optional[float] = Field(default=None, description="Set by the pipeline from the voice timing, never by the model: seconds after the scene starts at which the narrator says the accent phrase")
+    beatCue: Optional[float] = Field(default=None, description="Set by the pipeline from the voice timing, never by the model: seconds at which the line turns (the scene's object reacts then)")
     tease: Optional[bool] = Field(default=None, description="Set by the pipeline, never by the model: a tier scene shown before the S-tier item is placed draws a covered \"?\" chip in the S row")
     cursorCue: Optional[float] = Field(default=None, description="Set by the pipeline from the voice timing, never by the model: seconds after the scene starts at which the narrator says the phrase the pointer acts on")
     icons: Optional[List[str]] = Field(default=None, description="1-3 thematic objects floating around the text, chosen from: chip gpu ram battery bolt wifi globe cloud server disk lock key shield thermometer flame fan gauge clock code brain bulb dollar skull warning controller monitor phone camera wave planet rocket atom magnet droplet snow heart search check cross gear star net arrow. Pick what the scene is ABOUT; leave empty to let the renderer choose from the words")
@@ -416,10 +432,14 @@ screen_title <= 24 characters. accent = always #00F0FF (channel electric cyan)."
 
 RETENTION_RULES = """
 RETENTION RULES (they decide whether people keep watching; the validator checks them):
-- COLD OPEN. Scene 1 is the claim that breaks a belief, or the most surprising number, said in at most 14 words with NO context before it. Never open with a greeting, "today", "in this video",
+- COLD OPEN. Scene 1 is the claim that breaks a belief, or the most surprising number, said in at most 14 words with NO context before it. Never open with a greeting, "today", "in this video", "here are five reasons",
   "did you know", "have you ever wondered", "let's" or a definition. Example: "Your three nanometer chip has no three nanometer part inside." When a figure or a contrast makes the claim stronger, show it in scene 1 or 2.
-- OPEN LOOP. In scene 2, 3, 4 or 5 the narration promises something that comes later ("And the last reason is the one nobody checks.", "Stay to the end, the last step matters most.",
+- OPEN LOOP. In scene 3, 4 or 5 the narration promises something that comes later ("And the last reason is the one nobody checks.", "Stay to the end, the last step matters most.",
   "But the real catch comes in a moment."). Pay it off in the last third, before the outro, with a scene that clearly delivers it. Never promise something the video does not deliver. The validator looks for a phrase like these in the narration of scene 2, 3, 4 or 5, so use one VERBATIM: "Stay to the end, the catch comes last." / "And the last one is the one most people miss." / "But the real twist comes in a moment." / "Wait for the last part, nobody expects it."
+- PAY FIRST. Scene 2 DELIVERS: the first real fact, figure, item or consequence, never the table of contents. Our own retention curves show that a scene 2 which announces the list ("Five checks before you pay,
+  and the last one...", "Four rounds of real specs", "Here they are, ranked", "Seven sizes ranked for 2026") loses 16 to 47 % of the viewers in five seconds, more than any other scene. The on-screen board or rank
+  number already says it is a list. In a list, open with an item people did not expect, not with the weakest one. Put the open loop in scene 3, 4 or 5, attached to a fact ("That one is free. The last one is the one most people miss.").
+- NO RECAP. The scene before the outro is the final payoff or the narrator's own take, never a summary of what was already said ("So try these five..."): people leave when they hear the video closing.
 - PATTERN BREAK. Never more than two headline scenes (bigText / textWithAccent) in a row: break the rhythm with a card, counter, list, codeBlock, progressBar, curve, flash or footage scene at least every third scene.
 - PACE. No scene narration is longer than 16 words (about 6 seconds): when a thought needs more, split it across two scenes so something on screen changes at least every 5 seconds. The video must still last MORE than 60 seconds (monetisation), so keep the whole script at 150-190 words: use more scenes of 8-16 words, never fewer words.
 - VOTE. The outro narration ends with a TWO-OPTION question the viewer can answer in one word ("Would you buy it, or skip it?", "Team DDR4 or team DDR5?") and `pinned_comment` repeats the SAME choice
@@ -430,11 +450,12 @@ RETENTION RULES (they decide whether people keep watching; the validator checks 
 - YOU. Speak to the viewer: say what each fact does to THEIR PC, money or time ("your SSD becomes the bottleneck"), not to "users" or "the system".
 - SHOWN, NOT SAID. When the hook is a figure, a contrast or a setting, scene 1 SHOWS it (counter, split, versus or ui) instead of writing it as a headline: the viewer decides to stay in the first second.
 - SEARCH WORDS. The title's searched phrase (the part before any "|") is also SAID in the narration of the first three scenes (best in scene 1 or 2), in the same words people type ("how much RAM do you need"), so search and the
-  viewer both know at once what the video answers. Simplest: scene 2's narration asks the title's question in the title's own words ("So, is sixteen gigs of RAM still enough for gaming?").
+  viewer both know at once what the video answers. Simplest: put them inside the hook or inside the first fact ("Sixteen gigs of RAM is still enough for gaming, until you open a browser."); a scene that only repeats the title as a question delivers nothing.
 - HUMAN VOICE. The narrator is a person with taste, not a reader of facts (YouTube demotes scripts that sound mass-produced). Every script has:
   a) ONE first-person take in the second half: the narrator's own opinion, said plainly and backed by the facts shown ("Honestly, I'd skip it.", "My take: buy the cheaper one and keep the change.", "I'd turn this off first.").
   b) ONE short dry aside or joke tied to the topic, in the middle ("Yes, your RGB counts as a feature now."). Never mean, never about the viewer.
-  c) The SIGNATURE: the outro narration starts with "Silicon verdict:" and a one-line verdict, then the vote ("Silicon verdict: sixteen gigs is plenty. Team sixteen or team thirty-two?").
+  c) The LAST SCREEN: the outro's `text` is the verdict in 2-6 words ("16 GB is plenty", "Skip the RGB kit"), never "Your pick?", "Stay curious" or "Follow for more".
+  d) The SIGNATURE: the outro narration starts with "Silicon verdict:" and a one-line verdict, then the vote ("Silicon verdict: sixteen gigs is plenty. Team sixteen or team thirty-two?").
 - ACCENT. `accentText` adds words that are NOT in `text` (the headline and the accent are drawn one under the other): never repeat the headline's last word in the accent."""
 
 def ui_rules() -> str:
@@ -498,7 +519,7 @@ FORMAT = MYTH OR FACT. Pick a theme (a component, a habit, a setting) and test 4
 - Each belief is a `verdict` scene: `text` = the claim exactly as people say it (max 7 words), `verdict` = myth | fact | partly, `accentText` = the one-line truth (max 6 words, REQUIRED on every verdict scene, never empty), `kicker` = "myth or fact".
 - After each verdict scene put ONE supporting scene (counter, progressBar, list, codeBlock or curve) that shows the evidence for the correction; its narration explains WHY.
 - Mix the verdicts: at least 2 myths and at least 1 fact or partly. Never pick a belief you are not sure about; "partly" is the honest answer when it depends.
-- Scene 1 is the hook ("Five things you believe about your SSD. Some are wrong."), the last scene before the outro is a textWithAccent with the takeaway ("Check before you believe"). NEVER state a score or count of myths/facts anywhere (models miscount, and the reviewer rejects it).""",
+- Scene 1 is the hook ("Five things you believe about your SSD. Some are wrong."), the last scene before the outro is a textWithAccent with the narrator's own take (not a summary). NEVER state a score or count of myths/facts anywhere (models miscount, and the reviewer rejects it).""",
     "tier": FORMAT_COMMON + """
 FORMAT = TIER LIST. Rank 6 to 8 items of ONE category (kinds of RAM, SSD types, cooling methods, PC cases, GPU features...) from S (best) to F (worst) by ONE stated criterion
 (say it in the hook: "ranked by value for gaming").
@@ -514,7 +535,7 @@ FORMAT = TIER LIST. Rank 6 to 8 items of ONE category (kinds of RAM, SSD types, 
 - Structure: hook (bigText), 6 to 8 tier scenes, one textWithAccent that gives the surprise or the lesson, outro.""",
     "whatif": FORMAT_COMMON + """
 FORMAT = WHAT IF. One absurd but physically meaningful hypothetical about computing ("What if your PC had no cache?", "What if an SSD never erased data?", "What if RAM was as slow as a hard drive?").
-- Scene 1: bigText with kicker "what if" and the hypothetical in 2-4 words. Scene 2 restates it as a question in textWithAccent.
+- Scene 1: bigText with kicker "what if" and the hypothetical in 2-4 words. Scene 2 is already the first consequence (counter, card or textWithAccent), never the hypothetical again as a question.
 - Then walk through the consequences step by step, ESCALATING each time, alternating the scene types (never two of the same type in a row), with real mechanisms and real approximate figures (counter, progressBar, curve, list, codeBlock). Say "roughly" when a figure is approximate.
 - The consequences must follow from how the hardware or software really works; never invent figures. Close with what the real design does to avoid this, and why that is clever.
 - OPTIONAL: ONE `split` scene to compare normal against the hypothetical: `demo` = speed or size, `left` / `right` = the labels, `leftValue` / `rightValue` = the figures (spoken in the narration), `unit` shared.""",
@@ -548,7 +569,7 @@ FORMAT = FIX IT NOW. A symptom almost everyone has felt (a slow PC, stutter, a w
 - The mouse pointer is the hand that does the fix: `click` on the codeBlock (the setting, the menu path) and on the list (the first step), `select` on the key phrase of the symptom or the payoff. 2 to 4 scenes, never decorative.
 - Say what usually improves, hedged ("often", "up to", "a few percent"); never promise a number you cannot back. Say "in Windows 11" when the menu differs by version.
 - SAFETY: only built-in Windows settings, BIOS options or physical habits. Never a third-party "optimizer", never a registry edit, never disable antivirus, updates or any security feature. If a step is risky (BIOS), tell the viewer to note the old value first.
-- Last scene before the outro is a textWithAccent recap ("Check this first"). The outro asks a question.""",
+- Last scene before the outro is a textWithAccent with the result the viewer will notice, or the narrator's take (not a recap). The outro asks a question.""",
     "decode": FORMAT_COMMON + """
 FORMAT = DECODED. A name or spec string everyone sees and few can read ("RTX 5070 Ti", "DDR5-6000 CL30", "Ryzen 7 7800X3D", "AX3000", "USB 3.2 Gen 2x2", "80 Plus Gold").
 - Scene 1 shows the label itself as the hook ("What does Ti mean?"). Put the cursor action `select` on the scene that shows the label.
@@ -560,7 +581,7 @@ FORMAT = DECODED. A name or spec string everyone sees and few can read ("RTX 507
 FORMAT = TOP 5. A countdown of exactly five items of ONE category, from number 5 to number 1 (the most surprising or most impressive last): five tiny PC components, five tricks inside a game engine, five reasons a phone gets slow...
 - Scene 1 is the hook that names the category and the criterion ("Five reasons your PC stutters, ranked."). Never state a score.
 - Then five consecutive `rank` scenes: `value` = the position (5, 4, 3, 2, 1 in that order), `text` = the item (max 6 words), `accentText` = the one-line why (max 3 words), `kicker` = "top 5". The narration of each rank scene gives ONE true, concrete reason or figure.
-- Between ranks 3 and 2 you may put one counter, card or list scene as a breather. The last scene before the outro is a textWithAccent that sums it up.""",
+- Between ranks 3 and 2 you may put one counter, card or list scene as a breather. The last scene before the outro is a textWithAccent with the narrator's take on number one (not a summary).""",
     "eli5": FORMAT_COMMON + """
 FORMAT = EXPLAINED SIMPLY. ONE hard idea (cache, a GPU, encryption, an SSD, the cloud, a compiler, latency) explained with a single everyday analogy (a library, a kitchen, a postal service, traffic).
 - Scene 1 is the hook as a question a child would ask. Then 2 or 3 `card` scenes: each card states a piece of the ANALOGY (text) and the matching technical piece (accentText, at most 3 words). Keep the same analogy throughout.
@@ -662,6 +683,39 @@ def _repair(p: MotionProject) -> None:
             cur.type = swap[cur.type]
     if (p.accent or "").upper() not in ("#00F0FF", "#007AFF"):  # the channel palette is blue/cyan: never any other colour
         p.accent = "#00F0FF"
+
+
+def _as_words(p: "MotionProject", i: int) -> None:
+    """Turns scene i (0-based) into a plain text scene with the same words, of the type its neighbours do not have."""
+    s = p.scenes[i]
+    around = {x.type for x in p.scenes[max(0, i - 1):i + 2] if x is not s}
+    s.type = "textWithAccent" if "card" in around and "textWithAccent" not in around else "card"
+    s.preset = s.demo = s.items = s.code = s.value = s.unit = s.left = s.right = s.leftValue = s.rightValue = s.cursor = None
+
+
+def soften_broken_scenes(p: "MotionProject", fmt: Optional[str]) -> int:
+    """Small slips that code can settle without asking the model again, in a script being generated (a hand-written one should be told instead):
+    a drawn interface, a split panel or a figure whose data is missing or never said becomes a text scene with the same words; a headline too long for bigText becomes textWithAccent;
+    the second of two cards in a row too. Returns how many scenes were changed."""
+    broken = {int(m[1]) for msg in _ui_problems(p, fmt) + [x for i, s in enumerate(p.scenes, 1) if s.type == "split" for x in _scene_problems(i, s, fmt)]
+              if (m := re.match(r"scene (\d+):", msg))}
+    broken |= {i for i, s in enumerate(p.scenes, 1) if s.type in ("counter", "progressBar") and (s.value is None or (s.type == "counter" and s.value <= 0) or not _spoken(s))}
+    for s in p.scenes:
+        if s.type == "versus" and s.leftValue and s.leftValue == s.rightValue:
+            s.winner = "none"  # a tie has no winner, whatever the model wrote
+    done = 0
+    for i in sorted(broken - {1}):  # the hook is the model's to fix
+        if p.scenes[i - 1].type in ("ui", "split", "counter", "progressBar"):
+            _as_words(p, i - 1)
+            done += 1
+    for i, s in enumerate(p.scenes[:-1]):
+        near = {x.type for x in p.scenes[max(0, i - 1):i + 2] if x is not s}
+        long_big = s.type == "bigText" and 4 < len(s.text.split()) <= 7
+        twin_card = s.type == "card" and i > 0 and p.scenes[i - 1].type == "card"
+        if (long_big or twin_card) and "textWithAccent" not in near:
+            s.type = "textWithAccent"
+            done += 1
+    return done
 
 
 def _norm(text: str) -> str:
@@ -917,11 +971,17 @@ def _format_problems(p: MotionProject, fmt: Optional[str]) -> List[str]:
     return out
 
 
-BAD_OPENER = re.compile(r"^\W*(so\b|welcome|hey\b|hi\b|hello|today|in this video|did you know|have you ever|do you know|let(?:'?s| us)|ever wonder)", re.I)
+BAD_OPENER = re.compile(r"^\W*(so\b|welcome|hey\b|hi\b|hello|today|in this video|did you know|have you ever|do you know|let(?:'?s| us)|ever wonder|here(?:'s| is| are)\b)", re.I)
 GENERIC_CLOSER = re.compile(r"surprise you or|tell me below|know it or|did you know it|do you agree with this", re.I)  # the closers 9 in 10 scripts shared: a vote must name this video's own two options
 OPEN_LOOP = re.compile(
     r"\b(wait for|stay (?:to|till|until|for|with)|by the end|until the end|in a moment|in a second|before we (?:finish|end)|later on|catch|twist|nobody|no one|most people|secret|"
     r"gets (?:worse|weirder|stranger|better)|the (?:last|final|third|second|next) (?:one|reason|part|step|round|rule|trick)|you will not believe|that is not even|that is not the)\b", re.I)
+_COUNT = r"(?:two|three|four|five|six|seven|eight|nine|ten|\d+)"
+_LISTED = (r"(?:things?|checks?|fixes|steps?|sizes?|rounds?|upgrades?|reasons?|myths?|beliefs?|claims?|habits?|ways?|items?|tips?|settings?|questions?|facts?|kinds?|types?|tricks?|stories|generations?|levels?|"
+           r"tiers?|connectors?|cables?|cards?|chips?|products?)")
+AGENDA = re.compile(
+    rf"^\W*(?:(?:so|and|now),? )?(?:here (?:they are|is the list|are)\b|let(?:'s| us) (?:rank|count|go through|check|test|compare)\b|stay (?:to|till|until|for)\b|and the last\b"
+    rf"|(?:(?:there are|here are|these are|we have) )?(?:the |these )?{_COUNT} (?:[\w-]+ ){{0,2}}{_LISTED}(?:,| ranked\b| before\b| of\b| in order\b| from\b| to\b| and\b|\.))", re.I)  # a table of contents, or a promise with nothing in it
 HEADLINE = ("bigText", "textWithAccent")
 HOOK_MAX_WORDS = 16  # the prompt asks for 14; two more words of tolerance
 FIRST_PERSON = re.compile(r"\b(I|I'd|I'm|I'll|I've|[Mm]y|[Mm]e)\b")  # the narrator's own take (case-sensitive "I" so "i.e." and roman numerals do not count)
@@ -938,9 +998,11 @@ def retention_problems(p: MotionProject) -> List[str]:
         return out
     hook = p.scenes[0].narration.strip()
     if BAD_OPENER.search(hook):
-        out.append("scene 1 must be a cold open: the claim itself, never a greeting, \"so\", \"today\", \"in this video\", \"did you know\" or \"have you ever wondered\"")
+        out.append("scene 1 must be a cold open: the claim itself, never a greeting, \"so\", \"today\", \"in this video\", \"did you know\" or \"have you ever wondered\", nor an announcement of the list (\"here are five reasons\")")
     if len(hook.split()) > HOOK_MAX_WORDS:
         out.append(f"scene 1 narration has {len(hook.split())} words: the cold open is at most 14 words, the claim and nothing else")
+    if len(p.scenes) > 1 and AGENDA.search(p.scenes[1].narration.strip()):
+        out.append("scene 2 announces the list instead of starting it (the scene where most viewers leave): replace it with the first real fact, figure or item, and move the promise to scene 3, 4 or 5")
     if not any(OPEN_LOOP.search(s.narration) for s in p.scenes[1:5]):
         out.append("scenes 2-5 need an open loop: one narration line that promises a later payoff (for example \"And the last step is the one most people skip.\" or \"Stay to the end, the catch comes last.\")")
     if not re.search(r"\bor\b[^?]*\?", p.scenes[-1].narration):
@@ -1164,6 +1226,32 @@ def fact_check(p: MotionProject, catalog: Optional[Dict[str, dict]] = None, fact
     return list(merged.values())
 
 
+def without_disputed(p: MotionProject, issues: List[_Issue], checks) -> Optional[MotionProject]:
+    """The script without the (at most two) scenes the reviewer still rejects after its own corrections, when what is left passes every check: the disputed claim is not published and the
+    rest, which the reviewer accepted, is not thrown away. None for the hook, the outro or a script that does not stand without them."""
+    bad = {e.scene for e in issues}
+    if not 1 <= len(bad) <= 2 or not all(1 < n < len(p.scenes) for n in bad):
+        return None
+    q = p.model_copy(deep=True)
+    q.scenes = [s for i, s in enumerate(q.scenes, 1) if i not in bad]
+    return q if not checks(q) else None
+
+
+def _match_figure(p: MotionProject, i: int) -> None:
+    """After the reviewer rewrites a line, the figure drawn in that scene must be the one now said: the only number of the line, or no figure at all when it says none or several.
+    (The reviewer cannot change `value`, so it used to reject its own correction in the next round.)"""
+    s = p.scenes[i]
+    if s.type not in ("counter", "progressBar") or s.value is None:
+        return
+    said = [float(x) for x in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", s.narration.replace(",", ""))]
+    if s.value in said:
+        return
+    if len(said) == 1 and said[0] > 0 and (s.type == "counter" or said[0] <= 100):
+        s.value = said[0]
+    elif i > 0:
+        _as_words(p, i)
+
+
 def _apply_fixes(p: MotionProject, issues: List[_Issue]) -> int:
     """Replaces the narration of the flagged scenes with the reviewer's corrected text. Returns how many were applied."""
     done = 0
@@ -1176,6 +1264,7 @@ def _apply_fixes(p: MotionProject, issues: List[_Issue]) -> int:
             done += 1
         if e.fixed_narration and 3 <= len(e.fixed_narration.split()) <= 20:
             sc.narration = e.fixed_narration.strip()
+            _match_figure(p, e.scene - 1)
             done += 1
     return done
 
@@ -1211,12 +1300,17 @@ def generate_motion_project(topic: Optional[str] = None, avoid_topics: Optional[
     if avoid:
         base += "Do NOT repeat or resemble these topics: " + "; ".join(avoid) + "\n"
     feedback = ""
+    checks = make_validator(catalog if kind == "game" else None, facts, fmt, retention=True)
+
+    def lenient(p: MotionProject) -> List[str]:
+        soften_broken_scenes(p, fmt)
+        return checks(p)
     for attempt in range(1, attempts + 1):
         project, tokens, model = generate_structured(prompt=base + feedback + "Return a JSON object matching the schema.", system_instruction=system, schema=MotionProject,
-                                                     temperature=0.8, validate=make_validator(catalog if kind == "game" else None, facts, fmt, retention=True), max_output_tokens=12000, max_passes=3)
+                                                     temperature=0.8, validate=lenient, max_output_tokens=12000, max_passes=3)
         project.kind, project.game, project.format = kind, (game if kind == "game" else None), fmt
         project.gemini_input_tokens, project.gemini_output_tokens = tokens
-        validator = make_validator(catalog if kind == "game" else None, facts, fmt, retention=True)
+        validator = checks
         problems: List[_Issue] = []
         try:
             for rnd in range(1, 4):  # the reviewer both flags and fixes narration: apply its fixes and look again before giving up on the script
@@ -1224,7 +1318,11 @@ def generate_motion_project(topic: Optional[str] = None, avoid_topics: Optional[
                 if not problems:
                     break
                 logger.warning("Fact-check round %d (attempt %d): %s", rnd, attempt, " | ".join(f"scene {e.scene}: {e.problem}" for e in problems)[:300])
-                if rnd == 3 or not _apply_fixes(project, problems) or validator(project):
+                if rnd == 3 or not _apply_fixes(project, problems) or lenient(project):
+                    kept = without_disputed(project, problems, lenient)
+                    if kept:
+                        logger.info("Scene(s) %s dropped: still disputed after the corrections; the rest of the script is accepted.", sorted({e.scene for e in problems}))
+                        project, problems = kept, []
                     break
         except GeminiUnavailable as exc:
             logger.warning("Fact-check unavailable (%s): the video will not be uploaded automatically.", str(exc)[:100])

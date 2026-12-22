@@ -76,3 +76,46 @@ def test_classify_error_kinds():
     assert gc._classify(RuntimeError("429 RESOURCE_EXHAUSTED per day"))[0] == "daily"
     assert gc._classify(RuntimeError("503 UNAVAILABLE"))[0] == "transient"
     assert gc._classify(RuntimeError("404 NOT_FOUND"))[0] == "unusable"
+
+
+def test_gemini_repairs_a_rejected_draft_instead_of_starting_again(monkeypatch):
+    from types import SimpleNamespace as NS
+
+    seen, answers = [], ['{"n": 1}', '{"n": 2}']
+
+    def generate(model, contents, config):
+        seen.append(contents)
+        return NS(text=answers.pop(0), usage_metadata=None)
+    monkeypatch.setattr(gc.genai, "Client", lambda **kw: NS(models=NS(generate_content=generate)))
+    monkeypatch.setattr(gc, "model_chain", lambda client: ["m1", "m2"])
+    monkeypatch.setattr(gc, "_parked_for", lambda m: 0.0)
+    monkeypatch.setattr(gc, "_count_use", lambda m: None)
+    obj, _, model = gc._gemini_structured("prompt", None, None, validate=lambda o: [] if o["n"] == 2 else ["n must be 2"])
+    assert obj == {"n": 2} and model == "m1"  # the author fixes its own draft first
+    assert seen[0] == "prompt" and [c.role for c in seen[1]] == ["user", "model", "user"]
+    assert seen[1][1].parts[0].text == '{"n": 1}' and "n must be 2" in seen[1][2].parts[0].text
+
+
+def test_an_outage_does_not_use_up_an_attempt(monkeypatch):
+    from types import SimpleNamespace as NS
+
+    parked, calls = set(), []
+
+    def generate(model, contents, config):
+        calls.append(model)
+        if model == "down":
+            raise RuntimeError("503 UNAVAILABLE")
+        return NS(text='{"n": 1}' if calls.count("up") < 2 else '{"n": 2}', usage_metadata=None)
+    monkeypatch.setattr(gc.genai, "Client", lambda **kw: NS(models=NS(generate_content=generate)))
+    monkeypatch.setattr(gc, "model_chain", lambda client: ["down", "up"])
+    monkeypatch.setattr(gc, "_park", lambda m, *a: parked.add(m))
+    monkeypatch.setattr(gc, "_parked_for", lambda m: 1e6 if m in parked else 0.0)
+    monkeypatch.setattr(gc, "_count_use", lambda m: None)
+    obj, _, _ = gc._gemini_structured("p", None, None, validate=lambda o: [] if o["n"] == 2 else ["no"], max_passes=1)
+    assert obj == {"n": 2} and calls == ["down", "up", "up"]  # two real attempts although the budget is two calls
+
+
+def test_a_model_that_hangs_rests_longer_than_one_that_refuses():
+    assert gc._classify(RuntimeError("504 DEADLINE_EXCEEDED"))[1] == gc.HANG_COOLDOWN
+    kind, secs = gc._classify(RuntimeError("503 UNAVAILABLE"))
+    assert kind == "transient" and secs < 60

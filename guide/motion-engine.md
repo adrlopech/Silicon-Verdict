@@ -54,7 +54,7 @@ A scene carries `text`, optional `accentText`, `kicker`, `value`, `items`, `code
 Fifteen visual identities, all built on the channel blue (`looks.ts`, chosen by `services/looks.py`): *obsidian*, *ocean*, *indigo*, *cobalt*, *glass*, *paper* (light), *ice* (blue monochrome), *blueprint*, *neon*, *midnight*, *steel*, *electric*, *frost*, *deepsea* and *studio* (Dec 2026: black heavy type on warm white, the accent phrase under a yellow highlighter stroke, `marker` in the look; first choice for fix, decode, myth, simple, eli5, stop, rumor and review).
 A look sets the palette, the background (glow, aurora, gradient mesh, frosted spheres, dot matrix, grid), the particles, the headline typeface, left or centred layout, capitals,
 the camera move (drift, push, orbit, handheld, still), the pool of transitions, the HUD (mono line, story segments, corner brackets, ruler ticks) and the caption style.
-`choose_look` uses the format's affinities (`AFFINITY` in `services/looks.py`), never one of the last three looks (kept in `shorts_history.preset` as `remotion_motion:<look>`), and varies the pick by a hash of the topic.
+`choose_look` uses the format's affinities (`AFFINITY` in `services/looks.py`), after two dark videos always a light one (`LIGHT_LOOKS`: studio, paper) and never two light in a row, never one of the last three looks (kept in `shorts_history.preset` as `remotion_motion:<look>`), and varies the pick by a hash of the topic.
 Force one in a silent preview: `scripts/render_silent_preview.py <script.json> --look cobalt --out DIR`.
 
 ## The animation arsenal
@@ -97,13 +97,21 @@ a clock, a padlock, a magnifier, binary rain. The big fly-bys appear once per vi
 
 - **Callout**: on long scenes a tag with a figure and its unit (or an acronym) from the second half of the narration pops up when the narrator says it, with a small zoom punch and a pop sound (`pick_callout`).
 - **Re-hook**: at the scene nearest the middle, a flash, a wide ring, a boom and a riser (`rehook_index`).
-- **Loop tease**: the last frames fade to the hook headline so the replay feels continuous (`LoopTease`).
+- **Loop back**: the last 10 frames whip up to the video's own frame 0 (scene 1 frozen, with its background and HUD), so the replay has no visible seam (`LoopBack`). `narrate_scenes` ends the outro
+  14 frames after its last word (`OUTRO_TAIL_FRAMES`) and never pads it with silence.
+- **Hero**: a bigText / textWithAccent hook shows the thing the video is about, drawn big under the headline from frame 0 (`hero.tsx`: gpu, ram, cpu, ssd, hdd, monitor, mouse, keyboard, cable, tower,
+  browser, router, gamepad, phone; picked from the headline, then the topic, then the narration). "A or B?" headlines show two, face to face. When the hook turns (`beatCue`, set from the voice timing by
+  `hook_beat`) it lunges: red glitch for bad news, a push for the rest. A topic with no matching object keeps the stage.
+- **Objects in the body** (`objectsFor` in `hero.tsx`): text, card and rank scenes always show an object, counter / progressBar / verdict / list scenes when their words name one. Actions win over nouns
+  (thermal paste, dust, receipt, plug, thermometer, rattling fan, power button, task manager, switch, magnifier, price tag); the headline decides, then the accent, then the narration, then the video's
+  own subject. The object flies in, then acts at the scene's `beatCue` (every scene of 7+ words has one; with a callout, both land together). A repeated object is framed differently and two scenes in a
+  row never turn red. The stage draws only what a scene names; `orbit`, `layers` and `radar` are no longer picked.
 - **Title strip**: the HUD line stays on the whole video with the series in the accent colour and the topic (`series` prop, from `MotionProject.series_label`).
-- **Caption styles** per look: `pill`, `plain`, `underline`, `mono`, plus `oneword` (one huge outlined word at a time, cobalt), `wordpill` (the spoken word on a coloured pill, ocean) and `twotone` (two lines, first half in the accent colour, glass).
+- **Caption styles** per look: `pill`, `plain`, `underline`, `mono`, plus `oneword` (a heavy outlined phrase, the spoken word lit, cobalt), `wordpill` (the spoken word on a coloured pill, ocean) and `twotone` (two lines, first half in the accent colour, glass).
 - **Key = value rows**: a `codeBlock` whose lines all look like `KEY = meaning` is drawn as key pills with their meaning (decode labels), not as typed code.
 - **Callout leader line**: over a stage the callout tag is joined by a thin line to a pulsing ring on the visual.
 - **Footage** is shown exactly as it is (no colour grade, tint, scan lines, vignette or brackets) in a rounded card over a blurred copy of itself that fills the frame.
-- **Captions**: word by word from the voice timing (`build_captions`), the spoken word highlighted; skipped on `tier`, `ui`, `footage`, `flash`. The accent phrase pulses when the narrator says it (`accentCue`).
+- **Captions**: phrases of two or three words, not split after an article or a preposition when avoidable (`chunkCaptions`), word by word from the voice timing (`build_captions`), the spoken word highlighted; skipped on `tier`, `ui`, `footage`, `flash`. The accent phrase pulses when the narrator says it (`accentCue`).
   A progress indicator in the look's style shows how much of the video is left. All colours, including tier ranks and verdict stamps, are blue.
 
 ## The cursor
@@ -131,7 +139,9 @@ A `ui` scene draws an interface that the cursor really uses. The data contract o
 `retention_problems()` (`services/motion_generator.py`) enforces them on every generated script; hand-written banks are measured with `scripts/lint_retention.py`.
 
 1. **Cold open**: scene 1 is the claim or the surprising number in about 14 words or fewer (validator limit 16), never a greeting or "so / today / did you know".
-2. **Open loop**: one of scenes 2-5 promises a payoff that the last third delivers (matched by the `OPEN_LOOP` pattern; the prompt lists accepted phrasings).
+2. **Pay first**: scene 2 is a fact, a figure or the first item, never the table of contents ("Five checks before you pay...") nor an empty promise ("Stay to the end..."): `AGENDA`. Measured on
+   2026-12-21 over the 7 recent videos whose script we have: that kind of scene 2 lost 16-47 points of retention, more than nearly any other scene of the same video (small samples: 110-943 views each).
+   **Open loop**: one of scenes 3-5 in the prompt (the validator still accepts 2-5) promises a payoff that the last third delivers (matched by the `OPEN_LOOP` pattern; the prompt lists accepted phrasings).
 3. **Visual break**: never three headline scenes in a row.
 4. **Two-option vote**: the outro narration ends with "A or B?" and `pinned_comment` repeats it ("A or B? Reply with one word.", at most 120 characters).
 5. **Pace**: at most 17 words of narration per scene (24 in tier/versus), so the screen changes every 5-6 seconds.
@@ -174,7 +184,7 @@ A neon-look test video renders in about 78 s (the obsidian benchmark takes 55 s 
 `remotion_studio/src/motion/polish.tsx` holds the finishing touches; the rest are small edits in the files named here.
 
 - **Tier scenes**: bigger chips and a *product card* under the board: a drawn icon (cpu, gpu, ram, ssd or generic chip, picked from the name), the chip that just landed and its tier. When the scene carries `value` + `unit` (the "Every X" scripts set the rounded price and `€`) a counter runs up to it, with soft ticks in the sound.
-- **Outro**: when the closing line is "..., A or B?" (or `items` has two entries) two A/B cards and "vote in the comments" appear. They show only what the video says: no invented poll results.
+- **Outro**: the verdict in 2-7 words under a "Silicon Verdict" stamp (`verdict_line`: the outro's own `text`, else the sentence after "Silicon verdict:"; "YOUR PICK?" when the script has none) and, when the closing line is "..., A or B?" (or `items` has two entries), two big A/B cards.
 - **Accent phrases** get an underline that is drawn after the phrase lands.
 - **Film finish** (every scene except real footage): a soft vignette, faint moving grain (hides banding in dark gradients) and a short dip of the light just before a data reveal (counter, versus, verdict, timeline, units, split).
 - **Hook at frame 0**: the cold open is on screen immediately (it zooms in from 1.07) and its typed headline starts with the first letters already visible.

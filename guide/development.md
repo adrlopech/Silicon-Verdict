@@ -81,7 +81,16 @@ Assets of the portal come from `scripts/make_portal_assets.py` and `scripts/make
 | A video has no cover | The cover is best effort (`render_cover`); render it by hand with `scripts/render_cover.mjs` and upload it |
 | CI email "Run failed" | Open the run with `gh run view <id> --log-failed` and fix the cause |
 
-## Render speed (measured 2026-11-23)
+## Render speed (measured 2026-12-22, M2)
 
-A 75 s video renders in about 55 s (x264 `veryfast`). Switching off the BigFx layer or the Ambient layer changed nothing (53 s, 53 s and 54 s against 53-56 s), and neither did the bundle cache (bundling takes 0.9 s),
-the concurrency setting or memoising the scene plan. So those effects are not worth lightening: the time goes to Chrome painting the frames and to encoding. Measure with a temporary edit and the same props before touching them.
+Chrome paints on the GPU (`gl: 'angle'` in `scripts/render_motion.mjs`, 5 tabs): 37-60 frames per second depending on the look, against about 9 in software. The picture is the same
+(SSIM 0.993). If the GPU render fails, the script renders again in software; `MOTION_GL=software` forces that and `MOTION_CONCURRENCY=n` sets the tabs. An empty page reaches 75: that is the ceiling.
+
+What costs time is blur repeated many times: 46 particles with a blurred `box-shadow` each took almost half of the render until they became one SVG with a shared gradient (`fx.tsx`). For a soft edge
+use a radial gradient, not `box-shadow`, `filter: blur` or `backdrop-filter`. To find an expensive layer, render the same 150 frames with it switched off.
+
+What did not help: more than 5 tabs, two renders side by side (each gets half the GPU), `ultrafast` or the hardware encoder (same time, files 3-4 times bigger). Bundling takes 0.9 s.
+Around the render: the cover and the frozen-stretch check run while the sound is mixed, the TikTok copy is encoded during the YouTube upload, `run_plan` prepares two videos ahead when their formats differ, and the next render starts while the sound of the previous video is mixed.
+Scripts: a rejected draft is repaired, first by the model that wrote it, instead of being written again (`_repair_turns` in `gemini_client.py`); a model that hangs rests 10 minutes.
+Small slips (an interface without its data, a figure nobody says, two cards in a row) are settled in code (`soften_broken_scenes`), and a figure follows the reviewer's correction (`_match_figure`).
+

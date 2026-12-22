@@ -5,8 +5,8 @@ import type { MotionScene } from './types';
  * scene's own words, never the same as the previous scenes, so a video never repeats itself and the same script always renders the same video.
  */
 export type Reveal = 'pop' | 'slam' | 'type' | 'draw' | 'scramble' | 'mask' | 'drop' | 'wave' | 'blur' | 'slice' | 'rise' | 'focus' | 'flip';
-/** The reveals picked by default are the calm ones; scramble, drop and slice are implemented (reveal.tsx) but kept out of the pool because they read as too intense. */
-export const REVEALS: Reveal[] = ['pop', 'type', 'draw', 'mask', 'wave', 'blur', 'rise', 'focus', 'flip'];
+/** The reveals picked by default are the calm ones; scramble, drop and slice are implemented (reveal.tsx) but kept out of the pool because they read as too intense, and draw because outlining a variable font shows its overlapping strokes inside the letters. */
+export const REVEALS: Reveal[] = ['pop', 'type', 'mask', 'wave', 'blur', 'rise', 'focus', 'flip'];
 
 export type CameraMove = 'pushIn' | 'pullOut' | 'panLeft' | 'panRight' | 'tiltUp' | 'tiltDown' | 'dolly' | 'orbit' | 'crane' | 'punch' | 'rollIn' | 'slideDiag' | 'breathe';
 export const CAMERA_MOVES: CameraMove[] = ['pushIn', 'pullOut', 'panLeft', 'panRight', 'tiltUp', 'tiltDown', 'dolly', 'orbit', 'crane', 'punch', 'rollIn', 'slideDiag', 'breathe'];

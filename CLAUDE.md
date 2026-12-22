@@ -16,6 +16,7 @@ este archivo resume cómo operar el repositorio. El operador habla español; los
 ## Reglas fijas
 
 - Hashtags de una sola palabra pegada (`#pcbuild`); en TikTok se eligen del desplegable.
+- Los guiones los escribe siempre el asistente a mano (`data/scripts/*.json` + `--topics`), nunca Gemini ni el banco, y él mismo comprueba los datos (decisión del operador, 2026-12-22).
 - Los vídeos duran más de 60 s (monetización). Nunca se publica una voz robótica.
 - Canales oficiales: YouTube `@SiliconVerdictHQ` (subcanal de la cuenta de Google NotChego) y TikTok `@siliconverdict`. **Nunca** el canal de YouTube `@siliconverdict` ("Frame Floor").
 - Cambios de código: commit y push directos a `main`, sin ramas. No tocar los archivos ajenos a la tarea que ya estén modificados (`docs/.taste-skill/`, `skills-lock.json`, skills instaladas, `data/batches/`).

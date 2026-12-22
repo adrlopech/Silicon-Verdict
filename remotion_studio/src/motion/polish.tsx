@@ -142,25 +142,29 @@ export const VoteCards: React.FC<{ a: string; b: string; delay: number }> = ({ a
   const { fps } = useVideoConfig();
   const { theme, light } = useTheme();
   const look = useLook();
-  const ink = light ? '#0A1220' : theme.text;
   const card = (label: string, letter: string, k: number) => {
-    const s = spring({ frame: frame - delay - k * 7, fps, config: { damping: 12, stiffness: 140 } });
-    const pulse = 0.5 + 0.5 * Math.sin((frame - delay) / 9 + k * Math.PI);
+    const s = spring({ frame: frame - delay - k * 4, fps, config: { damping: 13, stiffness: 190, mass: 0.8 } });
+    const pulse = Math.max(0, Math.sin((frame - delay) / 8 + k * Math.PI)); // the two cards take turns: "this one or that one?"
+    const filled = k === 0;
+    const ink = filled ? (light ? '#FFFFFF' : '#05070C') : light ? '#0B0B0F' : '#FFFFFF';
     return (
-      <div key={letter} style={{ ...glass(theme.accent, light, 30), flex: 1, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, padding: '26px 18px 24px', opacity: Math.min(1, s * 1.4), transform: `translateY(${(1 - Math.min(1, s)) * 50}px) scale(${0.92 + 0.08 * Math.min(1, s)})`, boxShadow: `${glass(theme.accent, light).boxShadow}, 0 0 ${24 + pulse * 26}px ${theme.accent}${light ? '22' : '40'}` }}>
-        <div style={{ width: 74, height: 74, borderRadius: 999, background: theme.accent, color: '#05070C', fontFamily: look.sans, fontWeight: 900, fontSize: 46, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{letter}</div>
-        <div style={{ fontFamily: look.sans, fontWeight: 800, fontSize: fit(46, label.length, 360, 0.58, 28), color: ink, textAlign: 'center', lineHeight: 1.05, maxWidth: 380 }}>{label}</div>
+      <div key={letter} style={{ ...glass(theme.accent, light, 38), ...(filled ? { background: theme.accent } : { border: `4px solid ${theme.accent}` }), flex: 1, minWidth: 0, minHeight: 360, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, padding: '26px 16px', opacity: Math.min(1, s * 1.8), transform: `translateX(${(1 - s) * (k ? 180 : -180)}px) scale(${1 + 0.035 * pulse})` }}>
+        <div style={{ fontFamily: look.sans, fontWeight: 900, fontSize: 132, lineHeight: 0.95, color: ink }}>{letter}</div>
+        <div style={{ fontFamily: look.sans, fontWeight: 800, fontSize: fit(62, label.length, 380, 0.6, 32), color: ink, textAlign: 'center', lineHeight: 1.05, maxWidth: 390 }}>{label}</div>
       </div>
     );
   };
-  const tag = interpolate(frame, [delay + 22, delay + 34], [0, 1], clamp);
+  const tag = interpolate(frame, [delay + 8, delay + 16], [0, 1], clamp);
   return (
-    <div style={{ width: 888 }}>
-      <div style={{ display: 'flex', gap: 22, alignItems: 'stretch' }}>
+    <div style={{ width: 888, marginTop: 14 }}>
+      <div style={{ display: 'flex', gap: 24, alignItems: 'stretch' }}>
         {card(a, 'A', 0)}
         {card(b, 'B', 1)}
       </div>
-      <div style={{ marginTop: 20, textAlign: 'center', fontFamily: MONO, fontSize: 26, letterSpacing: 5, textTransform: 'uppercase', color: light ? 'rgba(10,18,32,0.6)' : 'rgba(255,255,255,0.6)', opacity: tag }}>vote in the comments</div>
+      <div style={{ marginTop: 26, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 14, fontFamily: look.sans, fontWeight: 700, fontSize: 40, color: light ? '#0B0B0F' : '#FFFFFF', opacity: tag }}>
+        <svg width={42} height={42} viewBox="0 0 24 24"><path d="M4 4h16v12H11l-5 4v-4H4z" fill="none" stroke={theme.accent} strokeWidth={2.4} strokeLinejoin="round" /></svg>
+        Comment A or B
+      </div>
     </div>
   );
 };

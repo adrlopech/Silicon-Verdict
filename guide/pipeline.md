@@ -47,7 +47,7 @@ The voice decides how long each scene lasts. If the voice is shorter than 62 s (
 
 ## 4. Render
 
-`render_motion()` writes the props JSON and runs `scripts/render_motion.mjs`: bundle, `selectComposition`, `renderMedia` (H.264, 30 fps, CRF 18). The script refuses anything but 1080x1920.
+`render_motion()` writes the props JSON and runs `scripts/render_motion.mjs`: bundle, `selectComposition`, `renderMedia` (H.264, 30 fps, CRF 18), painted on the GPU with a software fallback. The script refuses anything but 1080x1920.
 A game video also stages its footage in a public directory. See [Motion engine](motion-engine.md) for what the composition draws.
 
 Render by hand: `node scripts/render_motion.mjs props.json out.mp4 [publicDir]`.

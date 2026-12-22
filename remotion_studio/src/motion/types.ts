@@ -35,10 +35,13 @@ export interface MotionScene {
   preset?: string; // ui scenes: which drawn interface (display, taskmgr, bios, terminal, gpupanel, gamemenu, frametime, speedtest, wifilist, router, keycaps, filemgr, diskbar, battery, tabmem, speclabel, leaderboard, partpicker, dimm, permissions); its data lives in text / items / value / accentText / leftValue / rightValue / code
   callout?: string; // a short tag (a figure or a key term) that pops up mid-scene, set by the pipeline from the narration
   calloutCue?: number; // seconds after the scene starts at which the narrator says it
+  beatCue?: number; // seconds at which the line turns: the scene's object reacts then (hero.tsx); set by the pipeline from the voice timing
   accentCue?: number; // seconds after the scene starts at which the narrator says the accent phrase: it pulses then (set by the pipeline from the voice timing)
   cursorCue?: number; // seconds after the scene starts at which the narrator says the phrase the pointer acts on (set by the pipeline from the voice timing; the pointer arrives then)
   transition?: string; // how this scene enters (see transitions.ts); varied automatically when empty
   save?: boolean; // list scenes: shows the "Screenshot this" badge (set by MotionGraphic on the video's last checklist, never by the model)
+  compact?: boolean; // counter / progressBar with an object under them: smaller headline (set by MotionGraphic)
+  hook?: boolean; // the cold open with its object: smaller headline, everything on screen at frame 0 (set by MotionGraphic)
   narration?: string; // spoken line (used by the pipeline for the voice; not drawn)
   durationInFrames: number;
 }

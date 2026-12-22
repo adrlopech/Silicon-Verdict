@@ -7,27 +7,33 @@ import { CaptionWord, MotionScene, HEIGHT, SAFE_BOTTOM } from './types';
 
 /**
  * Word-by-word captions of the narration: the viewer who watches without sound still gets the story, and the highlighted word keeps the eye moving.
- * The words come from the voice timing (props.captions). Phrases of up to four words, cut at punctuation. Shown in a strip just above the platform's bottom UI,
+ * The words come from the voice timing (props.captions). Phrases of two or three words, cut at punctuation and never after an article or a preposition. Shown in a strip just above the platform's bottom UI,
  * except over scenes built to fill the frame (NO_CAPTION).
  */
 type Chunk = { words: CaptionWord[]; s: number; e: number };
 
-export const chunkCaptions = (words: CaptionWord[], maxWords = 4, maxChars = 24): Chunk[] => {
-  const out: Chunk[] = [];
-  let cur: CaptionWord[] = [];
-  const flush = () => {
-    if (cur.length) out.push({ words: cur, s: cur[0].s, e: cur[cur.length - 1].e });
-    cur = [];
-  };
-  for (const w0 of words) {
-    const w = { ...w0, w: w0.w.replace(/\*/g, '') };
-    if (!w.w) continue;
-    const len = cur.map((x) => x.w).join(' ').length + w.w.length + 1;
-    if (cur.length >= maxWords || (cur.length && len > maxChars)) flush();
+const LINKERS = /^(a|an|the|of|to|or|and|in|on|at|for|with|by|is|are|your|its|their|than|as|if|so|but|from|that|this)$/i; // a phrase never ends on one of these: they belong to the next word
+export const chunkCaptions = (words: CaptionWord[], maxWords = 3, maxChars = 22): Chunk[] => {
+  const clean = words.map((w) => ({ ...w, w: w.w.replace(/\*/g, '') })).filter((w) => w.w);
+  const phrases: CaptionWord[][] = [[]];
+  for (const w of clean) {
+    const cur = phrases[phrases.length - 1];
     cur.push(w);
-    if (/[.!?;:]$/.test(w.w) || (/,$/.test(w.w) && cur.length >= 2)) flush();
+    if (/[.!?;:]$/.test(w.w) || (/,$/.test(w.w) && cur.length >= 2)) phrases.push([]);
   }
-  flush();
+  const out: Chunk[] = [];
+  for (const p of phrases) {
+    let i = 0;
+    while (i < p.length) {
+      const left = p.length - i;
+      let n = left <= maxWords ? left : left === maxWords + 1 ? 2 : maxWords; // four words left: 2 + 2, never 3 + 1
+      while (n > 1 && p.slice(i, i + n).map((x) => x.w).join(' ').length > maxChars) n--;
+      if (n > 2 && n < left && LINKERS.test(p[i + n - 1].w)) n--;
+      const ws = p.slice(i, i + n);
+      out.push({ words: ws, s: ws[0].s, e: ws[ws.length - 1].e });
+      i += n;
+    }
+  }
   return out;
 };
 
@@ -47,7 +53,7 @@ export const Captions: React.FC<{ chunks: Chunk[]; scene: MotionScene | undefine
   const pop = spring({ frame: frame - chunk.s, fps, config: { damping: 14, stiffness: 220, mass: 0.6 } });
   const fade = interpolate(frame, [chunk.e + 4, chunk.e + 10], [1, 0], clamp);
   const style = look.captions;
-  const size = style === 'mono' ? 46 : style === 'twotone' ? 60 : 60;
+  const size = style === 'mono' ? 52 : 66;
   const base = light ? '#0A1220' : '#FFFFFF';
   const hot = (w: CaptionWord) => frame >= w.s - 1 && frame <= w.e + 2;
   const accentWords = new Set(`${scene.accentText ?? ''} ${scene.text ?? ''}`.toLowerCase().split(/\s+/).map((x) => x.replace(/[^a-z0-9]/g, '')).filter((x) => x.length > 3));
@@ -74,14 +80,12 @@ export const Captions: React.FC<{ chunks: Chunk[]; scene: MotionScene | undefine
   };
   const top = HEIGHT - SAFE_BOTTOM - CAPTION_SPACE + 22 + CAPTION_DROP;
   if (style === 'oneword') {
-    // one huge word at a time: the word being said (or the last one said), outlined, popping in on every word
-    let cur = chunk.words[0];
-    for (const w of chunk.words) if (frame >= w.s - 1) cur = w;
-    const wp = spring({ frame: frame - cur.s, fps, config: { damping: 11, stiffness: 260, mass: 0.5 } });
-    const big = cur.w.length > 9 ? 84 : cur.w.length > 6 ? 98 : 112;
+    // the phrase in heavy outlined type; the word being said is the one that lights up and grows
+    const text = chunk.words.map((x) => x.w).join(' ');
+    const big = Math.min(92, Math.floor(940 / (text.length * 0.6)));
     return (
-      <div style={{ position: 'absolute', left: 40, right: 40, top, height: CAPTION_SPACE - 52, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: fade, pointerEvents: 'none' }}>
-        <span style={{ display: 'inline-block', fontFamily: look.sans, fontWeight: 900, fontSize: big, lineHeight: 1, letterSpacing: -2, textTransform: look.upper ? 'uppercase' : 'none', color: key(cur) ? theme.accent : base, transform: `scale(${0.72 + 0.28 * Math.min(1.15, wp)})`, ...outline }}>{cur.w.replace(/[.,!?;:]+$/, '')}</span>
+      <div style={{ position: 'absolute', left: 40, right: 40, top, height: CAPTION_SPACE - 52, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: big * 0.38, opacity: fade, transform: `scale(${0.86 + 0.14 * Math.min(1.1, pop)})`, pointerEvents: 'none', fontFamily: look.sans, fontWeight: 900, fontSize: big, lineHeight: 1, letterSpacing: -2, whiteSpace: 'nowrap', textTransform: look.upper ? 'uppercase' : 'none' }}>
+        {chunk.words.map((w, i) => <span key={i} style={{ display: 'inline-block', color: hot(w) ? theme.accent : base, transform: hot(w) ? 'scale(1.07)' : 'none', ...outline }}>{w.w.replace(/[.,!?;:]+$/, (m) => (m.includes('?') ? '?' : ''))}</span>)}
       </div>
     );
   }

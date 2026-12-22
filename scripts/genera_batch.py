@@ -186,7 +186,7 @@ def small_copy(src: str, dst: Path) -> Path:
     m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", p.stderr)
     secs = int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if m else 75.0
     kbps = int(8.0 * 8192 / secs) - 96  # 8 MB target
-    subprocess.run([ffmpeg, "-loglevel", "error", "-y", "-i", src, "-c:v", "libx264", "-b:v", f"{kbps}k", "-maxrate", f"{kbps + 100}k", "-bufsize", f"{2 * kbps}k", "-c:a", "aac", "-b:a", "96k", str(dst)], check=True)
+    subprocess.run([ffmpeg, "-loglevel", "error", "-y", "-i", src, "-c:v", "libx264", "-preset", "veryfast", "-b:v", f"{kbps}k", "-maxrate", f"{kbps + 100}k", "-bufsize", f"{2 * kbps}k", "-c:a", "aac", "-b:a", "96k", str(dst)], check=True)
     return dst
 
 
@@ -201,14 +201,31 @@ def tiktok_caption(title: str, tags_list: Any = None) -> Dict[str, Any]:
     return {"caption": text, "hashtags": ["#" + t for t in tags]}
 
 
+def load_script(p: Dict[str, Any]) -> tuple:
+    """(project, source text, problems) of a plan entry that brings its own hand-written script."""
+    from services.motion_generator import MotionProject, make_validator
+    script = MotionProject.model_validate_json((BASE_DIR / p["script"]).read_text(encoding="utf-8"))
+    facts = (BASE_DIR / p["source"]).read_text(encoding="utf-8") if p.get("source") else None
+    return script, facts, make_validator(facts=facts, fmt=None if p["format"] == "classic" else p["format"], retention=True)(script)
+
+
+def script_errors(plan: List[Dict[str, Any]]) -> List[str]:
+    """What is wrong with the hand-written scripts of a plan, all at once and before any voice credit is spent."""
+    out = []
+    for p in plan:
+        if p.get("script"):
+            try:
+                out += [f"{p['script']}: {x}" for x in load_script(p)[2]]
+            except (OSError, ValueError) as exc:
+                out.append(f"{p['script']}: {str(exc)[:200]}")
+    return out
+
+
 def prepare(p: Dict[str, Any]) -> Any:
     """First half of a video of the plan (script, footage, narration): a chosen subject with its own source text, a hand-written script or a data-picked format."""
     from services.motion_pipeline import prepare_motion_video
     if p.get("script"):  # a hand-written MotionProject (JSON), checked by the same validator as generated ones
-        from services.motion_generator import MotionProject, make_validator
-        script = MotionProject.model_validate_json((BASE_DIR / p["script"]).read_text(encoding="utf-8"))
-        facts = (BASE_DIR / p["source"]).read_text(encoding="utf-8") if p.get("source") else None
-        problems = make_validator(facts=facts, fmt=None if p["format"] == "classic" else p["format"], retention=True)(script)
+        script, facts, problems = load_script(p)
         if problems:
             raise ValueError(f"the script {p['script']} does not pass the validator: {problems}")
         return prepare_motion_video(topic=script.topic, kind="curiosity", fmt="auto" if p["format"] == "classic" else p["format"], source_text=facts, script=script)
@@ -258,30 +275,48 @@ def can_prefetch(p: Dict[str, Any]) -> bool:
 
 
 def run_plan(plan: List[Dict[str, Any]], prepare_fn: Callable, finish_fn: Callable, publish_fn: Callable, public_first: bool = False, can_prefetch_fn: Callable = can_prefetch) -> None:
-    """Produces the videos of the plan in order. Three stages overlap: while video N renders (finish_fn), video N+1 is prepared (script, footage, voice: prepare_fn) and video N-1 is uploaded (publish_fn).
-    A video that fails in any stage is reported and skipped; the others carry on."""
-    with ThreadPoolExecutor(max_workers=1) as preparer, ThreadPoolExecutor(max_workers=1) as uploader:
+    """Produces the videos of the plan and publishes them in order. The stages overlap: while video N renders and gets its sound (finish_fn; the pipeline lets one video render at a time, so the next
+    one starts rendering while this one is being mixed), the next two are prepared (script, footage, voice: prepare_fn) and the finished ones are uploaded (publish_fn).
+    A video waits for every earlier one of its own format, because it reads the series number and the topic that one leaves in the history. A video that fails in any stage is reported and
+    skipped; the others carry on."""
+    with ThreadPoolExecutor(max_workers=2) as preparer, ThreadPoolExecutor(max_workers=2) as finisher, ThreadPoolExecutor(max_workers=1) as uploader:
         prepared: Dict[int, Any] = {}
+        finished: Dict[int, Any] = {}
 
-        def kick(i: int) -> None:
-            if i < len(plan) and i not in prepared:
-                prepared[i] = preparer.submit(prepare_fn, plan[i])
+        def failed(p: Dict[str, Any], exc: BaseException) -> None:
+            print(f"  FAILED ({p['format']}, nothing uploaded for this slot): {str(exc)[:300]}")
+
+        def blocks(k: int, j: int) -> bool:
+            """Video k is not finished and video j must wait for it."""
+            over = k in finished and finished[k].done() or k in prepared and prepared[k].done() and prepared[k].exception() is not None
+            return not over and (not can_prefetch_fn(plan[j]) or plan[k]["format"] == plan[j]["format"])
+
+        def deliver(p: Dict[str, Any], job: Any, now: bool) -> None:
+            try:
+                res = job.result()
+            except Exception as exc:  # one failed render must not lose the others
+                failed(p, exc)
+                return
+            publish_fn(p, res, now)
 
         uploads = []
-        kick(0)
         for i, p in enumerate(plan):
-            print(f"\n== {p['format']} ==")
+            for k in range(max(0, i - 2) if can_prefetch_fn(p) else 0, i):  # at most two videos between the script and the upload, so nothing piles up
+                if k in finished and (k == i - 2 or blocks(k, i)):
+                    finished[k].exception()  # waits; the failure itself is reported by deliver
+            for j in range(i, min(i + 3, len(plan))):
+                if j not in prepared:
+                    if any(blocks(k, j) for k in range(j)):
+                        break
+                    prepared[j] = preparer.submit(prepare_fn, plan[j])
             try:
                 prep = prepared[i].result()
-                if i + 1 < len(plan) and can_prefetch_fn(plan[i + 1]):
-                    kick(i + 1)
-                res = finish_fn(prep)
-            except Exception as exc:  # one failed script must not lose the videos already uploaded: carry on with the next
-                print(f"  FAILED (nothing uploaded for this slot): {str(exc)[:300]}")
-                kick(i + 1)
+            except Exception as exc:
+                failed(p, exc)
                 continue
-            uploads.append(uploader.submit(publish_fn, p, res, public_first and p is plan[0]))
-            kick(i + 1)
+            print(f"\n== {p['format']} ==")
+            finished[i] = finisher.submit(finish_fn, prep)
+            uploads.append(uploader.submit(deliver, p, finished[i], public_first and i == 0))
         for u in uploads:
             u.result()
 
@@ -341,6 +376,10 @@ def main() -> int:
     if any(p.get("topic") and duplicate_of(p["topic"], titles) for p in plan) and not args.plan:
         print("Change the repeated topics first.")
         return 1
+    wrong = script_errors(plan)
+    if wrong:
+        print("\nScripts to fix first:", *wrong, sep="\n  ! ")
+        return 1
     if args.plan:
         return 0
 
@@ -366,11 +405,14 @@ def main() -> int:
             print(f"  SKIPPED, same topic as a published video: {res['title']}  ==  {dup}")
             return
         flags = ["--privacy", "public"] if now else ["--publish-at", p["publish_at"]]  # a slot that already passed: public now, no publishAt
+        shrink = ThreadPoolExecutor(max_workers=1)  # the light TikTok copy is encoded while YouTube receives the full one
+        copying = shrink.submit(small_copy, res["tiktok_video"], SMALL_DIR / f"{Path(video).parent.name[:40].replace(' ', '_')}.mp4")
         up = subprocess.run([sys.executable, str(BASE_DIR / "scripts" / "upload_existing.py"), video, *flags], cwd=BASE_DIR, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(BASE_DIR)})
         m = re.search(r"youtu\.be/([\w-]+)", up.stdout)
         if not m:
             print("  YouTube upload failed:", (up.stdout + up.stderr)[-300:])
-        small = small_copy(res["tiktok_video"], SMALL_DIR / f"{Path(video).parent.name[:40].replace(' ', '_')}.mp4")
+        small = copying.result()
+        shrink.shutdown()
         entry = {**p, **({"public_now": True} if now else {}), "title": res["title"], **tiktok_caption(res["title"], res.get("tags")), "video": video, "tiktok_copy": str(small), "cover": res.get("tiktok_cover") or None, "cover_style": res.get("cover_style"), "video_id": m[1] if m else None}
         done.append(entry)
         print(f"  {res['title']}\n  YouTube: {m[0] if m else 'FAILED'}  | TikTok copy: {small}")
