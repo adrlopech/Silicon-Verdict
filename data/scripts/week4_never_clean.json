@@ -116,5 +116,12 @@
     "Never"
    ]
   }
- ]
+ ],
+ "cover": {
+  "text": "Never cleaned",
+  "mark": "your PC?",
+  "object": "dust",
+  "bad": true,
+  "badge": "+11 °C"
+ }
 }

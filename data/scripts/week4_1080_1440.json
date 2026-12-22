@@ -122,5 +122,17 @@
     "1440p"
    ]
   }
- ]
+ ],
+ "cover": {
+  "text": "Which one",
+  "mark": "should you buy?",
+  "pair": [
+   "1080p",
+   "1440p"
+  ],
+  "pairObjects": [
+   "lowres",
+   "hires"
+  ]
+ }
 }

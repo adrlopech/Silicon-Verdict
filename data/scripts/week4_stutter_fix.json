@@ -124,5 +124,13 @@
     "Uncapped"
    ]
   }
- ]
+ ],
+ "cover": {
+  "text": "High FPS",
+  "mark": "Still stutters?",
+  "object": "taskmgr",
+  "act": true,
+  "bad": true,
+  "badge": "100 FPS"
+ }
 }

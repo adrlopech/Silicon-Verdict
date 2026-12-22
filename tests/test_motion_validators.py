@@ -1041,3 +1041,21 @@ def test_spoken_resolutions_are_written_as_figures():
     words = [CaptionWord(w=w, s=i * 10, e=i * 10 + 9) for i, w in enumerate(["At", "fourteen-forty", "p,", "ten-eighty", "p", "loses"])]
     got = written_resolutions(words)
     assert [w.w for w in got] == ["At", "1440p,", "1080p", "loses"] and (got[1].s, got[1].e) == (10, 29)
+
+
+# ---- designed covers (22 Dec 2026) ----
+def test_cover_spec_is_short_drawable_and_reaches_the_props():
+    import re
+
+    from services.motion_generator import COVER_OBJECTS, CoverSpec, cover_problems
+    from services.motion_pipeline import cover_style
+
+    p = _voice_project()
+    assert "cover" not in p.to_props() and cover_problems(None) == []
+    p.cover = CoverSpec(text="High FPS", mark="Still stutters?", object="taskmgr", badge="100 FPS")
+    assert cover_problems(p.cover) == [] and p.to_props()["cover"]["mark"] == "Still stutters?"
+    bad = cover_problems(CoverSpec(text="A headline that is far too long", object="spaceship", pair=["one"]))
+    assert len(bad) == 3
+    hero = (LOOKS_TS.parent / "hero.tsx").read_text(encoding="utf-8")
+    assert all(re.search(rf"^  {o}: ", hero, re.M) for o in COVER_OBJECTS)  # every object a cover may name is drawn
+    assert cover_style("bigText") == "c" and cover_style("footage") == "a"

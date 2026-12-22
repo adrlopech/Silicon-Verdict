@@ -335,6 +335,34 @@ class MotionSceneModel(BaseModel):
     durationInFrames: int = Field(..., description="Minimum scene length in frames at 30 fps (60-150); the pipeline stretches it to fit the narration")
 
 
+class CoverSpec(BaseModel):
+    """The poster (thumbnail) of the video, drawn by Cover.tsx: two short lines, one object, one figure."""
+    text: Optional[str] = Field(default=None, description="First line, 1-3 words, at most 16 characters: the subject")
+    mark: Optional[str] = Field(default=None, description="Second line, on the yellow marker, 1-3 words, at most 18 characters: the tension or the question")
+    badge: Optional[str] = Field(default=None, description="One true figure from the video on a sticker, at most 12 characters")
+    object: Optional[str] = Field(default=None, description="The drawn object: gpu ram cpu ssd hdd monitor mouse keyboard cable tower browser router gamepad phone paste dust receipt plug thermo fan power taskmgr toggle lens tag bsod lowres hires")
+    act: Optional[bool] = Field(default=None, description="The object after it acts (switch on, graph spiking)")
+    bad: Optional[bool] = Field(default=None, description="Bad news: red light and a red sticker")
+    stack: Optional[List[str]] = Field(default=None, description="Up to three labelled copies of the object (sizes, versions) instead of one")
+    pair: Optional[List[str]] = Field(default=None, description="Two contenders face to face instead of one object")
+    pairObjects: Optional[List[str]] = Field(default=None, description="The objects of the two contenders")
+
+
+COVER_OBJECTS = {"gpu", "ram", "cpu", "ssd", "hdd", "monitor", "mouse", "keyboard", "cable", "tower", "browser", "router", "gamepad", "phone", "paste", "dust", "receipt", "plug", "thermo", "fan", "power",
+                 "taskmgr", "toggle", "lens", "tag", "bsod", "lowres", "hires"}
+
+
+def cover_problems(c: Optional[CoverSpec]) -> List[str]:
+    """A cover is read at 120 px wide: short lines, a drawable object. No cover at all is fine (it is then made from the first scene)."""
+    if c is None:
+        return []
+    out = [f"cover.{name} is at most {top} characters, got {len(v)}" for name, v, top in (("text", c.text, 16), ("mark", c.mark, 18), ("badge", c.badge, 12)) if v and len(v) > top]
+    out += [f"cover object {o!r} is not drawn (use one of {', '.join(sorted(COVER_OBJECTS))})" for o in [c.object, *(c.pairObjects or [])] if o and o not in COVER_OBJECTS]
+    if c.pair and len(c.pair) != 2 or c.stack and not 2 <= len(c.stack) <= 3:
+        out.append("cover.pair takes two names and cover.stack two or three")
+    return out
+
+
 class CaptionWord(BaseModel):
     w: str = Field(..., description="Set by the pipeline: the spoken word")
     s: int = Field(..., description="Set by the pipeline: first frame of the word in the whole video")
@@ -350,6 +378,7 @@ class MotionProject(BaseModel):
     pinned_comment: str = Field(..., description="The same two-option vote as the outro, in the form \"A or B? Reply with one word.\" (at most 120 characters)")
     accent: str = Field(default="#00F0FF", description="Accent colour: always the channel electric cyan #00F0FF (or the channel blue #007AFF)")
     scenes: List[MotionSceneModel]
+    cover: Optional[CoverSpec] = Field(default=None, description="The thumbnail: two short lines, one object, one figure")
     kind: str = Field(default="curiosity", description="Set by the pipeline: curiosity | game")
     format: Optional[str] = Field(default=None, description="Set by the pipeline: myth | tier | whatif | easter | evolution | versus | hardware | simple | fix | decode (None = the classic explainer)")
     game: Optional[str] = Field(default=None, description="Set by the pipeline for game videos")
@@ -366,6 +395,7 @@ class MotionProject(BaseModel):
             **({"series": self.series_label} if self.series_label else {}),
             "theme": {"accent": self.accent, "background": "#05070C", "text": "#FFFFFF"},
             "scenes": [s.model_dump(exclude_none=True) for s in self.scenes],
+            **({"cover": self.cover.model_dump(exclude_none=True)} if self.cover else {}),
             **({"look": self.look} if self.look else {}),
             **({"captions": [c.model_dump() for c in self.captions]} if self.captions else {}),
         }
@@ -1065,7 +1095,7 @@ def make_validator(catalog: Optional[Dict[str, dict]] = None, facts: Optional[st
     def validate_project(p: MotionProject) -> List[str]:
         _repair(p)
         out: List[str] = _format_problems(p, fmt)
-        out += _ui_problems(p, fmt)
+        out += _ui_problems(p, fmt) + cover_problems(p.cover)
         if retention:
             out += retention_problems(p) + voice_problems(p)
         n = len(p.scenes)

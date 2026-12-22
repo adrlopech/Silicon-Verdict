@@ -117,5 +117,12 @@
     "Manual"
    ]
   }
- ]
+ ],
+ "cover": {
+  "text": "One update",
+  "mark": "8.5M PCs down",
+  "object": "bsod",
+  "bad": true,
+  "badge": "$5B lost"
+ }
 }

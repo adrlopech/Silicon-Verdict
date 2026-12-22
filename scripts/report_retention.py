@@ -140,7 +140,7 @@ def render(rep: Dict[str, Any]) -> str:
         g = groups(rows, key)
         lines += ["", f"## By {name} (views-weighted)", ""]
         lines += ["| " + name + " | videos | views | views / video | engaged | avg% |", "|--|--:|--:|--:|--:|--:|"] + [f"| {x['name']} | {x['videos']} | {x['views']} | {x['per_video']} | {x['engaged']}% | {x['avg']} |" for x in g] if g else ["Nothing yet: videos carry no " + name + " in the history."]
-    for key, name in (("format", "format"), ("pattern", "title pattern"), ("cover_style", "cover style (a = cold open, b = second scene)")):
+    for key, name in (("format", "format"), ("pattern", "title pattern"), ("cover_style", "cover style (a = cold open, b = second scene, c = designed poster)")):
         g = early_groups(rows, key)
         if g:
             lines += ["", f"## First 3 days by {name} (same window for every video)", "", "| " + name + " | videos | views in 3 days / video | avg% |", "|--|--:|--:|--:|"] + [f"| {x['name']} | {x['videos']} | {x['early_per_video']} | {x['early_avg']} |" for x in g]

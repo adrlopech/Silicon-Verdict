@@ -140,5 +140,15 @@
     "2 TB"
    ]
   }
- ]
+ ],
+ "cover": {
+  "text": "How much SSD",
+  "mark": "do you need?",
+  "object": "ssd",
+  "stack": [
+   "500 GB",
+   "1 TB",
+   "2 TB"
+  ]
+ }
 }

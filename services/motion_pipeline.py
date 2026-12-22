@@ -56,17 +56,16 @@ def render_motion(props: dict, out_mp4: Path, public_dir: Optional[Path] = None)
     return out_mp4
 
 
-COVER_STYLES = {"a": (0, 42), "b": (1, 100)}  # style -> (scene index, frame in it): "a" the cold open (the claim), "b" the second scene once its first element is in place
+COVER_STYLES = {"a": (0, 42), "b": (1, 100)}  # stills of the video, used until 2026-12-22 and still for videos that open with footage; style "c" is the designed poster (Cover.tsx). style -> (scene index, frame in it): "a" the cold open (the claim), "b" the second scene once its first element is in place
 
 
-def cover_style(title: str) -> str:
-    """The cover style of a video, fixed by its title so a rerun gives the same cover; the two halves of the videos are compared in scripts/report_retention.py (cover style table)."""
-    import zlib
-    return "ab"[zlib.crc32(title.encode("utf-8")) % 2]
+def cover_style(first_scene: str = "") -> str:
+    """"c", the designed poster; a video that opens with game footage keeps the still of its cold open ("a"). Compared in scripts/report_retention.py (cover style table)."""
+    return "a" if first_scene == "footage" else "c"
 
 
-def render_cover(props: dict, out_png: Path, public_dir: Optional[Path] = None, style: str = "a") -> Optional[Path]:
-    """The cover (thumbnail) of a video: a still without subtitles (scripts/render_cover.mjs) of its cold open (style "a") or of its second scene (style "b").
+def render_cover(props: dict, out_png: Path, public_dir: Optional[Path] = None, style: str = "c") -> Optional[Path]:
+    """The cover (thumbnail) of a video (scripts/render_cover.mjs): the designed poster (style "c"), or a still without subtitles of its cold open ("a") or of its second scene ("b").
     Best effort: None when it cannot be made, the video never waits on it."""
     import json
     out_png = Path(out_png).resolve()
@@ -77,7 +76,7 @@ def render_cover(props: dict, out_png: Path, public_dir: Optional[Path] = None, 
         frame = max(frame, scene["durationInFrames"] - 4)  # its figures count up during the scene: the cover shows the final ones
     try:
         props_path.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
-        cmd = ["node", str(settings.BASE_DIR / "scripts" / "render_cover.mjs"), str(props_path), str(out_png), str(public_dir or ""), str(frame), str(index)]
+        cmd = ["node", str(settings.BASE_DIR / "scripts" / "render_cover.mjs"), str(props_path), str(out_png), str(public_dir or ""), str(frame), str(index), "Cover" if style == "c" else "MotionGraphic"]
         proc = subprocess.run(cmd, cwd=str(settings.BASE_DIR), capture_output=True, text=True, timeout=300)
         if proc.returncode != 0 or not out_png.is_file():
             logger.warning("Cover not rendered: %s", (proc.stdout + proc.stderr)[-300:])
@@ -792,7 +791,7 @@ def finish_motion_video(prep: PreparedVideo, export_only: bool = False, dry_run:
     try:
         with _RENDER_LOCK:
             raw = render_motion(project.to_props(), work / "raw.mp4", prep.public)
-        style = cover_style(project.title)
+        style = cover_style(project.scenes[0].type)
         starts, acc = [], 0
         for sc in project.scenes:
             starts.append(acc)

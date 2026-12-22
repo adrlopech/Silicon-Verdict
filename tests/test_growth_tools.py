@@ -9,9 +9,8 @@ from services import comments, prices, yt_analytics
 from services.motion_pipeline import cover_style
 
 
-def test_cover_style_is_stable_and_uses_both_styles():
-    assert cover_style("Same title") == cover_style("Same title")
-    assert {cover_style(f"Video {i}") for i in range(40)} == {"a", "b"}
+def test_every_video_gets_the_designed_cover_except_game_footage():
+    assert cover_style("bigText") == cover_style("counter") == "c" and cover_style("footage") == "a"
 
 
 def test_price_moves_and_history(tmp_path, monkeypatch):

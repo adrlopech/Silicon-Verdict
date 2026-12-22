@@ -74,7 +74,16 @@ A video that fails stays local (export-only) and is **not** uploaded.
 
 ## 7. Cover
 
-Right after the render, `render_cover()` (`scripts/render_cover.mjs`) renders a still of the cold open (scene 1, frame 42, with no subtitles) in the video's own look.
+`render_cover()` (`scripts/render_cover.mjs`, composition `Cover` in `Cover.tsx`) draws a poster, not a frame of the video (since 2026-12-22): two short lines that fill the width, the second on a yellow
+marker; one big object of the topic; one figure on a sticker; the brand and the series below. It is read at about 120 px wide, and everything sits inside TikTok's 3:4 profile crop.
+The script says what goes on it in `cover` (`CoverSpec` in `services/motion_generator.py`):
+
+```json
+"cover": {"text": "High FPS", "mark": "Still stutters?", "object": "taskmgr", "act": true, "bad": true, "badge": "100 FPS"}
+```
+
+`stack` (two or three labels) repeats the object ("500 GB", "1 TB", "2 TB"); `pair` + `pairObjects` puts two contenders face to face. Use a different `object` for each video of the week and only figures the video backs.
+Without `cover` the poster is made from the first scene. A video that opens with game footage keeps a still.
 It is best effort: if it fails the video is not held back. The cover is saved next to both copies as `<date-time>.png` and returned as `tiktok_cover`. YouTube takes it as the thumbnail when the video is uploaded
 with `scripts/upload_existing.py`; for TikTok it is uploaded by hand in TikTok Studio (see [Publishing](publishing.md)).
 

@@ -61,6 +61,8 @@ Per entry of `data/batches/latest.json` (`caption`, `hashtags`, `tiktok_copy`, `
 Speed: `browser_batch` runs almost a whole video in one call. Upload the video and the cover in **separate** batches (one call may carry 10 MB at most). `localStorage.tt_src` keeps the helper: `window.tt = eval(localStorage.getItem('tt_src'))`.
 Not every tag exists or means what it says: `#crowdstrike` is not offered and `#stutter` is about speech.
 
+A scheduled post cannot be edited (not even its cover): delete it and upload it again.
+
 To throw an upload away: `await tt.press('Descartar')` and confirm the red "Descartar" of the dialog. Delete a published post: the "..." menu of its row, Eliminar, confirm.
 If TikTok changes its page, the selectors to fix are the ones at the top of `tiktok_studio.js` (`.Picker__*`, `.TimePicker__*`, `.DatePicker__*`, `.mention`, `[role=option]`); `tt.state()` shows what the page offers.
 

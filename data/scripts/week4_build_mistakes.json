@@ -111,5 +111,12 @@
     "Cable"
    ]
   }
- ]
+ ],
+ "cover": {
+  "text": "First PC?",
+  "mark": "5 mistakes",
+  "object": "tower",
+  "bad": true,
+  "badge": "#1 cooks it"
+ }
 }

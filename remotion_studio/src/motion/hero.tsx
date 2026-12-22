@@ -11,7 +11,7 @@ import { HEIGHT, MotionScene, SAFE_BOTTOM, WIDTH } from './types';
  * a red glitch when the line is bad news, a light sweep when it is not. Only the object moves; the headline stays still.
  */
 /** The hook and the scenes of the body share the same objects; ActionKind are the things a viewer DOES or notices (a receipt, a rattling fan), used only in the body. */
-export type ActionKind = 'paste' | 'dust' | 'receipt' | 'plug' | 'thermo' | 'fan' | 'power' | 'taskmgr' | 'toggle' | 'lens' | 'tag';
+export type ActionKind = 'bsod' | 'lowres' | 'hires' | 'paste' | 'dust' | 'receipt' | 'plug' | 'thermo' | 'fan' | 'power' | 'taskmgr' | 'toggle' | 'lens' | 'tag';
 export type HeroKind = ActionKind | 'gpu' | 'ram' | 'cpu' | 'ssd' | 'hdd' | 'monitor' | 'mouse' | 'keyboard' | 'cable' | 'tower' | 'browser' | 'router' | 'gamepad' | 'phone';
 
 // first match wins, tried on the headline first, then on what is said: the specific part before the generic "PC"
@@ -106,6 +106,26 @@ const Fan: React.FC<{ x: number; y: number; r: number; f: number; a: string; dir
   </g>
 );
 const pins = (x: number, y: number, n: number, step: number, h: number, skip = -1) => Array.from({ length: n }).map((_, i) => (i === skip ? null : <rect key={i} x={x + i * step} y={y} width={step * 0.62} height={h} rx={2} fill={GOLD} />));
+
+/** A monitor with a mountain under a sun, as big square pixels (cell > 0) or smooth. */
+const PixelScreen: React.FC<{ a: string; b: string; cell: number }> = ({ a, b, cell }) => {
+  const ridge = (x: number) => 214 + Math.abs(((x + 60) % 340) - 170) * 0.92 - 60 * Math.max(0, Math.sin(x / 130));
+  const front = (x: number) => 318 + Math.abs(((x + 210) % 420) - 210) * 0.34;
+  const colour = (x: number, y: number) => (y > front(x) ? '#071233' : y > ridge(x) ? (y < ridge(x) + 34 ? '#FFFFFF' : b) : Math.hypot(x - 620, y - 124) < 62 ? '#FFD60A' : a);
+  return (
+    <>
+      <path d="M390 410 H510 L530 484 H370Z" fill={METAL} /><rect x={290} y={480} width={320} height={20} rx={10} fill={METAL} />
+      <rect x={50} y={4} width={800} height={426} rx={22} fill={BODY} stroke={EDGE} strokeWidth={5} />
+      {Array.from({ length: Math.ceil(376 / (cell || 4)) }).map((_, r) =>
+        Array.from({ length: Math.ceil(756 / (cell || 4)) }).map((_, c) => {
+          const k = cell || 4;
+          const x = 72 + c * k, y = 26 + r * k;
+          return <rect key={`${r}-${c}`} x={x} y={y} width={Math.min(k, 828 - x) + (cell ? -2 : 0.6)} height={Math.min(k, 402 - y) + (cell ? -2 : 0.6)} fill={colour(x + k / 2, y + k / 2)} />;
+        }),
+      )}
+    </>
+  );
+};
 
 // every object is drawn in a 900 x 520 box
 const DRAW: Record<HeroKind, React.FC<D>> = {
@@ -250,6 +270,18 @@ const DRAW: Record<HeroKind, React.FC<D>> = {
       {label && <text x={450} y={184} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={fit(40, label.length, 124, 0.62, 18)} fill="#FFFFFF">{label}</text>}
     </>
   ),
+  // screens drawn for the covers: a crashed one, and the same landscape with few and with many pixels
+  bsod: () => (
+    <>
+      <path d="M390 410 H510 L530 484 H370Z" fill={METAL} /><rect x={290} y={480} width={320} height={20} rx={10} fill={METAL} />
+      <rect x={50} y={4} width={800} height={426} rx={22} fill={BODY} stroke={EDGE} strokeWidth={5} /><rect x={72} y={26} width={756} height={376} rx={8} fill="#0A6CFF" />
+      <text x={130} y={214} fontFamily={SANS} fontWeight={800} fontSize={190} fill="#FFFFFF">:(</text>
+      {[[130, 262, 470], [130, 298, 400], [130, 334, 250]].map(([x, y, w]) => <rect key={y} x={x} y={y} width={w} height={17} rx={8} fill="#FFFFFF" opacity={0.85} />)}
+      {Array.from({ length: 49 }).map((_, i) => (random(`qr${i}`) > 0.45 ? <rect key={i} x={668 + (i % 7) * 16} y={256 + Math.floor(i / 7) * 16} width={15} height={15} fill="#FFFFFF" /> : null))}
+    </>
+  ),
+  lowres: ({ a, b }) => <PixelScreen a={a} b={b} cell={48} />,
+  hires: ({ a, b }) => <PixelScreen a={a} b={b} cell={0} />,
   paste: ({ a, b, f, h = 0 }) => (
     <>
       <DRAW.cpu a={a} b={b} f={0} label=" " />
@@ -439,5 +471,17 @@ export const Hero: React.FC<{ kind: HeroKind; scene: MotionScene; avail: number;
         )}
       </div>
     </AbsoluteFill>
+  );
+};
+
+/** One object at rest, centred on its own origin, for the covers. */
+export const HeroArt: React.FC<{ kind: HeroKind; a: string; b: string; scale: number; light: boolean; label?: string; bad?: boolean; h?: number }> = ({ kind, a, b, scale, light, label, bad = false, h = 0 }) => {
+  const C = DRAW[kind] ?? DRAW.tower;
+  const shadow = `drop-shadow(0 40px 36px rgba(0,0,0,${light ? 0.35 : 0.65})) drop-shadow(0 0 34px ${bad ? 'rgba(255,45,61,0.8)' : `${a}88`})`;
+  return (
+    <svg width={900} height={HERO_H} viewBox={`0 0 900 ${HERO_H}`} style={{ position: 'absolute', left: -450, top: -HERO_H / 2, overflow: 'visible', transform: `scale(${scale})`, filter: shadow }}>
+      <Defs b={b} />
+      <C a={a} b={b} f={23} h={h} label={label} />
+    </svg>
   );
 };

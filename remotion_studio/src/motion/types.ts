@@ -59,7 +59,21 @@ export interface CaptionWord {
   e: number; // last frame
 }
 
+/** What the poster says (Cover.tsx). Without it the cover is made from the first scene. */
+export interface CoverSpec {
+  text?: string; // first line, 1-3 words
+  mark?: string; // second line, on the yellow marker: the tension, 1-3 words
+  badge?: string; // one figure on a sticker, at most 12 characters
+  object?: string; // the drawn object (hero.tsx kinds)
+  act?: boolean; // the object after its second beat (the switch on, the graph spiking)
+  bad?: boolean; // bad news: red light, red sticker
+  stack?: string[]; // up to three copies of the object, each with its label (sizes, versions)
+  pair?: string[]; // two contenders instead of one object
+  pairObjects?: string[]; // their objects
+}
+
 export interface MotionGraphicProps {
+  cover?: CoverSpec;
   title: string;
   series?: string; // the series label shown in the title strip of the HUD ("Fix It Now #4"), set by the pipeline
   look?: string; // the visual look of the whole video (see looks.ts); obsidian when empty
