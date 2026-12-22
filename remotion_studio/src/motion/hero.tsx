@@ -17,7 +17,7 @@ export type HeroKind = ActionKind | 'gpu' | 'ram' | 'cpu' | 'ssd' | 'hdd' | 'mon
 // first match wins, tried on the headline first, then on what is said: the specific part before the generic "PC"
 const RULES: [RegExp, HeroKind][] = [
   [/\b(gpus?|graphics cards?|rtx|gtx|radeon|geforce|vram)\b/i, 'gpu'],
-  [/\b(ram|ddr\d?|memory sticks?|dimm)\b/i, 'ram'],
+  [/\b(ram|ddr\d?|memory|dimm)\b/i, 'ram'],
   [/\b(cpus?|processors?|ryzen|core (i\d|ultra)|intel|amd|cores?|silicon|transistors?|nanomet\w+|cache|chips?)\b/i, 'cpu'],
   [/\b(hard drives?|hdds?|platters?)\b/i, 'hdd'],
   [/\b(ssds?|nvme|m\.2|storage|drives?)\b/i, 'ssd'],
@@ -29,7 +29,7 @@ const RULES: [RegExp, HeroKind][] = [
   [/\b(phones?|iphone|android|battery|batteries)\b/i, 'phone'],
   [/\b(ps\d|playstation|xbox|consoles?|controllers?|nintendo)\b/i, 'gamepad'],
   [/\b(monitors?|screens?|displays?|hertz|hz|refresh|oled|4k|1440p|1080p|resolution|pixels?|upscal\w*|dlss|fsr)\b/i, 'monitor'],
-  [/\b(pc|computer|desktop|build|fps|laptop|games?|gaming)\b/i, 'tower'],
+  [/\b(pcs?|computers?|desktop|build|fps|laptop|games?|gaming)\b/i, 'tower'],
 ];
 // what the viewer does or notices, tried before the hardware nouns ("clean the dust" beats "PC")
 const ACTIONS: [RegExp, ActionKind][] = [

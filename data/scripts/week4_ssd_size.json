@@ -1,0 +1,144 @@
+{
+ "topic": "How much SSD storage you need for gaming: every size from 250 GB to 8 TB ranked",
+ "screen_title": "How much storage?",
+ "title": "How Much SSD Storage Do You Need for Gaming? #siliconverdict #ssd #gamingpc",
+ "description": "Every common SSD size ranked for gaming, from the one a single game can fill to the sweet spot, revealed last.",
+ "tags": [
+  "ssd",
+  "storage",
+  "gamingpc",
+  "pcbuild",
+  "nvme",
+  "tierlist",
+  "pcgaming"
+ ],
+ "pinned_comment": "1 TB or 2 TB? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "tier",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "How much storage?",
+   "narration": "Too little SSD storage and you keep deleting games. Too much is wasted money.",
+   "durationInFrames": 90
+  },
+  {
+   "type": "tier",
+   "text": "SSD size for gaming",
+   "narration": "250 gigabytes: Windows takes its share, and one giant shooter takes the rest. For gaming, F tier.",
+   "durationInFrames": 150,
+   "accentText": "250 GB",
+   "kicker": "tier list",
+   "items": [
+    "F|250 GB"
+   ],
+   "value": 250,
+   "unit": "GB"
+  },
+  {
+   "type": "tier",
+   "text": "SSD size for gaming",
+   "narration": "500 gigabytes holds a few big games, so you delete one to play another. D tier.",
+   "durationInFrames": 150,
+   "accentText": "500 GB",
+   "kicker": "tier list",
+   "items": [
+    "F|250 GB",
+    "D|500 GB"
+   ],
+   "value": 500,
+   "unit": "GB"
+  },
+  {
+   "type": "tier",
+   "text": "SSD size for gaming",
+   "narration": "8 terabytes is C tier for gaming: you pay for space most people never fill. Stay to the end, one size wins.",
+   "durationInFrames": 150,
+   "accentText": "8 TB",
+   "kicker": "tier list",
+   "items": [
+    "F|250 GB",
+    "D|500 GB",
+    "C|8 TB"
+   ],
+   "value": 8,
+   "unit": "TB"
+  },
+  {
+   "type": "tier",
+   "text": "SSD size for gaming",
+   "narration": "4 terabytes is lovely for a huge library, but buy it only if you never uninstall anything. B tier.",
+   "durationInFrames": 150,
+   "accentText": "4 TB",
+   "kicker": "tier list",
+   "items": [
+    "F|250 GB",
+    "D|500 GB",
+    "C|8 TB",
+    "B|4 TB"
+   ],
+   "value": 4,
+   "unit": "TB"
+  },
+  {
+   "type": "tier",
+   "text": "SSD size for gaming",
+   "narration": "1 terabyte is the real minimum today: Windows, several big games and a bit of discipline. A tier.",
+   "durationInFrames": 150,
+   "accentText": "1 TB",
+   "kicker": "tier list",
+   "items": [
+    "F|250 GB",
+    "D|500 GB",
+    "C|8 TB",
+    "B|4 TB",
+    "A|1 TB"
+   ],
+   "value": 1,
+   "unit": "TB"
+  },
+  {
+   "type": "tier",
+   "text": "SSD size for gaming",
+   "narration": "And the winner, 2 terabytes: room for the giants, your clips and next year's updates. S tier.",
+   "durationInFrames": 150,
+   "accentText": "2 TB",
+   "kicker": "tier list",
+   "items": [
+    "F|250 GB",
+    "D|500 GB",
+    "C|8 TB",
+    "B|4 TB",
+    "A|1 TB",
+    "S|2 TB"
+   ],
+   "value": 2,
+   "unit": "TB"
+  },
+  {
+   "type": "card",
+   "text": "Keep some free",
+   "narration": "Leave roughly ten percent empty. A nearly full SSD often slows down when it writes.",
+   "durationInFrames": 90,
+   "accentText": "about 10 percent"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Tight budget?",
+   "narration": "My take: start with one terabyte if money is tight. Most boards have a second slot waiting.",
+   "durationInFrames": 90,
+   "accentText": "start with one"
+  },
+  {
+   "type": "outro",
+   "text": "2 TB is enough",
+   "narration": "Silicon verdict: two terabytes, and stop deleting games. One terabyte or two?",
+   "durationInFrames": 90,
+   "items": [
+    "1 TB",
+    "2 TB"
+   ]
+  }
+ ]
+}

@@ -30,7 +30,7 @@ at once before any voice credit is spent. A hand-written script has no automatic
 PYTHONPATH=. .venv/bin/python scripts/genera_batch.py --date 2026-12-01 > /tmp/genera.log 2>&1
 ```
 
-It takes 15 to 30 minutes and nothing needs watching. For every slot it renders the video with the normal pipeline (export only), uploads it to YouTube as **private with `publishAt`**
+Six hand-written scripts took 4.5 minutes on 2026-12-22 (M2) and nothing needs watching. For every slot it renders the video with the normal pipeline (export only), uploads it to YouTube as **private with `publishAt`**
 (YouTube publishes it at that time), sets the cover as the thumbnail, makes a copy under 10 MB for TikTok, and appends the entry to `data/batches/latest.json`:
 title, TikTok caption, hashtags, TikTok copy, cover, slot and YouTube id. The manifest is saved after every video, so a crash loses nothing.
 

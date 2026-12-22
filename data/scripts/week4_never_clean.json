@@ -1,0 +1,120 @@
+{
+ "topic": "What happens to a PC that is never cleaned: dust, heat, noise and thermal throttling",
+ "screen_title": "Never clean your PC",
+ "title": "What If You Never Cleaned Your PC? #siliconverdict #pcgaming #pcbuild",
+ "description": "Dust will not kill your PC, but it traps heat, makes the fans louder and slows the chips down. What really happens, and the ten minute fix.",
+ "tags": [
+  "pcgaming",
+  "pccleaning",
+  "gamingpc",
+  "pcbuild",
+  "dust",
+  "cooling",
+  "pctips"
+ ],
+ "pinned_comment": "This year or never? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "whatif",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "Never clean your PC?",
+   "narration": "Never clean your PC, and it will not die. It will quietly get slower.",
+   "durationInFrames": 90,
+   "kicker": "what if"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Year one:",
+   "narration": "In the first year, dust settles on the filters and between the thin metal fins.",
+   "durationInFrames": 90,
+   "accentText": "a gray blanket"
+  },
+  {
+   "type": "card",
+   "text": "The fins suffocate",
+   "narration": "Those fins exist to touch air. Covered in dust, they hold on to the heat instead.",
+   "durationInFrames": 90,
+   "accentText": "trapped heat"
+  },
+  {
+   "type": "counter",
+   "text": "One real cleanup",
+   "narration": "One reviewer cleaned a PC after six months, and its processor ran 11 degrees cooler.",
+   "durationInFrames": 90,
+   "accentText": "cooler processor",
+   "value": 11,
+   "unit": "°C"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Then the fans",
+   "narration": "So the fans spin faster to compensate. And the next part is the one nobody notices.",
+   "durationInFrames": 90,
+   "accentText": "get louder"
+  },
+  {
+   "type": "card",
+   "text": "The chip protects itself",
+   "narration": "When a chip gets too hot, it slows itself down to survive. That is thermal throttling.",
+   "durationInFrames": 90,
+   "accentText": "it slows down"
+  },
+  {
+   "type": "counter",
+   "text": "Where many chips hold back",
+   "narration": "Many desktop processors start holding back at around 95 degrees.",
+   "durationInFrames": 90,
+   "accentText": "degrees",
+   "value": 95,
+   "unit": "°C"
+  },
+  {
+   "type": "list",
+   "text": "What you would notice",
+   "narration": "You would hear it first, then feel weaker air, then see stutter in long gaming sessions.",
+   "durationInFrames": 90,
+   "items": [
+    "Fans always loud",
+    "Weaker air coming out",
+    "Stutter in long sessions"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Dust rarely kills",
+   "narration": "The good news: modern parts shut down before they burn. Dust costs speed, not your PC.",
+   "durationInFrames": 90,
+   "accentText": "it slows"
+  },
+  {
+   "type": "list",
+   "text": "The ten minute fix",
+   "narration": "The fix takes ten minutes: unplug it, hold the fans still, and use short bursts of air.",
+   "durationInFrames": 90,
+   "items": [
+    "Power off and unplug",
+    "Hold the fans still",
+    "Short bursts of air"
+   ]
+  },
+  {
+   "type": "card",
+   "text": "Twice a year",
+   "narration": "I'd do it twice a year. Yes, even with the glass panel that makes it look clean.",
+   "durationInFrames": 90,
+   "accentText": "is enough"
+  },
+  {
+   "type": "outro",
+   "text": "Dust steals speed",
+   "narration": "Silicon verdict: dust steals speed, not lives. Cleaned this year or never?",
+   "durationInFrames": 90,
+   "items": [
+    "This year",
+    "Never"
+   ]
+  }
+ ]
+}

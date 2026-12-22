@@ -22,18 +22,19 @@ const FX_RULES: [RegExp, SceneFx][] = [
   [/\b(sound|audio|music|noise|voices?|echo|speakers?|headphones?|earbuds?|bass|volume)\b/i, 'equalizer'],
   [/\b(cellular|reception|bars|mobile network|carrier|lte|sim card)\b/i, 'signalbars'],
   [/\b(notifications?|messages?|texts?|alerts?|calls?|emails?|ringtone)\b/i, 'notifications'],
-  [/\b(batter(?:y|ies)|percent|charged|power bank)\b/i, 'batteryfill'],
+  [/\b(batter(?:y|ies)|charged|power bank)\b/i, 'batteryfill'],
   [/\b(latency|delay\w*|milliseconds?|nanoseconds?|clock|waits?|waiting|ticks?|lag\w*)\b/i, 'clock'],
   [/\b(lock\w*|passwords?|encrypt\w*|secur\w*|privacy|private|hack\w*)\b/i, 'padlock'],
   [/\b(search\w*|finds?|found|scan\w*|looks? for|detect\w*|inspect\w*)\b/i, 'magnify'],
   [/\b(bits?|bytes?|binary|zeros?|digital)\b/i, 'bits'],
 ];
 
+const NO_FX = new Set(['flash', 'footage', 'outro', 'versus', 'tier', 'split', 'units', 'verdict', 'timeline', 'quiz', 'source']); // they fill the frame with their own data: an effect would land on the text
 const ONCE = new Set<SceneFx>(['plane', 'rocket', 'satellite']); // the big fly-bys appear once per video: they stop being special when repeated
 
 /** Effects named by a scene, in the order the viewer hears them. */
 const fxCandidates = (scene: MotionScene): SceneFx[] => {
-  if (scene.type === 'flash' || scene.type === 'footage' || scene.type === 'outro') return [];
+  if (NO_FX.has(scene.type)) return [];
   if (scene.fx) return [scene.fx];
   const hay = [scene.narration, scene.text, scene.accentText, scene.kicker].filter(Boolean).join(' ');
   const found: { fx: SceneFx; at: number }[] = [];

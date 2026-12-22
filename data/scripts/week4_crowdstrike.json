@@ -1,0 +1,121 @@
+{
+ "topic": "The CrowdStrike update of July 2024 that crashed 8.5 million Windows PCs",
+ "screen_title": "The bad update",
+ "title": "The Update That Crashed 8.5 Million PCs #siliconverdict #windows #techfails",
+ "description": "On July 19, 2024, one faulty CrowdStrike update stopped airports, banks and hospitals. What went wrong, why the fix was so slow, and what changed.",
+ "tags": [
+  "crowdstrike",
+  "windows",
+  "techfails",
+  "cybersecurity",
+  "bluescreen",
+  "outage",
+  "techhistory"
+ ],
+ "pinned_comment": "Auto or manual? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "fails",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "One bad update",
+   "narration": "One update crashed 8.5 million PCs, and nobody attacked anyone.",
+   "durationInFrames": 90
+  },
+  {
+   "type": "card",
+   "text": "July 19, 2024",
+   "narration": "On July 19, 2024, airports, banks and hospitals woke up to the same blue screen.",
+   "durationInFrames": 90,
+   "accentText": "blue screens"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Not a hacker,",
+   "narration": "The culprit was a security tool called CrowdStrike, updating itself like any other day.",
+   "durationInFrames": 90,
+   "accentText": "a safety tool"
+  },
+  {
+   "type": "source",
+   "text": "Code expected 21 values, got 20",
+   "narration": "CrowdStrike's own report says the code expected 21 values, and only 20 were supplied.",
+   "durationInFrames": 90,
+   "accentText": "one missing",
+   "kicker": "CrowdStrike · Root cause analysis"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Deep inside Windows,",
+   "narration": "It ran deep inside Windows, where one bad read stops everything. The twist is the fix.",
+   "durationInFrames": 90,
+   "accentText": "no safety net"
+  },
+  {
+   "type": "counter",
+   "text": "Time to pull it",
+   "narration": "The bad file was withdrawn after 78 minutes. By then the damage was done.",
+   "durationInFrames": 90,
+   "accentText": "too late",
+   "value": 78,
+   "unit": "min"
+  },
+  {
+   "type": "list",
+   "text": "The fix, by hand",
+   "narration": "Because many PCs needed a person to boot safe mode and delete one file, one by one.",
+   "durationInFrames": 90,
+   "items": [
+    "Start in safe mode",
+    "Delete one file",
+    "Restart, next PC"
+   ]
+  },
+  {
+   "type": "timeline",
+   "text": "Bad updates before it",
+   "narration": "It was not the first. McAfee broke PCs in 2010, and Knight Capital sank in 2012.",
+   "durationInFrames": 140,
+   "accentText": "not the first",
+   "items": [
+    "2010|McAfee breaks PCs",
+    "2012|Knight Capital",
+    "2024|CrowdStrike"
+   ]
+  },
+  {
+   "type": "counter",
+   "text": "Cost to big companies",
+   "narration": "One insurer put the loss for the biggest American companies above 5 billion dollars.",
+   "durationInFrames": 90,
+   "accentText": "one estimate",
+   "value": 5,
+   "unit": "B$"
+  },
+  {
+   "type": "card",
+   "text": "What changed",
+   "narration": "Now those updates go to a few machines first, instead of everyone at once.",
+   "durationInFrames": 90,
+   "accentText": "small groups first"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "The bug was small,",
+   "narration": "My take: the bug was small. Shipping it to everyone at once was the real mistake.",
+   "durationInFrames": 90,
+   "accentText": "the launch wasn't"
+  },
+  {
+   "type": "outro",
+   "text": "Test small, then ship",
+   "narration": "Silicon verdict: never ship to everyone at once. Auto updates or manual?",
+   "durationInFrames": 90,
+   "items": [
+    "Auto",
+    "Manual"
+   ]
+  }
+ ]
+}

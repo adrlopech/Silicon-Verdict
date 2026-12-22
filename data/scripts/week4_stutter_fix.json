@@ -1,0 +1,128 @@
+{
+ "topic": "Why a PC stutters in games even with high FPS, and how to fix the frame times",
+ "screen_title": "PC stuttering",
+ "title": "PC Stuttering With High FPS? Fix It in Windows #siliconverdict #pcgaming #fps",
+ "description": "High FPS but the game still stutters? The average hides uneven frames. Two settings and one habit that usually smooth it out in Windows 11.",
+ "tags": [
+  "pcgaming",
+  "fps",
+  "stutter",
+  "windows11",
+  "gamingpc",
+  "pctips",
+  "frametime"
+ ],
+ "pinned_comment": "Capped or uncapped? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "fix",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "High FPS, still stuttering?",
+   "narration": "Your PC shows high FPS, and games still keep stuttering. The average is lying.",
+   "durationInFrames": 90
+  },
+  {
+   "type": "counter",
+   "text": "One frame at 100 FPS",
+   "narration": "In Windows or anywhere else, a hundred FPS means one frame every 10 milliseconds.",
+   "durationInFrames": 90,
+   "accentText": "on screen",
+   "value": 10,
+   "unit": "ms"
+  },
+  {
+   "type": "card",
+   "text": "One slow frame",
+   "narration": "But one frame that takes fifty milliseconds is a hitch you feel, and the average barely moves.",
+   "durationInFrames": 90,
+   "accentText": "one hitch"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Uneven frames,",
+   "narration": "So the problem is uneven timing. And the last fix is the one most people miss.",
+   "durationInFrames": 90,
+   "accentText": "not low FPS"
+  },
+  {
+   "type": "codeBlock",
+   "text": "First: cap your FPS",
+   "narration": "First, cap your frame rate just below your monitor's refresh rate, in the game or the driver.",
+   "durationInFrames": 90,
+   "code": [
+    "144 Hz monitor",
+    "Max frame rate: 140",
+    "In game, or driver panel"
+   ],
+   "cursor": "click"
+  },
+  {
+   "type": "list",
+   "text": "What the cap does",
+   "narration": "A capped card stops racing ahead, so frames arrive evenly and it usually runs cooler too.",
+   "durationInFrames": 90,
+   "items": [
+    "Even frame times",
+    "Less heat and noise",
+    "No wasted frames"
+   ]
+  },
+  {
+   "type": "codeBlock",
+   "text": "Second: variable refresh",
+   "narration": "Second, in Windows 11, open Graphics settings and turn on variable refresh rate if you see it.",
+   "durationInFrames": 90,
+   "code": [
+    "Settings > System",
+    "Display > Graphics",
+    "Variable refresh rate: On"
+   ],
+   "cursor": "click"
+  },
+  {
+   "type": "card",
+   "text": "Your monitor waits",
+   "narration": "Now the screen waits for each frame instead of showing you pieces of two.",
+   "durationInFrames": 90,
+   "accentText": "for each frame"
+  },
+  {
+   "type": "list",
+   "text": "The one people miss",
+   "narration": "And the last one: overlays, launchers and browser video that wake up in mid match.",
+   "durationInFrames": 90,
+   "items": [
+    "Close extra overlays",
+    "Pause game launchers",
+    "Close browser video"
+   ],
+   "cursor": "click"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "I'd cap first,",
+   "narration": "Honestly, I'd cap first. Losing four frames you never saw is the best trade in gaming.",
+   "durationInFrames": 90,
+   "accentText": "every time"
+  },
+  {
+   "type": "card",
+   "text": "Smooth beats fast",
+   "narration": "Steady at ninety feels better than a hundred and forty with hiccups.",
+   "durationInFrames": 90,
+   "accentText": "every time"
+  },
+  {
+   "type": "outro",
+   "text": "Cap your frames",
+   "narration": "Silicon verdict: cap your frames. Capped or uncapped?",
+   "durationInFrames": 90,
+   "items": [
+    "Capped",
+    "Uncapped"
+   ]
+  }
+ ]
+}

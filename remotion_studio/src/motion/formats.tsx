@@ -120,7 +120,7 @@ export const Versus: React.FC<P> = ({ scene }) => {
   const winner = scene.winner ?? (a === b ? 'none' : a > b ? 'left' : 'right');
   const p = spring({ frame: frame - 14, fps, config: { damping: 200, mass: 1.4 }, durationInFrames: Math.max(30, scene.durationInFrames - 34) });
   const crown = interpolate(frame, [Math.max(20, scene.durationInFrames - 46), Math.max(30, scene.durationInFrames - 30)], [0, 1], { ...clamp, easing: EASE_OUT });
-  const barMax = 500;
+  const barMax = scene.text.length > 14 ? 390 : 480; // a two-line headline leaves less room: the names under the bars must stay clear of the caption fade
   const text = light ? '#0A1220' : theme.text;
   const col = (label: string | undefined, v: number, side: 'left' | 'right') => {
     const isWin = winner === side;
@@ -145,7 +145,7 @@ export const Versus: React.FC<P> = ({ scene }) => {
       <Accent text={scene.accentText} size={104} delay={8} />
       <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 40, marginTop: 6 }}>
         {col(scene.left, a, 'left')}
-        <div style={{ position: 'absolute', left: '50%', top: 300, transform: 'translateX(-50%)', width: 96, height: 96, borderRadius: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#05070C', border: `2px solid ${theme.accent}`, boxShadow: `0 0 30px ${theme.accent}77`, fontFamily: SANS, fontWeight: 900, fontSize: 40, color: theme.accent, zIndex: 2 }}>VS</div>
+        <div style={{ position: 'absolute', left: '50%', top: barMax * 0.6, transform: 'translateX(-50%)', width: 96, height: 96, borderRadius: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#05070C', border: `2px solid ${theme.accent}`, boxShadow: `0 0 30px ${theme.accent}77`, fontFamily: SANS, fontWeight: 900, fontSize: 40, color: theme.accent, zIndex: 2 }}>VS</div>
         {col(scene.right, b, 'right')}
       </div>
     </SafeBox>

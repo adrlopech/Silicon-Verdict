@@ -71,9 +71,13 @@ def render_cover(props: dict, out_png: Path, public_dir: Optional[Path] = None, 
     import json
     out_png = Path(out_png).resolve()
     props_path = out_png.with_suffix(".props.json")
+    index, frame = COVER_STYLES.get(style, COVER_STYLES["a"])
+    scene = props["scenes"][min(index, len(props["scenes"]) - 1)]
+    if scene.get("type") in ("counter", "progressBar", "versus", "split", "units"):
+        frame = max(frame, scene["durationInFrames"] - 4)  # its figures count up during the scene: the cover shows the final ones
     try:
         props_path.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
-        cmd = ["node", str(settings.BASE_DIR / "scripts" / "render_cover.mjs"), str(props_path), str(out_png), str(public_dir or ""), str(COVER_STYLES.get(style, COVER_STYLES["a"])[1]), str(COVER_STYLES.get(style, COVER_STYLES["a"])[0])]
+        cmd = ["node", str(settings.BASE_DIR / "scripts" / "render_cover.mjs"), str(props_path), str(out_png), str(public_dir or ""), str(frame), str(index)]
         proc = subprocess.run(cmd, cwd=str(settings.BASE_DIR), capture_output=True, text=True, timeout=300)
         if proc.returncode != 0 or not out_png.is_file():
             logger.warning("Cover not rendered: %s", (proc.stdout + proc.stderr)[-300:])
@@ -120,7 +124,7 @@ def cursor_cues(project: Any, words: list, counts: list, cuts: list) -> None:
 
 CALLOUT_UNITS = {"hz", "ghz", "mhz", "gb", "mb", "tb", "ms", "ns", "fps", "w", "v", "nm", "gbps", "mbps", "%", "x", "mm", "c", "k"}
 CALLOUT_MIN_WORDS = 11  # a scene this long (about 4.5 s of speech) gets a second visual beat
-CALLOUT_SKIP = {"flash", "tier", "ui", "footage", "outro", "counter", "progressBar", "rank"}
+CALLOUT_SKIP = {"flash", "tier", "ui", "footage", "outro", "counter", "progressBar", "rank", "versus"}
 
 
 def pick_callout(tokens: list) -> Optional[tuple]:
@@ -139,6 +143,22 @@ def pick_callout(tokens: list) -> Optional[tuple]:
 
 
 BEAT_MIN_WORDS = 7  # about 2.5 s of speech: from here on a scene needs a second visual beat
+
+
+_RESOLUTIONS = {"ten-eighty": "1080p", "fourteen-forty": "1440p", "seven-twenty": "720p"}
+
+
+def written_resolutions(captions: list) -> list:
+    """"fourteen-forty p", written for the voice, is shown as "1440p" (one caption word that lasts as long as the two)."""
+    out: list = []
+    for w in captions:
+        spoken = _RESOLUTIONS.get(out[-1].w.lower()) if out else None
+        m = re.fullmatch(r"p([.,!?;:]*)", w.w, re.I) if spoken else None
+        if m:
+            out[-1].w, out[-1].e = spoken + m[1], w.e
+        else:
+            out.append(w)
+    return out
 
 
 def hook_beat(tokens: list) -> int:
@@ -179,7 +199,7 @@ def build_captions(project: Any, words: list, texts: list, counts: list, cuts: l
                 scene.callout, scene.calloutCue = found[0], round(max(0.0, sw[found[1]]["start"] - cuts[k]), 2)
                 scene.beatCue = scene.calloutCue  # the object reacts as the tag lands: one beat, not two
         start += scene.durationInFrames
-    project.captions = out
+    project.captions = written_resolutions(out)
 
 
 def synthetic_captions(project: Any) -> None:
@@ -205,7 +225,7 @@ def synthetic_captions(project: Any) -> None:
                 scene.callout, scene.calloutCue = found[0], round((VOICE_LEAD * FPS + found[1] * step) / FPS, 2)
                 scene.beatCue = scene.calloutCue
         start += scene.durationInFrames
-    project.captions = out
+    project.captions = written_resolutions(out)
 
 
 OUTRO_TAIL_FRAMES = 14  # after the last word: the time the loop back to the hook takes (LoopBack in MotionGraphic.tsx)

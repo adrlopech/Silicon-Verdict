@@ -1,0 +1,126 @@
+{
+ "topic": "1080p vs 1440p for gaming: pixels, frame rate, sharpness and what upscaling changes",
+ "screen_title": "1080p or 1440p?",
+ "title": "1080p or 1440p for Gaming: Which Should You Buy? #siliconverdict #monitor #pcgaming",
+ "description": "1440p draws 78 percent more pixels than 1080p. What that costs in frames, when you can see it, and why upscaling changes the answer.",
+ "tags": [
+  "monitor",
+  "1440p",
+  "1080p",
+  "pcgaming",
+  "gamingmonitor",
+  "gamingpc",
+  "upscaling"
+ ],
+ "pinned_comment": "1080p or 1440p? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "versus",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "1080p or 1440p?",
+   "narration": "The sharper gaming monitor can cost you a quarter of your frames. Buy it anyway?",
+   "durationInFrames": 90
+  },
+  {
+   "type": "versus",
+   "text": "Pixels per frame",
+   "narration": "At 1080p, every frame is 2.1 million pixels. At 1440p it is 3.7 million, which is 78 percent more work.",
+   "durationInFrames": 160,
+   "accentText": "million",
+   "kicker": "round 1",
+   "leftValue": 2.1,
+   "rightValue": 3.7,
+   "unit": "M",
+   "winner": "left",
+   "left": "1080p",
+   "right": "1440p"
+  },
+  {
+   "type": "card",
+   "text": "More pixels,",
+   "narration": "Your graphics card pays for every one of them. But the real twist comes in a moment.",
+   "durationInFrames": 90,
+   "accentText": "fewer frames"
+  },
+  {
+   "type": "versus",
+   "text": "Frame rate",
+   "narration": "If 1080p gives you 100 frames, expect very roughly 75 at 1440p with the same card.",
+   "durationInFrames": 160,
+   "accentText": "same card",
+   "kicker": "round 2",
+   "leftValue": 100,
+   "rightValue": 75,
+   "unit": "FPS",
+   "left": "1080p",
+   "right": "1440p"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "In esports games,",
+   "narration": "In esports games the gap often shrinks, because the processor is the one holding you back.",
+   "durationInFrames": 90,
+   "accentText": "smaller gap"
+  },
+  {
+   "type": "versus",
+   "text": "Sharpness at 27 inches",
+   "narration": "On a 27 inch screen, 1080p shows 82 pixels per inch. 1440p shows 109, and you see it in every letter.",
+   "durationInFrames": 160,
+   "accentText": "pixels per inch",
+   "kicker": "round 3",
+   "leftValue": 82,
+   "rightValue": 109,
+   "unit": "PPI",
+   "left": "1080p",
+   "right": "1440p"
+  },
+  {
+   "type": "card",
+   "text": "At 24 inches",
+   "narration": "On a 24 inch screen, 1080p still looks clean, so the extra pixels matter less.",
+   "durationInFrames": 90,
+   "accentText": "1080p looks fine"
+  },
+  {
+   "type": "versus",
+   "text": "Pixels with upscaling",
+   "narration": "Now the twist. With quality upscaling, 1440p renders about 1.6 million pixels, fewer than the 2.1 of native 1080p.",
+   "durationInFrames": 160,
+   "accentText": "quality mode",
+   "kicker": "round 4",
+   "leftValue": 2.1,
+   "rightValue": 1.6,
+   "unit": "M",
+   "winner": "right",
+   "left": "1080p",
+   "right": "1440p"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Upscaling pays",
+   "narration": "So upscaling hands back much of what the extra pixels took.",
+   "durationInFrames": 90,
+   "accentText": "much of it"
+  },
+  {
+   "type": "card",
+   "text": "My pick:",
+   "narration": "I'd buy 1440p at 27 inches, and keep 1080p for a small screen or a small budget.",
+   "durationInFrames": 90,
+   "accentText": "27 inch 1440p"
+  },
+  {
+   "type": "outro",
+   "text": "1440p at 27 inches",
+   "narration": "Silicon verdict: 1440p, if the screen is 27 inches. 1080p or 1440p?",
+   "durationInFrames": 90,
+   "items": [
+    "1080p",
+    "1440p"
+   ]
+  }
+ ]
+}

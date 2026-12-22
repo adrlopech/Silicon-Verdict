@@ -1,0 +1,115 @@
+{
+ "topic": "The five PC building mistakes beginners make, from annoying to dangerous",
+ "screen_title": "Building mistakes",
+ "title": "Top 5 PC Building Mistakes Beginners Make #siliconverdict #pcbuild #gamingpc",
+ "description": "Five mistakes that stop a first PC build, from the forgotten metal shield to the plastic film that overheats the processor.",
+ "tags": [
+  "pcbuild",
+  "pcbuilding",
+  "gamingpc",
+  "firstpc",
+  "pctips",
+  "hardware",
+  "pcgaming"
+ ],
+ "pinned_comment": "Film or cable? Reply with one word.",
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "format": "top5",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "First PC build?",
+   "narration": "A new PC that refuses to start is usually not broken. Something was forgotten.",
+   "durationInFrames": 90
+  },
+  {
+   "type": "rank",
+   "text": "Forget the I/O shield",
+   "narration": "Number five of the mistakes beginners make building a PC: no metal shield behind the motherboard.",
+   "durationInFrames": 90,
+   "accentText": "start over",
+   "kicker": "top 5",
+   "value": 5
+  },
+  {
+   "type": "rank",
+   "text": "Monitor in the motherboard",
+   "narration": "Number four: plugging the monitor into the motherboard, so the new graphics card does nothing.",
+   "durationInFrames": 90,
+   "accentText": "GPU unused",
+   "kicker": "top 5",
+   "value": 4
+  },
+  {
+   "type": "rank",
+   "text": "RAM in the wrong slots",
+   "narration": "Number three: two memory sticks side by side. Most boards want the second and fourth slots.",
+   "durationInFrames": 90,
+   "accentText": "single channel",
+   "kicker": "top 5",
+   "value": 3
+  },
+  {
+   "type": "card",
+   "text": "Half the memory speed",
+   "narration": "That can cost you half your memory bandwidth. And the last one is the scariest.",
+   "durationInFrames": 90,
+   "accentText": "for nothing"
+  },
+  {
+   "type": "rank",
+   "text": "Skip the CPU cable",
+   "narration": "Number two: the processor power cable, top left. Without it the fans may spin, but nothing boots.",
+   "durationInFrames": 90,
+   "accentText": "black screen",
+   "kicker": "top 5",
+   "value": 2
+  },
+  {
+   "type": "rank",
+   "text": "Leave the film on",
+   "narration": "Number one: the plastic film under the cooler. Leave it on, and the processor overheats in minutes.",
+   "durationInFrames": 90,
+   "accentText": "it overheats",
+   "kicker": "top 5",
+   "value": 1
+  },
+  {
+   "type": "list",
+   "text": "Before you press power",
+   "narration": "Before you press power, run this list. It takes one minute and can save a whole evening.",
+   "durationInFrames": 90,
+   "items": [
+    "Shield in place",
+    "Monitor on the GPU",
+    "CPU cable plugged",
+    "Film removed"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Check the film",
+   "narration": "Honestly, I'd check the film twice. It is clear plastic, and it hides very well.",
+   "durationInFrames": 90,
+   "accentText": "twice"
+  },
+  {
+   "type": "card",
+   "text": "Still a black screen?",
+   "narration": "And if the screen stays black, reseat the memory and check both power cables before returning anything.",
+   "durationInFrames": 90,
+   "accentText": "cables first"
+  },
+  {
+   "type": "outro",
+   "text": "Peel the film first",
+   "narration": "Silicon verdict: peel the film, then build. Film or cable?",
+   "durationInFrames": 90,
+   "items": [
+    "Film",
+    "Cable"
+   ]
+  }
+ ]
+}

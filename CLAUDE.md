@@ -29,7 +29,7 @@ este archivo resume cómo operar el repositorio. El operador habla español; los
 
 ```bash
 PYTHONPATH=. .venv/bin/python scripts/genera_batch.py --plan [--date AAAA-MM-DD] [--avoid fmt1,fmt2]
-PYTHONPATH=. .venv/bin/python scripts/genera_batch.py [--date AAAA-MM-DD] [--count 1-6]        # producir y programar la semana (6 vídeos) en YouTube (tarda 10-20 min, ejecutar en segundo plano)
+PYTHONPATH=. .venv/bin/python scripts/genera_batch.py [--date AAAA-MM-DD] [--count 1-6]        # producir y programar la semana (6 vídeos) en YouTube (unos 5 min con guiones a mano, ejecutar en segundo plano)
 PYTHONPATH=. .venv/bin/python scripts/genera_batch.py --topics reintento.json --out data/batches/retry.json   # rellenar un hueco que falló
 .venv/bin/python main.py --motion-format <formato> [--export-only]
 .venv/bin/python scripts/upload_existing.py "<video.mp4>" [--privacy private --publish-at 2026-11-17T13:00:00Z]

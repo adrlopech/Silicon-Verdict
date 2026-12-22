@@ -1032,3 +1032,12 @@ def test_a_tie_has_no_winner():
     p.scenes[3] = MotionSceneModel(type="versus", text="Refresh rate", left="HDMI", right="DP", leftValue=120, rightValue=120, winner="left", unit="Hz", narration="Both reach 120 hertz.", durationInFrames=90)
     soften_broken_scenes(p, "versus")
     assert p.scenes[3].winner == "none"
+
+
+def test_spoken_resolutions_are_written_as_figures():
+    from services.motion_generator import CaptionWord
+    from services.motion_pipeline import written_resolutions
+
+    words = [CaptionWord(w=w, s=i * 10, e=i * 10 + 9) for i, w in enumerate(["At", "fourteen-forty", "p,", "ten-eighty", "p", "loses"])]
+    got = written_resolutions(words)
+    assert [w.w for w in got] == ["At", "1440p,", "1080p", "loses"] and (got[1].s, got[1].e) == (10, 29)
