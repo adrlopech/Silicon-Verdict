@@ -3,11 +3,11 @@
 <p align="center"><b>Tech, explained in under 90 seconds.</b><br>The studio that picks, writes, checks, narrates, renders and publishes six Shorts a week.</p>
 
 <p align="center">
-  <a href="https://adrlopech.github.io/Silicon-Verdict/"><img src="docs/assets/readme/scroll.webp" alt="The home page being scrolled: a PC comes apart and a real Short plays inside a phone, from its first claim to its verdict" width="100%"></a>
+  <a href="https://adrlopech.github.io/Silicon-Verdict/"><img src="docs/assets/readme/short.webp" alt="One sentence becomes a Short: it is written, checked against its source, read aloud, drawn layer by layer and published as one of the six covers of the week" width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://adrlopech.github.io/Silicon-Verdict/"><b>Scroll it yourself →</b></a>
+  <a href="https://adrlopech.github.io/Silicon-Verdict/"><b>Take a Short apart on the website →</b></a>
 </p>
 
 <p align="center">

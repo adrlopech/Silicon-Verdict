@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- The loop at the top of README.md: one sentence of a real script becomes a published Short. draw(t) paints the instant t (seconds); scripts/make_readme_art.mjs captures it.
+     Open it in a browser to watch it. The waveform is the real voice of the video, the frames and the covers are real too. -->
+<html lang="en"><meta charset="utf-8"><title>README loop</title>
+<link rel="stylesheet" href="../../docs/base.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #222; }
+#s { position: relative; width: 1200px; height: 600px; overflow: hidden; background: var(--blue); font-family: var(--body); color: var(--ink); }
+.bg, .abs { position: absolute; inset: 0; }
+.rays { position: absolute; left: 600px; top: 390px; width: 1700px; height: 1700px; margin: -850px; background: repeating-conic-gradient(from 0deg, rgba(120,170,255,.2) 0 7deg, transparent 7deg 15deg); -webkit-mask: radial-gradient(circle, #000 10%, transparent 62%); mask: radial-gradient(circle, #000 10%, transparent 62%); }
+.act { position: absolute; left: 56px; top: 44px; width: 720px; }
+.ln { overflow: hidden; height: 222px; } .ln span { display: block; font: 400 224px/222px var(--display); text-transform: uppercase; letter-spacing: -.005em; white-space: nowrap; }
+.sub { font: 700 31px/1.25 var(--body); margin: 18px 0 0 4px; }
+.card { position: absolute; left: 0; top: 0; width: 290px; height: 516px; margin: -258px 0 0 -145px; border-radius: 18px; }
+.face { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; background-size: cover; }
+.shadow { box-shadow: 0 22px 50px rgba(5,7,12,.38); }
+.paper { background: #fff; padding: 34px 26px; font: 800 37px/1.2 var(--body); letter-spacing: -.02em; }
+.paper .hl { background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 60% / 0 84%; }
+.caret { display: inline-block; width: 4px; height: 36px; margin: 0 -4px -6px 2px; background: var(--red); }
+.slip { position: absolute; left: 430px; top: 392px; width: 330px; padding: 18px 22px; background: var(--ink); color: #fff; border-radius: 12px; font: 600 23px/1.3 var(--body); } .slip b { display: block; color: var(--yellow); font: 400 34px/1.15 var(--display); text-transform: uppercase; }
+.stamp { position: absolute; left: 905px; top: 440px; padding: 6px 20px 8px; margin: -45px 0 0 -130px; width: 260px; text-align: center; background: var(--red); color: #fff; border: 5px solid #fff; border-radius: 12px; font: 400 62px/1.12 var(--display); text-transform: uppercase; box-shadow: 0 12px 26px rgba(5,7,12,.35); }
+.say { background: var(--ink); color: #fff; display: grid; place-items: center; text-align: center; font: 400 74px/1.04 var(--display); text-transform: uppercase; padding: 0 14px 80px; }
+.scene { position: absolute; left: 905px; top: 300px; width: 0; height: 0; transform-style: preserve-3d; }
+.lay { position: absolute; width: 290px; height: 516px; left: -145px; top: -258px; border-radius: 18px; }
+.l0 { background: linear-gradient(rgba(130,180,255,.16) 2px, transparent 0) 0 0 / 36px 36px, linear-gradient(90deg, rgba(130,180,255,.16) 2px, transparent 0) 0 0 / 36px 36px, radial-gradient(circle at 50% 45%, #123a94, #061438); }
+.l1, .l2, .l3 { background: rgba(120,170,255,.07); box-shadow: inset 0 0 0 2px rgba(150,195,255,.6); }
+.l1 img { position: absolute; left: 20px; top: 165px; width: 250px; height: 250px; object-fit: contain; }
+.l2 { padding: 108px 0 0 16px; font: 800 41px/1.05 var(--body); color: #fff; } .l3 { padding: 396px 0 0 36px; font: 700 20px/1 ui-monospace, Menlo, monospace; color: #fff; }
+.head { position: absolute; left: 0; right: 0; top: 26px; text-align: center; font: 400 132px/150px var(--display); color: #fff; text-transform: uppercase; white-space: nowrap; }
+.head i { font-style: normal; display: inline-block; color: var(--ink); background: var(--yellow); padding: 0 24px; line-height: 146px; transform: rotate(-1.6deg); margin-left: 14px; }
+.day { position: absolute; top: 553px; width: 370px; margin-left: -185px; text-align: center; font: 700 24px/1 var(--body); color: #fff; }
+</style>
+<div id="s">
+  <div class="bg" id="b0" style="background:var(--blue)"><div class="rays"></div></div>
+  <div class="bg" id="b1" style="background:var(--ice)"></div>
+  <div class="bg" id="b2" style="background:var(--yellow)"></div>
+  <div class="bg" id="b3" style="background:var(--blue)"><svg id="wave" width="1200" height="600" class="abs"></svg></div>
+  <div class="bg" id="b4" style="background:var(--ink)"></div>
+  <div class="bg" id="b5" style="background:var(--blue)"><div class="rays"></div></div>
+  <div class="act" id="a1"><div class="ln"><span>Write</span></div><div class="ln"><span>it.</span></div><p class="sub">Twelve scenes, 62 to 90 seconds.</p></div>
+  <div class="act" id="a2"><div class="ln"><span>Check</span></div><div class="ln"><span>it.</span></div><p class="sub">No source, no Short.</p></div>
+  <div class="act" id="a3" style="color:#fff"><div class="ln"><span>Say it.</span></div><p class="sub">One take, timed word by word.</p></div>
+  <div class="act" id="a4" style="color:#fff"><div class="ln"><span>Draw</span></div><div class="ln"><span>it.</span></div><p class="sub">Every frame is code.</p></div>
+  <div class="slip" id="slip"><b>8.5 million devices</b>Microsoft, July 20, 2024</div>
+  <div id="others"></div>
+  <div class="scene" id="scene"><div class="lay l0"></div><div class="lay l1"><img src="../../docs/assets/objects/tower.svg" alt=""></div><div class="lay l2">ONE BAD<br>UPDATE</div><div class="lay l3">&gt; 8.5 million PCs</div></div>
+  <div class="card" id="card"><div class="face shadow paper" id="paper"></div><div class="face shadow say" id="say"></div><div class="face shadow" id="film" style="background:url(frames.webp) 0 0 / auto 100%;box-shadow:0 0 0 3px var(--sky)"></div><div class="face shadow" id="cover"></div></div>
+  <div class="stamp" id="stamp">Checked</div>
+  <div class="head" id="head">Six Shorts <i>a week</i></div>
+  <div id="days"><div class="day">Tuesday</div><div class="day">Thursday</div><div class="day">Saturday</div></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id), DUR = 13;
+const cl = (x) => Math.max(0, Math.min(1, x)), k = (t, a, d) => cl((t - a) / d), out = (x) => 1 - (1 - x) ** 4, io = (x) => x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2;
+const back = (x) => 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2, mix = (a, b, x) => a + (b - a) * x;
+const T = { write: 1.7, check: 4.1, say: 6.3, draw: 8.7, ship: 11.4 };       // start of each act; the end is the start again
+const COVERS = ['qUUtNFlxjwA', 'J5_lJCThwaE', 'oeulo3kq3Sc', 'sHlClWtv1fA', 'nC9xcw6mGKY', '495AQeLV6sI'], HERO = 4;
+const SLOT = COVERS.map((_, i) => ({ x: 107 + i * 197.2, y: 362, s: .625, r: [-2, 1.5, -1, 1.2, -1.6, 2][i] }));
+$('cover').style.backgroundImage = `url(${COVERS[HERO]}.webp)`;
+COVERS.forEach((c, i) => { if (i !== HERO) { const d = document.createElement('div'); d.className = 'card'; d.dataset.i = i; d.innerHTML = `<div class="face shadow" style="background-image:url(${c}.webp)"></div>`; $('others').append(d); } });
+[...document.querySelectorAll('.day')].forEach((d, i) => { d.style.left = (SLOT[i * 2].x + SLOT[i * 2 + 1].x) / 2 + 'px'; });
+// loudness of the first five seconds of the narration, one value every 50 ms
+const VOICE = [77,74,62,63,67,57,5,16,76,75,64,31,1,18,78,79,68,64,63,15,14,8,1,75,76,31,2,1,22,76,71,66,39,10,1,76,73,63,72,73,57,43,49,76,64,68,42,53,38,28,22,47,45,33,18,8,60,55,44,16,7,5,2,3,4,1,1,1,1,1,11,54,54,35,31,32,54,78,79,58,11,76,69,58,51,59,61,16,76,79,66,13,16,78,66,46,33,19,28,26];
+$('wave').innerHTML = VOICE.map((v, i) => `<rect x="${i * 12 + 2}" width="8" rx="4"/>`).join('');
+const BARS = [...$('wave').children];
+const SAID = [[0, 'One'], [7, 'update'], [22, 'crashed'], [35, '8.5<br>million'], [51, 'PCs,'], [70, 'and<br>nobody'], [81, 'attacked'], [92, 'anyone.']];
+const LINE = ['One update crashed ', '8.5 million PCs,', ' and nobody attacked anyone.'], FULL = LINE.join('').length;
+const FILM = 20, CUTS = [0, 0, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+const vis = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
+const wipe = (el, x) => { const e = io(x) * 1420; el.style.clipPath = `polygon(0 0, ${e}px 0, ${e - 210}px 100%, 0 100%)`; vis(el, x > 0); };
+const place = (el, x, y, s, r, sx = 1) => { el.style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scale(${s * sx},${s})`; };
+function act(id, a, b, t) {
+  const el = $(id), gone = io(k(t, b - .1, .35)); vis(el, t >= a && t < b + .3);
+  el.querySelectorAll('.ln span').forEach((s, i) => { s.style.transform = `translateY(${(1 - out(k(t, a + .2 + i * .1, .5))) * 102 - gone * 104}%)`; });
+  const p = el.querySelector('.sub'); p.style.opacity = k(t, a + .45, .25) * (1 - k(t, b - .15, .2));
+}
+function draw(t) {
+  t = ((t % DUR) + DUR) % DUR;
+  const closing = io(k(t, T.write - .5, .6)), opening = t >= T.ship ? 1 : 0;
+  // grounds
+  wipe($('b1'), k(t, T.write - .1, .55)); wipe($('b2'), k(t, T.check - .1, .5)); wipe($('b3'), k(t, T.say - .1, .5)); wipe($('b4'), k(t, T.draw - .1, .5)); wipe($('b5'), k(t, T.ship - .1, .5));
+  document.querySelectorAll('.rays').forEach((r) => { r.style.transform = 'rotate(' + (opening ? (1 - out(k(t, T.ship, 1.5))) * -40 : -closing * 20) + 'deg)'; });
+  act('a1', T.write, T.check, t); act('a2', T.check, T.say, t); act('a3', T.say, T.draw, t); act('a4', T.draw, T.ship, t);
+  // the week: headline, days and the other five covers
+  const show = opening ? back(k(t, T.ship + .45, .5)) : 1 - closing;
+  vis($('head'), t < T.write + .1 || (opening && t > T.ship + .45)); $('head').style.transform = `translateY(${(1 - show) * -190}px)`;
+  vis($('days'), t < T.write - .3 || (opening && t > T.ship + .9)); $('days').style.opacity = opening ? k(t, T.ship + .95, .25) : 1 - k(t, T.write - .5, .2);
+  document.querySelectorAll('#others .card').forEach((c) => {
+    const i = +c.dataset.i, p = SLOT[i], far = Math.abs(i - HERO), q = opening ? back(k(t, T.ship + .3 + far * .07, .5)) : 1 - io(k(t, T.write - .5 + (5 - far) * .03, .45));
+    vis(c, opening ? t > T.ship + .3 : t < T.write + .1); place(c, mix(SLOT[HERO].x, p.x, q), p.y, mix(.5, p.s, cl(q)), mix(0, p.r, q));
+  });
+  // the card that never leaves: cover, paper, voice, film, cover
+  const H = SLOT[HERO], home = opening ? io(k(t, T.ship, .5)) : 1 - closing, hit = t >= T.check + 1 ? Math.exp(-(t - T.check - 1) * 9) : 0;
+  const flips = [T.write - .05, T.say + .1, T.draw + 1.15, T.ship + .2]; let sx = 1;
+  [flips[0], flips[1], flips[3]].forEach((f) => { sx *= Math.abs(Math.cos(Math.PI * cl((t - f + .16) / .32))); if (Math.abs(t - f) < .002) sx = 0; });
+  const tilt = t < T.check ? mix(3, 2, k(t, T.write, 2)) : t < T.say ? 2 - hit * 5 : t < T.draw ? 0 : 0;
+  place($('card'), mix(905, H.x, home), mix(300, H.y, home), mix(1, H.s, home) * (1 - hit * .05), mix(tilt, H.r, home), Math.max(.02, sx));
+  const face = t < flips[0] || t >= flips[3] ? 'cover' : t < flips[1] ? 'paper' : t < T.draw + .05 ? 'say' : 'film';
+  for (const f of ['cover', 'paper', 'say', 'film']) vis($(f), f === face && !(f === 'film' && t < flips[2]));
+  // 1 write, 2 check
+  const n = Math.round(FULL * k(t, T.write + .35, 1.55)); let left = n;
+  const cut = LINE.map((s) => { const r = s.slice(0, left); left -= r.length; return r; });
+  $('paper').innerHTML = `${cut[0]}<span class="hl" style="background-size:${io(k(t, T.check + .3, .4)) * 100}% 84%">${cut[1]}</span>${cut[2]}${t < T.check && (n < FULL || Math.floor(t * 4) % 2) ? '<i class="caret"></i>' : ''}`;
+  const sl = back(k(t, T.check + .5, .4)); vis($('slip'), t > T.check + .5 && t < T.say + .25); $('slip').style.transform = `translate(${(1 - sl) * 330 - io(k(t, T.say - .1, .3)) * 900}px) rotate(-2deg)`;
+  vis($('stamp'), t >= T.check + .85 && t < T.say + .1); $('stamp').style.transform = `rotate(-9deg) scale(${mix(2.6, 1, k(t, T.check + .85, .15) ** 2) * (1 + hit * .06)})`; $('stamp').style.opacity = k(t, T.check + .8, .15);
+  // 3 say
+  const head = k(t, T.say + .4, 1.75) * 100, rise = out(k(t, T.say + .1, .5));
+  BARS.forEach((b, i) => { const near = Math.exp(-(((i - head) / 3) ** 2)) * (head > 0 && head < 100 ? .35 : 0), h = Math.max(8, VOICE[i] * 2.3 * rise * (1 + near)); b.setAttribute('height', h); b.setAttribute('y', 462 - h / 2); b.setAttribute('fill', i <= head && head > 0 ? '#FFD60A' : '#6E97FF'); });
+  const w = SAID.filter((s) => s[0] <= head).pop(); $('say').innerHTML = `<div style="color:${/8|mil|PC/.test(w[1]) ? 'var(--yellow)' : '#fff'}">${w[1]}</div>`; $('say').style.fontSize = /attacked|crashed|million|nobody|anyone/.test(w[1]) ? '74px' : '92px';
+  // 4 draw: the layers of a frame close up, then the film runs
+  const inn = out(k(t, T.draw + .05, .5)), shut = io(k(t, T.draw + .7, .45)), gap = inn * (1 - shut);
+  vis($('scene'), t >= T.draw + .05 && t < flips[2]); $('scene').style.transform = `perspective(1500px) translateX(${gap * -20}px) scale(${1 - gap * .14}) rotateX(${gap * 48}deg) rotateZ(${gap * -34}deg)`;
+  [...$('scene').children].forEach((l, i) => { l.style.transform = `translateZ(${gap * (i * 105 - 130)}px)`; if (i) l.style.boxShadow = `inset 0 0 0 2px rgba(150,195,255,${.6 * gap})`; });
+  const cutAt = CUTS[Math.min(FILM - 1, Math.floor(k(t, flips[2], T.ship + .2 - flips[2]) * FILM))]; $('film').style.backgroundPosition = `${-cutAt * 290.25}px 0`;
+}
+window.draw = draw; window.DUR = DUR;
+if (!location.hash) { const t0 = performance.now(); (function loop(n) { draw((n - t0) / 1000); requestAnimationFrame(loop); })(t0); }
+</script></html>

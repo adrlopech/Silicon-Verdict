@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Captures the art of README.md and the share image from the real site: a loop of the home page being scrolled, the seven steps, the deck of formats, the ring of looks.
+// Captures the art of README.md and the share image: the loop of scripts/readme_art/hero.html (a sentence becomes a Short) and, from the real site, the ring of looks and the share image.
+// LOOP=1 captures only the loop and needs no server.
 // usage: python3 -m http.server 8791 --bind 127.0.0.1 --directory docs   (in another terminal)
 //        node scripts/make_readme_art.mjs <framesDir>   then   .venv/bin/python scripts/make_readme_art.py <framesDir>
 // Uses the headless Chrome that Remotion already installed; about 40 s. Run it after a visible change of the home page.
@@ -7,13 +8,14 @@ import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const out = resolve(process.argv[2] ?? '');
 if (!process.argv[2]) { console.error('usage: node scripts/make_readme_art.mjs <framesDir>'); process.exit(2); }
 mkdirSync(out, { recursive: true });
 const URL_HOME = process.env.PORTAL_URL ?? 'http://localhost:8791/index.html';
-const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'remotion_studio', 'node_modules', '.remotion', 'chrome-headless-shell');
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, '..', 'remotion_studio', 'node_modules', '.remotion', 'chrome-headless-shell');
 const find = (dir) => { for (const e of readdirSync(dir, { withFileTypes: true })) { const p = join(dir, e.name); if (e.isDirectory()) { const f = find(p); if (f) return f; } else if (e.name === 'chrome-headless-shell') return p; } return null; };
 const chrome = spawn(find(root), ['--headless', '--remote-debugging-port=0', '--hide-scrollbars', `--user-data-dir=${mkdtempSync(join(tmpdir(), 'sv-art-'))}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 const guard = setTimeout(() => { console.error('timed out'); chrome.kill(); process.exit(1); }, 100000);
@@ -26,12 +28,12 @@ ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id) { pending.get(m.
 const send = (method, params = {}, sessionId) => new Promise((ok) => { pending.set(++id, ok); ws.send(JSON.stringify({ id, method, params, sessionId })); });
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
-async function open(width, height, scale) {
+async function open(width, height, scale, url = URL_HOME) {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
   const S = (m, p) => send(m, p, sessionId);
   await S('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile: false });
-  await S('Page.navigate', { url: URL_HOME });
+  await S('Page.navigate', { url });
   await sleep(3500);
   return {
     run: async (js) => (await S('Runtime.evaluate', { expression: `(async()=>{${js}})()`, awaitPromise: true, returnByValue: true })).result.value,
@@ -42,15 +44,16 @@ async function open(width, height, scale) {
 const HIDE_NAV = "document.querySelector('.pill-wrap').style.display='none';";
 const at = (sel, k) => `const r=document.querySelector('${sel}').getBoundingClientRect();scrollTo({top:r.top+scrollY+(r.height-innerHeight)*${k},behavior:'instant'});await new Promise(o=>setTimeout(o,1200));`;
 
-// 1. the loop: the hero comes apart and the Short plays (124 frames at 12 fps); it rests on the first and the last frame
-const page = await open(1280, 720, 0.75);
-const end = await page.run("return document.querySelector('.stage').offsetHeight - innerHeight");
-const FRAMES = 112;
-for (let i = 0; i < FRAMES; i++) {
-  await page.run(`scrollTo({top:${Math.round((end * i) / (FRAMES - 1))},behavior:'instant'});await new Promise(o=>setTimeout(o,90));`);
-  await page.shot(`loop_${String(i).padStart(3, '0')}`, 'jpeg');
+// 1. the loop: scripts/readme_art/hero.html paints any instant with draw(t). 15 frames a second; ONLY=0.5,3 captures just those instants, to look at them
+const page = await open(1200, 600, 1, `${pathToFileURL(join(here, 'readme_art', 'hero.html'))}#still`);
+await page.run('await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode()))');
+const times = process.env.ONLY ? process.env.ONLY.split(',').map(Number) : Array.from({ length: await page.run('return DUR * 15') }, (_, i) => i / 15);
+for (const [i, t] of times.entries()) {
+  await page.run(`draw(${t});await new Promise(o=>requestAnimationFrame(()=>requestAnimationFrame(o)));`);
+  await page.shot(`loop_${String(i).padStart(3, '0')}`);
 }
 await page.close();
+if (process.env.ONLY || process.env.LOOP) { ws.close(); chrome.kill(); process.exit(0); }
 
 // 2. stills
 const still = await open(1440, 810, 1.25);
