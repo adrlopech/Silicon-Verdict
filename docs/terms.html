@@ -9,12 +9,15 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="base.css">
-  <link rel="stylesheet" href="inner.css">
+  <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="base.css?v=2">
+  <link rel="stylesheet" href="legal.css?v=1">
+  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("fx")</script>
 </head>
-<body>
-  <div id="progress"></div>
+<body class="terms">
+  <a class="skip" href="#s1">Skip to content</a>
+  <div class="bar" aria-hidden="true"><i></i></div>
   <header class="pill-wrap">
     <nav class="navpill" aria-label="Main">
       <a href="index.html" class="brand"><img src="logo.svg" alt="" width="40" height="40"><span>Silicon<b>Verdict</b></span></a>
@@ -23,26 +26,23 @@
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><span></span><span></span></button>
     </nav>
   </header>
-  <main class="container">
-    <section class="hero"><div class="pobs" aria-hidden="true"><span class="po po1"><img src="assets/objects/receipt.svg" alt="" width="900" height="520"></span><span class="po po2"><img src="assets/objects/cpu.svg" alt="" width="900" height="520"></span></div>
-      
-      <h1>Terms of <mark>Service</mark></h1>
-      <p class="lead">The rules for this website and the Silicon Verdict channels, in plain words: what the project is, how to read the videos and what you may do with them.</p>
-      <div class="meta-row">
-        <span class="chip"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Last updated: 24 November 2026</span>
-        <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>~4 min read</span>
-        <span class="chip"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>imnotchego@gmail.com</span>
-      </div>
-    </section>
-    <div class="legal">
-      <aside class="toc"><h4>On this page</h4><ol><li><a href="#s1"><i>01</i>Acceptance of these terms</a></li><li><a href="#s2"><i>02</i>What Silicon Verdict is</a></li><li><a href="#s3"><i>03</i>The videos are information, not advice</a></li><li><a href="#s4"><i>04</i>YouTube and TikTok</a></li><li><a href="#s5"><i>05</i>Intellectual property</a></li><li><a href="#s6"><i>06</i>Using the site and the channels</a></li><li><a href="#s7"><i>07</i>No warranty and limits of liability</a></li><li><a href="#s8"><i>08</i>Changes to these terms</a></li><li><a href="#s9"><i>09</i>Contact</a></li></ol></aside>
-      <div class="sections">
-        <section class="sec rv" id="s1">
-          <div class="sec-head"><div class="num">01</div><h2>Acceptance of these terms</h2></div>
+  <main>
+  <!-- THE CONTRACT: the sheet rises with the scroll, its clauses are ticked and the seal lands (docs/legal.js) -->
+  <section class="top deed" id="top"><div class="pin">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="deed-copy"><h1><span>Terms of</span> <mark>Service</mark></h1><p class="lead">The rules for this website and the Silicon Verdict channels, in plain words: what the project is, how to read the videos and what you may do with them.</p><ul class="meta"><li>Last updated: 24 November 2026</li><li>~4 min read</li><li>imnotchego@gmail.com</li></ul></div>
+    <div class="sheet"><nav aria-label="On this page"><h2>On this page</h2><ol><li><a href="#s1"><b>1</b><span>Acceptance of these terms</span></a></li><li><a href="#s2"><b>2</b><span>What Silicon Verdict is</span></a></li><li><a href="#s3"><b>3</b><span>The videos are information, not advice</span></a></li><li><a href="#s4"><b>4</b><span>YouTube and TikTok</span></a></li><li><a href="#s5"><b>5</b><span>Intellectual property</span></a></li><li><a href="#s6"><b>6</b><span>Using the site and the channels</span></a></li><li><a href="#s7"><b>7</b><span>No warranty and limits of liability</span></a></li><li><a href="#s8"><b>8</b><span>Changes to these terms</span></a></li><li><a href="#s9"><b>9</b><span>Contact</span></a></li></ol></nav><div class="seal" aria-hidden="true"><img src="logo.svg" alt="" width="40" height="40"><b>Silicon<br>Verdict</b></div></div>
+  </div></section>
+
+  <section class="cl c0" id="s1" aria-labelledby="s1-h"><div class="wrap">
+    <div class="side"><div class="num" aria-hidden="true" data-n="1">1</div><span class="mono big" style="--i:url(assets/icons/ui-circle-check.svg)" aria-hidden="true"></span><h2 id="s1-h">Acceptance of these terms</h2></div>
+    <div class="txt">
 <p>These terms apply to this website and to the <strong>Silicon Verdict</strong> channels: YouTube <a href="https://www.youtube.com/@SiliconVerdictHQ" target="_blank" rel="noopener">@SiliconVerdictHQ</a> and TikTok <a href="https://www.tiktok.com/@siliconverdict" target="_blank" rel="noopener">@siliconverdict</a> (together, "Silicon Verdict"). By reading the site or watching the videos you accept them. If you do not, please do not use them.</p>
-        </section>
-        <section class="sec rv" id="s2">
-          <div class="sec-head"><div class="num">02</div><h2>What Silicon Verdict is</h2></div>
+    </div>
+  </div></section>
+  <section class="cl c1" id="s2" aria-labelledby="s2-h"><div class="wrap">
+    <div class="side"><div class="num" aria-hidden="true" data-n="2">2</div><span class="mono big" style="--i:url(assets/icons/ui-clapperboard.svg)" aria-hidden="true"></span><h2 id="s2-h">What Silicon Verdict is</h2></div>
+    <div class="txt">
 <p>Silicon Verdict is a one-person studio that makes short vertical videos (just over a minute) about PC hardware, gaming technology and everyday computing. Most of the work is automated by software the channel owner wrote and runs on their own computer:</p>
 <ul>
 <li>topics are picked from the channel's own viewing statistics;</li>
@@ -51,9 +51,11 @@
 <li>a technical check (length, format, audio) runs on every video before it is scheduled.</li>
 </ul>
 <div class="callout"><p><strong>No accounts, no service for others.</strong> Silicon Verdict is not an app for the public: there is no sign-up, no user account, nothing to buy and no service offered to third parties. The software only publishes to the channel's own accounts.</p></div>
-        </section>
-        <section class="sec rv" id="s3">
-          <div class="sec-head"><div class="num">03</div><h2>The videos are information, not advice</h2></div>
+    </div>
+  </div></section>
+  <section class="cl c2" id="s3" aria-labelledby="s3-h"><div class="wrap">
+    <div class="side"><div class="num" aria-hidden="true" data-n="3">3</div><span class="mono big" style="--i:url(assets/icons/ui-message-square.svg)" aria-hidden="true"></span><h2 id="s3-h">The videos are information, not advice</h2></div>
+    <div class="txt">
 <p>The videos explain how technology works and give the channel's opinion. Please read them that way:</p>
 <ul>
 <li><strong>Prices change.</strong> Prices shown in "worth it today" videos are the lowest listing found on a public Spanish shop (PcComponentes) on the date in the description. They may be different when you watch.</li>
@@ -61,41 +63,52 @@
 <li><strong>Mistakes can happen.</strong> Scripts are AI-assisted and checked automatically, but no check is perfect. If you spot an error, write to us and we will correct or remove the video.</li>
 <li><strong>Not professional advice.</strong> Nothing in the videos is financial, purchasing, legal or safety advice. Check the manufacturer's information before buying or changing hardware or settings.</li>
 </ul>
-        </section>
-        <section class="sec rv" id="s4">
-          <div class="sec-head"><div class="num">04</div><h2>YouTube and TikTok</h2></div>
+    </div>
+  </div></section>
+  <section class="cl c3" id="s4" aria-labelledby="s4-h"><div class="wrap">
+    <div class="side"><div class="num" aria-hidden="true" data-n="4">4</div><span class="mono big" style="--i:url(assets/icons/m/youtube.svg)" aria-hidden="true"></span><h2 id="s4-h">YouTube and TikTok</h2></div>
+    <div class="txt">
 <p>The videos are published on YouTube and TikTok, and watching them there is also subject to each platform's own terms: the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> and the <a href="https://www.tiktok.com/legal/terms-of-service" target="_blank" rel="noopener">TikTok Terms of Service</a>.</p>
 <p>Silicon Verdict uses the <strong>YouTube API Services</strong> (YouTube Data API v3 and YouTube Analytics API) only for its own channel: to upload and schedule videos and their thumbnails, to read the channel's own statistics, and to read and answer comments on its own videos. Silicon Verdict also has a registered TikTok developer app that can only publish to <code>@siliconverdict</code>; at present TikTok videos are uploaded by the owner in TikTok Studio. How data is handled is explained in the <a href="privacy.html">Privacy Policy</a>.</p>
-        </section>
-        <section class="sec rv" id="s5">
-          <div class="sec-head"><div class="num">05</div><h2>Intellectual property</h2></div>
+    </div>
+  </div></section>
+  <section class="cl c0" id="s5" aria-labelledby="s5-h"><div class="wrap">
+    <div class="side"><div class="num" aria-hidden="true" data-n="5">5</div><span class="mono big" style="--i:url(assets/icons/ui-palette.svg)" aria-hidden="true"></span><h2 id="s5-h">Intellectual property</h2></div>
+    <div class="txt">
 <p>The scripts, narration, graphics, music beds, logos and software made for Silicon Verdict belong to the channel owner. You may share links to the videos and quote short parts with credit; please do not re-upload the videos.</p>
 <p>Product names, brands and game titles mentioned in the videos (for example AMD, NVIDIA, Intel or the games shown) belong to their owners and are used only to identify what the video is about. Game videos use official screenshots and trailer clips from each game's Steam store page, credited in the description. Silicon Verdict is not affiliated with or endorsed by any of these companies. If you own content and believe it is used unfairly, write to us and we will review it quickly.</p>
-        </section>
-        <section class="sec rv" id="s6">
-          <div class="sec-head"><div class="num">06</div><h2>Using the site and the channels</h2></div>
+    </div>
+  </div></section>
+  <section class="cl c1" id="s6" aria-labelledby="s6-h"><div class="wrap">
+    <div class="side"><div class="num" aria-hidden="true" data-n="6">6</div><span class="mono big" style="--i:url(assets/icons/ui-ban.svg)" aria-hidden="true"></span><h2 id="s6-h">Using the site and the channels</h2></div>
+    <div class="txt">
 <p>Please do not:</p>
 <ul class="no">
 <li>try to disrupt this website, the channels or the accounts and keys they use;</li>
 <li>present Silicon Verdict videos as your own, or claim to speak for Silicon Verdict;</li>
 <li>post comments that are abusive, spam or illegal. Comments are also covered by the platform's own rules.</li>
 </ul>
-        </section>
-        <section class="sec rv" id="s7">
-          <div class="sec-head"><div class="num">07</div><h2>No warranty and limits of liability</h2></div>
-<p>The site and the videos are provided free, "as is", for information and entertainment. To the extent the law allows, Silicon Verdict is not responsible for losses that come from relying on a video, such as a purchase decision, a price that changed, or a change made to your own hardware or software. Nothing in these terms limits rights you have under the consumer law of your country.</p>
-        </section>
-        <section class="sec rv" id="s8">
-          <div class="sec-head"><div class="num">08</div><h2>Changes to these terms</h2></div>
-<p>If these terms change, the new version is posted on this page with a new "Last updated" date.</p>
-        </section>
-        <section class="sec rv" id="s9">
-          <div class="sec-head"><div class="num">09</div><h2>Contact</h2></div>
-<p>Questions, corrections or content requests:</p><div class="contact"><a href="mailto:imnotchego@gmail.com">imnotchego@gmail.com</a></div>
-        </section>
-        <div class="other rv"><a class="btn btn-s" href="index.html">&larr; Back to portal</a><a class="btn btn-s" href="privacy.html">Privacy Policy &rarr;</a></div>
-      </div>
     </div>
+  </div></section>
+  <section class="cl c2" id="s7" aria-labelledby="s7-h"><div class="wrap">
+    <div class="side"><div class="num" aria-hidden="true" data-n="7">7</div><span class="mono big" style="--i:url(assets/icons/ui-shield-check.svg)" aria-hidden="true"></span><h2 id="s7-h">No warranty and limits of liability</h2></div>
+    <div class="txt">
+<p>The site and the videos are provided free, "as is", for information and entertainment. To the extent the law allows, Silicon Verdict is not responsible for losses that come from relying on a video, such as a purchase decision, a price that changed, or a change made to your own hardware or software. Nothing in these terms limits rights you have under the consumer law of your country.</p>
+    </div>
+  </div></section>
+  <section class="cl c3" id="s8" aria-labelledby="s8-h"><div class="wrap">
+    <div class="side"><div class="num" aria-hidden="true" data-n="8">8</div><span class="mono big" style="--i:url(assets/icons/ui-calendar.svg)" aria-hidden="true"></span><h2 id="s8-h">Changes to these terms</h2></div>
+    <div class="txt">
+<p>If these terms change, the new version is posted on this page with a new "Last updated" date.</p>
+    </div>
+  </div></section>
+  <section class="cl c0 last" id="s9" aria-labelledby="s9-h"><div class="wrap">
+    <div class="side"><div class="num" aria-hidden="true" data-n="9">9</div><span class="mono big" style="--i:url(assets/icons/ui-mail.svg)" aria-hidden="true"></span><h2 id="s9-h">Contact</h2></div>
+    <div class="txt">
+<p>Questions, corrections or content requests:</p><div class="contact"><a href="mailto:imnotchego@gmail.com">imnotchego@gmail.com</a></div>
+    </div>
+  </div></section>
+  <nav class="out" aria-label="More pages"><a class="o1" href="index.html"><b>&larr;</b><span>Back to portal</span></a><a class="o2" href="privacy.html"><b>&rarr;</b><span>Privacy Policy</span></a></nav>
   </main>
   <footer>
     <div class="container foot">
@@ -110,8 +123,7 @@
       </ul>
     </div>
   </footer>
-  <script src="site.js"></script>
-  <script src="nav.js"></script>
-  <script src="inner.js"></script>
+  <script src="nav.js?v=2" defer></script>
+  <script src="legal.js?v=1" defer></script>
 </body>
 </html>
