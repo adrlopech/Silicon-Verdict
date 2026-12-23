@@ -1,4 +1,5 @@
 """End-to-end pipeline for series 6 (Motion Graphics): script -> render (@remotion/renderer) -> sound -> QA -> output folders -> optional YouTube upload."""
+import json
 import logging
 import re
 import shutil
@@ -35,7 +36,6 @@ def narrator_voice(project: Any) -> str:
 
 def render_motion(props: dict, out_mp4: Path, public_dir: Optional[Path] = None) -> Path:
     """Renders the MotionGraphic composition with scripts/render_motion.mjs. Always 1080x1920 (the script refuses anything else)."""
-    import json
     out_mp4 = Path(out_mp4).resolve()
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     props_path = out_mp4.with_suffix(".props.json")
@@ -67,7 +67,6 @@ def cover_style(first_scene: str = "") -> str:
 def render_cover(props: dict, out_png: Path, public_dir: Optional[Path] = None, style: str = "c") -> Optional[Path]:
     """The cover (thumbnail) of a video (scripts/render_cover.mjs): the designed poster (style "c"), or a still without subtitles of its cold open ("a") or of its second scene ("b").
     Best effort: None when it cannot be made, the video never waits on it."""
-    import json
     out_png = Path(out_png).resolve()
     props_path = out_png.with_suffix(".props.json")
     index, frame = COVER_STYLES.get(style, COVER_STYLES["a"])
@@ -814,6 +813,8 @@ def finish_motion_video(prep: PreparedVideo, export_only: bool = False, dry_run:
             commit_media([e["key"] for e in prep.used_entries], prep.game, project.title)
 
         out, meta = _write_outputs(project, video, cover)
+        from services.scene_times import timeline
+        out["youtube"].with_suffix(".scenes.json").write_text(json.dumps(timeline(project), ensure_ascii=False), encoding="utf-8")  # the upload keeps it: retention is read scene by scene
         youtube_url, yt_id = f"file://{out['youtube'].resolve()}", f"local_export_{run_id}"
         if not export_only and not dry_run:
             try:

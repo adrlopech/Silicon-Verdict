@@ -317,7 +317,8 @@ class MotionSceneModel(BaseModel):
     mediaKind: Optional[str] = Field(default=None, description="Set by the pipeline, never by the model")
     mediaSeconds: Optional[float] = Field(default=None, description="Set by the pipeline, never by the model")
     credit: Optional[str] = Field(default=None, description="Set by the pipeline, never by the model")
-    evidence: Optional[str] = Field(default=None, description="GAME videos only: a VERBATIM quote (6-30 words) copied from the SOURCE TEXT that supports this scene's claim about the game; empty if the scene makes no claim about the game")
+    source: Optional[str] = Field(default=None, description="Hand-written scripts: where the figures of the narration come from: the web address of the page, or \"own: reason\" (services/script_sources.py)")
+    evidence: Optional[str] = Field(default=None, description="GAME videos and hand-written scripts: a VERBATIM quote (6-30 words) copied from the SOURCE TEXT that supports this scene's claim about the game; empty if the scene makes no claim about the game")
     visual: Optional[str] = Field(default=None, description="Text scenes: the animated stage drawn behind the text (crowd, memory, cores, network, bars, wave, gauge, map, city, matrix). Optional: it is picked automatically from the scene's words when empty")
     fx: Optional[str] = Field(default=None, description="An animated element that illustrates the line (plane, rocket, satellite, waves, bolts, embers, snow, drops, packets, coins, equalizer). Optional: it is picked automatically from the scene's words when empty")
     toggle: Optional[str] = Field(default=None, description="With cursor=toggle: the switch of the Control Center panel the cursor flips: airplane, wifi, bluetooth or airdrop")
@@ -394,7 +395,7 @@ class MotionProject(BaseModel):
             "title": self.screen_title,
             **({"series": self.series_label} if self.series_label else {}),
             "theme": {"accent": self.accent, "background": "#05070C", "text": "#FFFFFF"},
-            "scenes": [s.model_dump(exclude_none=True) for s in self.scenes],
+            "scenes": [s.model_dump(exclude_none=True, exclude={"source", "evidence"}) for s in self.scenes],
             **({"cover": self.cover.model_dump(exclude_none=True)} if self.cover else {}),
             **({"look": self.look} if self.look else {}),
             **({"captions": [c.model_dump() for c in self.captions]} if self.captions else {}),

@@ -53,6 +53,8 @@ def main() -> None:
         publish_at=args.publish_at,
     )
     print(f"Published: {url}")
+    from services.scene_times import remember
+    remember(url.rsplit("/", 1)[-1], video)
     cover = video.with_suffix(".png")
     if cover.is_file():
         try:

@@ -23,7 +23,7 @@ from typing import Any, Dict, List, Optional
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
-from services import yt_analytics as ya  # noqa: E402
+from services import scene_times, yt_analytics as ya  # noqa: E402
 from services.history import get_db_connection, init_db  # noqa: E402
 
 
@@ -79,6 +79,7 @@ def build(days: int, min_views: int) -> Dict[str, Any]:
     early = ya.early_report(vids)
     styles = cover_styles()
     hist = history_index()
+    times = scene_times.load()
     rows: List[Dict[str, Any]] = []
     for v in vids:
         r = rep.get(v["video_id"], {})
@@ -94,6 +95,7 @@ def build(days: int, min_views: int) -> Dict[str, Any]:
             "avg_view_pct": round(r.get("averageViewPercentage", 0), 1) if views else None, "avg_seconds": r.get("averageViewDuration"),
             "subs": int(r.get("subscribersGained", 0)), "likes": int(r.get("likes", 0)), "comments": int(r.get("comments", 0)),
             "r20": ya.retention_at(curve, 0.2), "r50": ya.retention_at(curve, 0.5), "r80": ya.retention_at(curve, 0.8),
+            "scenes": scene_times.losses(curve, times.get(v["video_id"], [])), "scenes_estimated": bool(times.get(v["video_id"]) and times[v["video_id"]][0].get("estimated")),
             "format": info.get("format", ""), "look": info.get("look", ""),
             "pattern": title_pattern(v["title"]), "hour_utc": v["published"][11:13] + ":00", "weekday": date.fromisoformat(v["published"][:10]).strftime("%a"),
         })
@@ -144,6 +146,7 @@ def render(rep: Dict[str, Any]) -> str:
         g = early_groups(rows, key)
         if g:
             lines += ["", f"## First 3 days by {name} (same window for every video)", "", "| " + name + " | videos | views in 3 days / video | avg% |", "|--|--:|--:|--:|"] + [f"| {x['name']} | {x['videos']} | {x['early_per_video']} | {x['early_avg']} |" for x in g]
+    lines += scene_times.report(rows)
     lines += ["", "## Traffic sources", "", "| source | views | avg% |", "|--|--:|--:|"] + [f"| {t['insightTrafficSourceType']} | {t['views']} | {t['averageViewPercentage']:.0f} |" for t in rep["traffic"]]
     lines += ["", "## Last days", "", "| day | views | minutes | avg% | subs |", "|--|--:|--:|--:|--:|"] + [f"| {d['day']} | {d['views']} | {d['estimatedMinutesWatched']} | {d['averageViewPercentage']:.0f} | {d['subscribersGained']} |" for d in rep["daily"][-7:]]
     return "\n".join(lines) + "\n"

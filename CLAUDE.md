@@ -16,7 +16,7 @@ este archivo resume cómo operar el repositorio. El operador habla español; los
 ## Reglas fijas
 
 - Hashtags de una sola palabra pegada (`#pcbuild`); en TikTok se eligen del desplegable.
-- Los guiones los escribe siempre el asistente a mano (`data/scripts/*.json` + `--topics`), nunca Gemini ni el banco, y él mismo comprueba los datos (decisión del operador, 2026-12-22).
+- Los guiones los escribe siempre el asistente a mano (`data/scripts/*.json` + `--topics`), nunca Gemini ni el banco, y él mismo comprueba los datos (decisión del operador, 2026-12-22). Cada cifra lleva `source` y `evidence` en su escena; antes de producir se miran las láminas de `--preview`.
 - Los vídeos duran más de 60 s (monetización). Nunca se publica una voz robótica.
 - Canales oficiales: YouTube `@SiliconVerdictHQ` (subcanal de la cuenta de Google NotChego) y TikTok `@siliconverdict`. **Nunca** el canal de YouTube `@siliconverdict` ("Frame Floor").
 - Cambios de código: commit y push directos a `main`, sin ramas. No tocar los archivos ajenos a la tarea que ya estén modificados (`docs/.taste-skill/`, `skills-lock.json`, skills instaladas, `data/batches/`).
@@ -29,6 +29,7 @@ este archivo resume cómo operar el repositorio. El operador habla español; los
 
 ```bash
 PYTHONPATH=. .venv/bin/python scripts/genera_batch.py --plan [--date AAAA-MM-DD] [--avoid fmt1,fmt2]
+PYTHONPATH=. .venv/bin/python scripts/genera_batch.py --plan --preview --topics <archivo>   # comprueba los guiones (cifras con fuente, temas repetidos) y dibuja una lámina por vídeo en output/preview/, sin voz: es obligatorio antes de producir
 PYTHONPATH=. .venv/bin/python scripts/genera_batch.py [--date AAAA-MM-DD] [--count 1-6]        # producir y programar la semana (6 vídeos) en YouTube (unos 5 min con guiones a mano, ejecutar en segundo plano)
 PYTHONPATH=. .venv/bin/python scripts/genera_batch.py --topics reintento.json --out data/batches/retry.json   # rellenar un hueco que falló
 .venv/bin/python main.py --motion-format <formato> [--export-only]

@@ -59,6 +59,13 @@ Lessons of the reference channel analysed on 2026-11-23 (a tech account with 3 v
 Ideas that need the account owner (the API token cannot change them): the YouTube channel description and the TikTok bio, for example
 *"Every GPU, CPU and spec decoded in 60 seconds, with today's real prices. New videos daily."*
 
+## Where viewers leave
+
+Every render writes `<video>.scenes.json` (type, start, length and line of each scene); the upload keeps it in `data/batches/scene_times.json` under the YouTube id (`services/scene_times.py`).
+`report_retention.py` crosses it with the audience curve: the two worst scenes of each video, and viewers lost per second by scene number and by scene type. Videos under `--min-views` (100) have no curve.
+The videos of 15 to 26 December have times estimated from the length of each line, and are marked so.
+First reading (six videos of 15-19 December): scene 2 loses the most (5.6 % a second against 2.4 % for scene 1); in five of them it announced the list. The scene before the outro is the next leak. Scripts since 22 December follow both rules.
+
 ## First-three-days numbers and the cover test
 
 - **Same window for every video.** `services/yt_analytics.early_report` reads each public video's views and average view % over its first three days (cached in `data/early_stats.json`, so only new videos cost a call). `report_retention.py` prints them by format, title pattern and cover style, and `genera_batch.py` ranks "proven" formats by views per video in those three days (the plan reason shows `n=`; fewer than ~5 videos is still a hint, not a result).

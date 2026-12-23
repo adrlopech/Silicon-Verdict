@@ -209,6 +209,49 @@ def load_script(p: Dict[str, Any]) -> tuple:
     return script, facts, make_validator(facts=facts, fmt=None if p["format"] == "classic" else p["format"], retention=True)(script)
 
 
+def is_own_script(p: Dict[str, Any]) -> bool:
+    """A script written by hand. The "Every X" ones are built from data/products and data/prices, which carry their own origin."""
+    return bool(p.get("script")) and not Path(p["script"]).name.startswith("every_")
+
+
+def source_errors(plan: List[Dict[str, Any]]) -> tuple:
+    """(errors, notes) about the origin of the figures of the hand-written scripts: a figure without one, a quote its page does not have; notes are what only a person can settle."""
+    from services import script_sources
+    errors, notes = [], []
+    for p in plan:
+        if not is_own_script(p):
+            continue
+        try:
+            project = load_script(p)[0]
+        except (OSError, ValueError):  # reported by script_errors
+            continue
+        missing = script_sources.problems(project)
+        wrong, unread = ([], []) if missing else script_sources.check_online(project)
+        errors += [f"{p['script']}: {x}" for x in missing + wrong]
+        notes += [f"{p['script']}: {x}" for x in unread + script_sources.own_figures(project)]
+    return errors, notes
+
+
+def repeated_topics(plan: List[Dict[str, Any]], titles: List[str]) -> List[str]:
+    """Videos of the plan about something the channel, or an earlier video of the same plan, already covers. "allow_repeat": true in the plan entry lets one through (a video made again)."""
+    from services.series import duplicate_of
+    out, seen = [], list(titles)
+    for p in plan:
+        subject = p.get("topic")
+        if p.get("script"):
+            try:
+                subject = json.loads((BASE_DIR / p["script"]).read_text(encoding="utf-8"))["title"]
+            except (OSError, ValueError, KeyError):
+                continue
+        if not subject:
+            continue
+        dup = None if p.get("allow_repeat") else duplicate_of(subject, seen)
+        if dup:
+            out.append(f"{subject}  ==  {dup}")
+        seen.append(subject)
+    return out
+
+
 def script_errors(plan: List[Dict[str, Any]]) -> List[str]:
     """What is wrong with the hand-written scripts of a plan, all at once and before any voice credit is spent."""
     out = []
@@ -228,6 +271,8 @@ def prepare(p: Dict[str, Any]) -> Any:
         script, facts, problems = load_script(p)
         if problems:
             raise ValueError(f"the script {p['script']} does not pass the validator: {problems}")
+        from services.script_preview import previewed
+        script.look = script.look or (previewed(BASE_DIR / p["script"]) or {}).get("look")  # the look that was seen on the contact sheet
         return prepare_motion_video(topic=script.topic, kind="curiosity", fmt="auto" if p["format"] == "classic" else p["format"], source_text=facts, script=script)
     if p.get("topic"):
         source = (BASE_DIR / p["source"]).read_text(encoding="utf-8") if p.get("source") else None
@@ -324,6 +369,7 @@ def run_plan(plan: List[Dict[str, Any]], prepare_fn: Callable, finish_fn: Callab
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--plan", action="store_true", help="show the plan and stop")
+    ap.add_argument("--preview", action="store_true", help="also draw a contact sheet (cover and every scene) of each script in output/preview/, without voice; a script is only produced once its sheet exists")
     ap.add_argument("--date", help="UTC date to start from: the schedule uses the first 3 Tue/Thu/Sat on or after it (default: tomorrow)")
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--public-first", action="store_true", help="the first video of the plan (its slot already passed) is uploaded PUBLIC right away instead of scheduled")
@@ -359,7 +405,7 @@ def main() -> int:
     plan.sort(key=lambda p: p["publish_at"])
     print(f"\nPlan for {plan[0]['date']} to {plan[-1]['date']} (UTC; Madrid = UTC+1):" if plan else "\nEmpty plan")
     for p in plan:
-        print(f"  {p['date']} {datetime.strptime(p['date'], '%Y-%m-%d'):%a} {p['slot']} UTC / {p['madrid']} Madrid  {p['format']:<10} {p['why']}")
+        print(f"  {p['date']} {datetime.strptime(p['date'], '%Y-%m-%d'):%a} {p['slot']} UTC / {p['madrid']} Madrid  {p['format']:<10} {p.get('why', '')}")
     try:
         from services.prices import moves
         big = moves(8.0)
@@ -367,21 +413,37 @@ def main() -> int:
             print(f"\nPrice moves of 8% or more since the previous price file: {len(big)} (scripts/price_drops.py) - a good day for an 'Every X' video.")
     except Exception:  # noqa: BLE001 - informative only
         pass
-    from services.series import channel_titles, duplicate_of
-    titles = channel_titles()
-    for p in plan:  # a pinned topic that is already on the channel is caught before anything renders
-        dup = p.get("topic") and duplicate_of(p["topic"], titles)
-        if dup:
-            print(f"  ! {p['topic']} repeats a published video: {dup}")
-    if any(p.get("topic") and duplicate_of(p["topic"], titles) for p in plan) and not args.plan:
-        print("Change the repeated topics first.")
+    from services.series import channel_titles
+    pinned = any(p.get("topic") or p.get("script") for p in plan)
+    titles = channel_titles() if pinned else []
+    if pinned and not titles:
+        print("  (the titles of the channel could not be read: repeated topics are not checked now)")
+    repeated = repeated_topics(plan, titles)
+    if repeated:  # caught before anything is narrated
+        print("\nTopics already covered, change them first:", *repeated, sep="\n  ! ")
         return 1
     wrong = script_errors(plan)
     if wrong:
         print("\nScripts to fix first:", *wrong, sep="\n  ! ")
         return 1
+    unsourced, notes = source_errors(plan)
+    if notes:
+        print("\nFigures to check by hand (no page, or one that cannot be read):", *notes, sep="\n  - ")
+    if unsourced:
+        print("\nFigures without a good origin:", *unsourced, sep="\n  ! ")
+        return 1
+    from services import script_preview
+    own = [BASE_DIR / p["script"] for p in plan if p.get("script")]
+    if args.preview and own:
+        print("\nContact sheets (look at every one: cut words, objects over the text, wrong figures):")
+        for sheet in script_preview.make([s for s in own if not script_preview.previewed(s)] or own):
+            print(f"  {sheet}")
     if args.plan:
         return 0
+    unseen = [s.name for s in own if not script_preview.previewed(s)]
+    if unseen:
+        print("\nNot produced: no contact sheet of the current text of", ", ".join(unseen), "\nRun it with --plan --preview and look at the sheets first.")
+        return 1
 
     from scripts.health_check import FAIL, run as health
     from services.notify import notify
@@ -400,7 +462,7 @@ def main() -> int:
         """Uploads one finished video to YouTube, makes its TikTok copy and saves the manifest. Runs in a worker thread while the next video renders."""
         video = res["youtube_video"]
         from services.series import channel_titles, duplicate_of
-        dup = duplicate_of(res["title"], channel_titles())
+        dup = None if p.get("allow_repeat") else duplicate_of(res["title"], channel_titles())
         if dup:  # the same topic is already on the channel: never published twice (the slot is left for a retry)
             print(f"  SKIPPED, same topic as a published video: {res['title']}  ==  {dup}")
             return
