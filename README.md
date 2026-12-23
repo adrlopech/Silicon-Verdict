@@ -85,7 +85,7 @@ Each has its own scenes, prompt rules and validator: [guide/formats.md](guide/fo
 
 Every video gets its own palette, type and camera, and never one of the last three used.
 
-<p align="center"><a href="https://adrlopech.github.io/Silicon-Verdict/#looks"><img src="docs/assets/readme/looks.webp" alt="A ring of opening frames, one for each look of the channel" width="100%"></a></p>
+<p align="center"><a href="https://adrlopech.github.io/Silicon-Verdict/#looks"><img src="docs/assets/readme/looks.webp" alt="A swatch book of fourteen chips: the same Short in each look, with its colours and its typeface" width="100%"></a></p>
 
 ## Quick start
 
