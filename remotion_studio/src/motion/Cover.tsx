@@ -5,10 +5,12 @@ import { HeroArt, HeroKind, heroPair, objectsFor } from './hero';
 import { lookFor } from './looks';
 import { MONO, SANS } from './fonts';
 import { HEIGHT, MotionGraphicProps, WIDTH } from './types';
+import { drawWorld, WorldState } from './worlds';
 
 /**
  * The cover (thumbnail) of a video, designed as a poster and not taken from a frame: it is seen at about 120 px wide, for half a second, next to others.
- * One idea: two short lines that fill the width (the second one, the tension, on a yellow marker block), one huge object that belongs to this topic only, and one figure on a sticker.
+ * The place is the world of the video's look (worlds.ts), caught at its best instant and brighter than in the video; in some of them the object sits IN the place (half under water, behind the skyline).
+ * One idea: two short lines that fill the width (the second one, the tension, on a yellow marker block), one huge object that belongs to this topic only, cut out like a sticker, and one figure on a sticker.
  * Everything important sits between y = 250 and y = 1670: TikTok's profile grid crops a 9:16 cover to 3:4, and the bottom of a Short is covered by the app.
  */
 const anton = loadFont('normal', { weights: ['400'], subsets: ['latin'] });
@@ -39,16 +41,42 @@ const splitHeadline = (text: string, accent?: string): [string, string] => {
   return [w.slice(0, cut).join(' '), w.slice(cut).join(' ')];
 };
 
-const Rays: React.FC<{ color: string; cy: number }> = ({ color, cy }) => (
-  <svg width={WIDTH} height={HEIGHT} style={{ position: 'absolute', inset: 0 }}>
-    <defs><radialGradient id="cvr" gradientUnits="userSpaceOnUse" cx={540} cy={cy} r={1250}><stop offset="0" stopColor={color} stopOpacity={0.5} /><stop offset="1" stopColor={color} stopOpacity={0} /></radialGradient></defs>
-    {Array.from({ length: 18 }).map((_, i) => {
-      const a = (i / 18) * Math.PI * 2 + 0.09;
-      const b = a + Math.PI / 18;
-      return <path key={i} d={`M540 ${cy} L${540 + Math.cos(a) * 1700} ${cy + Math.sin(a) * 1700} L${540 + Math.cos(b) * 1700} ${cy + Math.sin(b) * 1700}Z`} fill="url(#cvr)" />;
-    })}
-  </svg>
-);
+/** The instant of each world that makes the best poster. `zoom` and `dy` frame it round the object (its centre is y = 1150); `gain` is the extra light; `front` is the height from which the place passes in front of the object. */
+interface Pose { t: number; px?: number; py?: number; hit?: number; hx?: number; hy?: number; zoom?: number; dy?: number; front?: number; gain?: number }
+const POSES: Record<string, Pose> = {
+  obsidian: { t: 6, px: 700, py: 1500, gain: 1.7 },
+  ocean: { t: 6, zoom: 1.7, front: 1410, gain: 1.15 },
+  indigo: { t: 6, zoom: 1.5, gain: 1.3 },
+  cobalt: { t: 6, gain: 1.1 },
+  glass: { t: 6, gain: 1.35 },
+  paper: { t: 6 },
+  ice: { t: 6, zoom: 1.2, gain: 1.45 },
+  blueprint: { t: 3.6, zoom: 1.45, gain: 1.45 },
+  neon: { t: 6.35, zoom: 1.12, gain: 1.6 },
+  midnight: { t: 6, zoom: 1.15, front: 1400, gain: 1.5 },
+  steel: { t: 6, gain: 1.6 },
+  electric: { t: 6, px: 540, py: 1130, gain: 1.4 },
+  frost: { t: 6, zoom: 1.3, dy: -235, gain: 1.5 },
+  deepsea: { t: 20.4, zoom: 1.4, gain: 1.35 },
+  studio: { t: 6 },
+};
+
+/** The world, still. With `from` only its lower part is painted, fading in from that height: laid over the object it puts the object into the place. */
+const Place: React.FC<{ look: string; pose: Pose; from?: number }> = ({ look, pose, from }) => {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const { zoom = 1, dy = 0, gain = 1, t, px, py, hit, hx, hy } = pose;
+  useLayoutEffect(() => {
+    const c = ref.current?.getContext('2d');
+    const state: WorldState = { t, px, py, hit, hx, hy, n: 1, quiet: 0.3 };
+    if (c) drawWorld(c, look, WIDTH * zoom, HEIGHT * zoom, state);
+  }, [look, t, px, py, hit, hx, hy, zoom]);
+  const mask = from ? `linear-gradient(180deg, transparent ${from}px, #000 ${from + 40}px)` : undefined;
+  return (
+    <div style={{ position: 'absolute', inset: 0, maskImage: mask, WebkitMaskImage: mask }}>
+      <canvas ref={ref} width={WIDTH * zoom} height={HEIGHT * zoom} style={{ position: 'absolute', left: 0, top: 0, width: WIDTH, height: HEIGHT, filter: gain > 1 ? `brightness(${gain}) saturate(1.12)` : undefined, transform: `translateY(${dy}px) scale(${zoom})`, transformOrigin: '540px 1130px' }} />
+    </div>
+  );
+};
 
 export const Cover: React.FC<MotionGraphicProps> = ({ scenes, title, series, look: lookName, cover }) => {
   const [handle] = useState(() => delayRender('cover font'));
@@ -72,19 +100,29 @@ export const Cover: React.FC<MotionGraphicProps> = ({ scenes, title, series, loo
   const bad = cover ? !!cover.bad : found?.bad ?? false;
   const accent = light ? '#1F5BFF' : look.accent;
   const deep = light ? '#0A3FD1' : look.accent2;
+  const pose = POSES[look.name] ?? POSES.obsidian;
   const cy = 1130;
-  const bg = light ? 'radial-gradient(circle at 50% 58%, #FFFFFF 0%, #DCE8FF 62%, #A9C6FF 100%)' : `radial-gradient(circle at 50% 58%, ${deep} 0%, ${look.background} 78%)`;
   const glow = bad ? RED : accent;
   return (
-    <AbsoluteFill style={{ background: bg, overflow: 'hidden' }}>
-      <Rays color={light ? '#5C93FF' : accent} cy={cy} />
+    <AbsoluteFill style={{ background: look.background, overflow: 'hidden' }}>
+      <Place look={look.name} pose={pose} />
+      <svg width={0} height={0} style={{ position: 'absolute' }}>
+        <filter id="cut" x="-40%" y="-40%" width="180%" height="180%">
+          <feComponentTransfer in="SourceAlpha" result="solid"><feFuncA type="linear" slope={12} /></feComponentTransfer>
+          <feMorphology in="solid" operator="dilate" radius={8} result="fat" />
+          <feFlood floodColor="#FFFFFF" />
+          <feComposite in2="fat" operator="in" />
+          <feComposite in2="solid" operator="out" />
+          <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </svg>
       <div style={{ position: 'absolute', left: 0, top: cy - 640, width: 1080, height: 1280, background: `radial-gradient(ellipse at center, ${glow}${bad ? '99' : '77'} 0%, transparent 62%)` }} />
       {pair ? (
         <>
           {pair.map((name, i) => (
             <div key={name} style={{ position: 'absolute', left: i ? 600 : 480, top: i ? 1372 : 950, transform: `rotate(${i ? 4 : -4}deg)` }}>
-              <HeroArt kind={pairKinds[i] ?? kind} a={accent} b={deep} scale={0.8} light={light} label={name} />
-              <div style={{ position: 'absolute', left: i ? 150 : -420, top: i ? 70 : 20, padding: '0 26px', borderRadius: 16, background: INK, border: `5px solid ${i ? YELLOW : '#FFFFFF'}`, fontFamily: anton.fontFamily, fontSize: 112, lineHeight: 1.25, color: i ? YELLOW : '#FFFFFF', whiteSpace: 'nowrap' }}>{name}</div>
+              <HeroArt cut="cut" kind={pairKinds[i] ?? kind} a={accent} b={deep} scale={0.8} light={light} label={name} />
+              <div style={{ position: 'absolute', left: i ? (name.length > 6 ? 110 : 150) : -420, top: i ? 70 : 20, padding: '0 26px', borderRadius: 16, background: INK, border: `5px solid ${i ? YELLOW : '#FFFFFF'}`, fontFamily: anton.fontFamily, fontSize: name.length > 6 ? 78 : 112, lineHeight: 1.25, color: i ? YELLOW : '#FFFFFF', whiteSpace: 'nowrap' }}>{name}</div>
             </div>
           ))}
           <div style={{ position: 'absolute', left: 800, top: 1070, width: 180, height: 180, borderRadius: 90, background: RED, border: '10px solid #FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: anton.fontFamily, fontSize: 92, color: '#FFFFFF', boxShadow: '0 18px 40px rgba(0,0,0,0.5)' }}>VS</div>
@@ -92,20 +130,21 @@ export const Cover: React.FC<MotionGraphicProps> = ({ scenes, title, series, loo
       ) : cover?.stack?.length ? (
         cover.stack.slice(0, 3).map((name, i, all) => (
           <div key={name} style={{ position: 'absolute', left: 540, top: cy + 20 + (i - (all.length - 1) / 2) * 270, transform: 'rotate(-7deg)' }}>
-            <HeroArt kind={kind} a={accent} b={deep} scale={1.06} light={light} />
+            <HeroArt cut="cut" kind={kind} a={accent} b={deep} scale={1.06} light={light} />
             <div style={{ position: 'absolute', left: -390, top: -72, padding: '0 28px', borderRadius: 18, background: i === all.length - 1 ? YELLOW : '#FFFFFF', border: `7px solid ${INK}`, fontFamily: anton.fontFamily, fontSize: 104, lineHeight: 1.25, color: INK, whiteSpace: 'nowrap' }}>{name}</div>
           </div>
         ))
       ) : (
         <div style={{ position: 'absolute', left: 540, top: cy + 20, transform: 'rotate(-7deg)' }}>
-          <HeroArt kind={kind} a={bad ? RED : accent} b={deep} scale={['tower', 'phone', 'mouse', 'cpu', 'thermo', 'dust', 'fan', 'power', 'receipt', 'hdd'].includes(kind) ? 1.42 : 1.16} light={light} bad={bad} h={cover?.act ? 1 : 0} />
+          <HeroArt cut="cut" kind={kind} a={bad ? RED : accent} b={deep} scale={['tower', 'phone', 'mouse', 'cpu', 'thermo', 'dust', 'fan', 'power', 'receipt', 'hdd'].includes(kind) ? 1.42 : 1.16} light={light} bad={bad} h={cover?.act ? 1 : 0} />
         </div>
       )}
+      {pose.front && !pair && !cover?.stack?.length && <Place look={look.name} pose={pose} from={pose.front} />}
       <div style={{ position: 'absolute', left: 60, right: 60, top: 262, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-        {top && <FitLine text={top} width={BLOCK_W} max={300} color={light ? INK : '#FFFFFF'} ready={ready} shadow={light ? 'none' : '0 10px 0 rgba(0,0,0,0.35), 0 16px 50px rgba(0,0,0,0.6)'} />}
+        {top && <FitLine text={top} width={BLOCK_W} max={pair ? 230 : 300} color={light ? INK : '#FFFFFF'} ready={ready} shadow={light ? 'none' : '0 10px 0 rgba(0,0,0,0.35), 0 16px 50px rgba(0,0,0,0.6)'} />}
         {mark && (
           <div style={{ background: YELLOW, padding: '0 28px', transform: 'rotate(-2.5deg)', boxShadow: '0 16px 0 rgba(0,0,0,0.28), 0 22px 50px rgba(0,0,0,0.4)' }}>
-            <FitLine text={mark} width={BLOCK_W - 76} max={250} color={INK} ready={ready} />
+            <FitLine text={mark} width={BLOCK_W - 76} max={pair ? 190 : 250} color={INK} ready={ready} />
           </div>
         )}
       </div>

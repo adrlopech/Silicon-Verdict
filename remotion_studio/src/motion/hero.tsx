@@ -474,10 +474,10 @@ export const Hero: React.FC<{ kind: HeroKind; scene: MotionScene; avail: number;
   );
 };
 
-/** One object at rest, centred on its own origin, for the covers. */
-export const HeroArt: React.FC<{ kind: HeroKind; a: string; b: string; scale: number; light: boolean; label?: string; bad?: boolean; h?: number }> = ({ kind, a, b, scale, light, label, bad = false, h = 0 }) => {
+/** One object at rest, centred on its own origin, for the covers. `cut` is the id of a filter that cuts it out like a sticker (Cover.tsx). */
+export const HeroArt: React.FC<{ kind: HeroKind; a: string; b: string; scale: number; light: boolean; label?: string; bad?: boolean; h?: number; cut?: string }> = ({ kind, a, b, scale, light, label, bad = false, h = 0, cut }) => {
   const C = DRAW[kind] ?? DRAW.tower;
-  const shadow = `drop-shadow(0 40px 36px rgba(0,0,0,${light ? 0.35 : 0.65})) drop-shadow(0 0 34px ${bad ? 'rgba(255,45,61,0.8)' : `${a}88`})`;
+  const shadow = `${cut ? `url(#${cut}) ` : ''}drop-shadow(0 40px 36px rgba(0,0,0,${light ? 0.35 : 0.65})) drop-shadow(0 0 34px ${bad ? 'rgba(255,45,61,0.8)' : `${a}88`})`;
   return (
     <svg width={900} height={HERO_H} viewBox={`0 0 900 ${HERO_H}`} style={{ position: 'absolute', left: -450, top: -HERO_H / 2, overflow: 'visible', transform: `scale(${scale})`, filter: shadow }}>
       <Defs b={b} />

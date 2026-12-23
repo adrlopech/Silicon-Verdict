@@ -75,7 +75,8 @@ A video that fails stays local (export-only) and is **not** uploaded.
 ## 7. Cover
 
 `render_cover()` (`scripts/render_cover.mjs`, composition `Cover` in `Cover.tsx`) draws a poster, not a frame of the video (since 2026-12-22): two short lines that fill the width, the second on a yellow
-marker; one big object of the topic; one figure on a sticker; the brand and the series below. It is read at about 120 px wide, and everything sits inside TikTok's 3:4 profile crop.
+marker; one big object of the topic, cut out like a sticker; one figure on a sticker; the brand and the series below.
+The place behind is the world of the video's look (`worlds.ts`, since 2026-12-23): `POSES` in `Cover.tsx` holds, per look, the instant, the framing and the extra light, and `front` for the worlds that pass in front of the object (sea, skyline). It is read at about 120 px wide, and everything sits inside TikTok's 3:4 profile crop.
 The script says what goes on it in `cover` (`CoverSpec` in `services/motion_generator.py`):
 
 ```json
