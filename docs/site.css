@@ -527,7 +527,7 @@ a.glogo:focus-visible, a.logo:focus-visible { outline: 2px solid var(--cyan); ou
 .btn .mono { width: 18px; height: 18px; }
 /* four stats */
 /* formats: six featured with a real cover, then a compact list */
-/* looks: the same frame in all fourteen looks */
+/* looks: the same frame in every look */
 /* under the hood band */
 .hood { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 40px 44px; border-radius: 28px; background: linear-gradient(160deg, rgba(var(--ac), .12), rgba(var(--ac2), .06)); border: 1px solid rgba(var(--ac), .25); }
 @media (max-width: 760px) { .hood { flex-direction: column; align-items: flex-start; padding: 28px; } }

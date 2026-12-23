@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- The loop of the looks in README.md: a paint swatch book. Fourteen chips fan out from a rivet, close and are turned one by one; each turn sweeps the ground, the colours and the typeface.
+<!-- The loop of the looks in README.md: a paint swatch book. Fifteen chips fan out from a rivet, close and are turned one by one; each turn sweeps the ground, the colours and the typeface.
      Same Short in every chip (docs/assets/looks); colours and typefaces are those of remotion_studio/src/motion/looks.ts. draw(t) paints the instant t (seconds). Open it in a browser to watch it. -->
 <html lang="en"><meta charset="utf-8"><title>README looks loop</title>
 <link rel="stylesheet" href="../../docs/base.css">
@@ -18,7 +18,7 @@ body { margin: 0; background: #222; }
 .tones { height: 88px; } .tones b { display: block; height: 25px; margin-bottom: 4px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(5,7,12,.12); } .tones b:first-child { border-radius: 10px 10px 4px 4px; }
 </style>
 <div id="s"><div id="grounds"></div>
-  <h1 class="head" id="head"><div><span>One Short</span></div><div><span><i>14 looks</i></span></div></h1>
+  <h1 class="head" id="head"><div><span>One Short</span></div><div><span><i>15 looks</i></span></div></h1>
   <div id="chips"></div>
 </div>
 <script>
@@ -38,16 +38,17 @@ const LOOKS = [
   ['steel', 'Rubik', 1, '#07101C', '#6FB7FF', '#3A5F8F', '#F2F8FF', 'linear-gradient(#3A5F8F 0 0) 0 480px/420px 4px no-repeat, linear-gradient(#3A5F8F 0 0) 420px 480px/4px 120px no-repeat, linear-gradient(#6FB7FF 0 0) 0 525px/300px 4px no-repeat, linear-gradient(#6FB7FF 0 0) 300px 525px/4px 80px no-repeat, linear-gradient(#3A5F8F 0 0) 520px 90px/700px 4px no-repeat, linear-gradient(#3A5F8F 0 0) 520px 0/4px 90px no-repeat', 'Traces of a circuit board'],
   ['ocean', 'Space Grotesk', 0, '#030B1F', '#4DC3FF', '#0A4DFF', '#FFFFFF', 'linear-gradient(115deg, transparent 20%, rgba(10,77,255,.75) 45%, rgba(77,195,255,.25) 62%, transparent 80%)', 'A navy and royal aurora'],
   ['frost', 'Plus Jakarta Sans', 0, '#0A1426', '#BFE3FF', '#5C8DE8', '#F4F9FF', 'conic-gradient(from 150deg at 30% -8%, transparent 6deg, rgba(191,227,255,.2) 14deg 46deg, transparent 54deg)', 'A cold spotlight from above'],
+  ['studio', 'Inter', 1, '#F5F5F2', '#1F5BFF', '#FFD43B', '#0B0B0F', 'linear-gradient(178deg, transparent 47%, #FFD43B 47.5% 92%, transparent 92.5%) 48px 172px/520px 110px no-repeat', 'Black ink, yellow marker'],
 ];
-const $ = (id) => document.getElementById(id), N = LOOKS.length, OPEN = 1.5, CLOSE = .7, STEP = .72, BACK = .95;
-const RUN = OPEN + CLOSE, END = RUN + N * STEP, DUR = Math.ceil((END + BACK) * 15) / 15;  // poster, the book closes, fourteen turns, it opens again
+const $ = (id) => document.getElementById(id), N = LOOKS.length, OPEN = 1.5, CLOSE = .7, STEP = .69, BACK = .95;
+const RUN = OPEN + CLOSE, END = RUN + N * STEP, DUR = Math.ceil((END + BACK) * 15) / 15;  // poster, the book closes, fifteen turns, it opens again
 const cl = (x) => Math.max(0, Math.min(1, x)), k = (t, a, d) => cl((t - a) / d), out = (x) => 1 - (1 - x) ** 4, io = (x) => x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2, mix = (a, b, x) => a + (b - a) * x;
 const back = (x) => 1 + 2 * (x - 1) ** 3 + (x - 1) ** 2;
 $('grounds').innerHTML = LOOKS.map(([n, f, up, bg, ac, a2, tx, pat, what]) => `<div class="ground" style="background:${pat},${bg};color:${tx}"><div class="name" style="font-family:'${f}';font-weight:900;${up ? 'text-transform:uppercase' : ''}">${n[0].toUpperCase() + n.slice(1)}</div><div class="what" style="color:${ac}">${what}</div></div>`).join('');
 $('chips').innerHTML = LOOKS.map(([n, , , bg, ac, a2, tx]) => `<div class="chip"><div class="tones">${[ac, a2, bg].map((c) => `<b style="background:${c}"></b>`).join('')}</div><img src="../../docs/assets/looks/${n}.webp" alt=""></div>`).join('');
 const G = [...$('grounds').children], C = [...$('chips').children], PX = 860, PY = 604;
 G.forEach((g) => { const n = g.firstChild; g.w = () => { const w = n.scrollWidth; if (w > 610) n.style.fontSize = 128 * 610 / w + 'px'; }; });
-const fanAngle = (i) => -42 + i * 7.3;                                    // where chip i rests in the open fan; the last one lies on top
+const fanAngle = (i) => -40 + i * 6.7;                                    // where chip i rests in the open fan; the last one lies on top
 const vis = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
 // what a line through the rivet has already swept: everything on its left, from 100 degrees left to a degrees
 function swept(el, a) {

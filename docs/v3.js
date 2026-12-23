@@ -14,7 +14,8 @@
     ice: ['#E4F1FF', '#7FA6D6', '#050B16', 'mono', 'still'], blueprint: ['#A6DCFF', '#2F6BFF', '#0A2A66', 'blueprint', 'drift'],
     neon: ['#5CF2FF', '#1E6BFF', '#04060F', 'stripes', 'handheld'], midnight: ['#9CC4FF', '#2B5BFF', '#030617', 'bokeh', 'push'],
     steel: ['#6FB7FF', '#3A5F8F', '#07101C', 'circuit', 'drift'], electric: ['#2DA8FF', '#0B3BFF', '#02061E', 'waves', 'orbit'],
-    frost: ['#BFE3FF', '#5C8DE8', '#0A1426', 'spotlight', 'still'], deepsea: ['#35D0FF', '#0A5AA8', '#021426', 'rain', 'push']
+    frost: ['#BFE3FF', '#5C8DE8', '#0A1426', 'spotlight', 'still'], deepsea: ['#35D0FF', '#0A5AA8', '#021426', 'rain', 'push'],
+    studio: ['#1F5BFF', '#FFD43B', '#F5F5F2', 'plain', 'still']
   };
   var lkv = document.querySelector('[data-lkv]');
   if (lkv) {

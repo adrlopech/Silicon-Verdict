@@ -18,7 +18,7 @@ The generator can never choose another accent colour. All text auto-fits: a long
 | `scenes3.tsx` | `split` and `units` |
 | `anim.ts`, `reveal.tsx`, `bigfx.tsx` | The animation arsenal: picker, text reveals, big on-screen elements |
 | `visuals.tsx` | The **stage**: 13 animated visuals behind text scenes |
-| `looks.ts` | The 14 looks |
+| `looks.ts` | The 15 looks |
 | `decor.tsx` | Decoration of the look, callouts and the shock effects |
 | `ambient.tsx` | Effects picked from what the narration names (a plane, lightning, snow...) |
 | `cursor.tsx` | The mouse pointer layer |

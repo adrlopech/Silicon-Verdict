@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="#how-a-short-is-made">How it is made</a> · <a href="#twenty-formats">Formats</a> · <a href="#fourteen-looks">Looks</a> · <a href="#quick-start">Quick start</a> · <a href="#documentation">Documentation</a> · <a href="https://adrlopech.github.io/Silicon-Verdict/terms.html">Terms</a> · <a href="https://adrlopech.github.io/Silicon-Verdict/privacy.html">Privacy</a>
+  <a href="#how-a-short-is-made">How it is made</a> · <a href="#twenty-formats">Formats</a> · <a href="#fifteen-looks">Looks</a> · <a href="#quick-start">Quick start</a> · <a href="#documentation">Documentation</a> · <a href="https://adrlopech.github.io/Silicon-Verdict/terms.html">Terms</a> · <a href="https://adrlopech.github.io/Silicon-Verdict/privacy.html">Privacy</a>
 </p>
 
 ---
@@ -81,11 +81,11 @@ Each has its own scenes, prompt rules and validator: [guide/formats.md](guide/fo
 
 </details>
 
-## Fourteen looks
+## Fifteen looks
 
 Every video gets its own palette, type and camera, and never one of the last three used.
 
-<p align="center"><a href="https://adrlopech.github.io/Silicon-Verdict/#looks"><img src="docs/assets/readme/looks.webp" alt="A swatch book of fourteen chips: the same Short in each look, with its colours and its typeface" width="100%"></a></p>
+<p align="center"><a href="https://adrlopech.github.io/Silicon-Verdict/#looks"><img src="docs/assets/readme/looks.webp" alt="A swatch book of fifteen chips: the same Short in each look, with its colours and its typeface" width="100%"></a></p>
 
 ## Quick start
 

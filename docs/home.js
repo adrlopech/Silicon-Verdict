@@ -103,10 +103,10 @@
   var deck = $('.deck'), cards = $$('.fmt', deck);
 
   /* 7 ring; palettes from remotion_studio/src/motion/looks.ts (accent, second accent, background) */
-  var P = { obsidian: ['#00F0FF', '#007AFF', '#05070C'], ocean: ['#4DC3FF', '#0A4DFF', '#030B1F'], indigo: ['#8FA8FF', '#3B3FF0', '#060921'], cobalt: ['#9BE8FF', '#4C8DFF', '#061552'], glass: ['#7CC8FF', '#4A6BFF', '#040A1C'], paper: ['#0A5CFF', '#00B3FF', '#EAF2FF'], ice: ['#E4F1FF', '#7FA6D6', '#050B16'], blueprint: ['#A6DCFF', '#2F6BFF', '#0A2A66'], neon: ['#5CF2FF', '#1E6BFF', '#04060F'], midnight: ['#9CC4FF', '#2B5BFF', '#030617'], steel: ['#6FB7FF', '#3A5F8F', '#07101C'], electric: ['#2DA8FF', '#0B3BFF', '#02061E'], frost: ['#BFE3FF', '#5C8DE8', '#0A1426'], deepsea: ['#35D0FF', '#0A5AA8', '#021426'] };
+  var P = { obsidian: ['#00F0FF', '#007AFF', '#05070C'], ocean: ['#4DC3FF', '#0A4DFF', '#030B1F'], indigo: ['#8FA8FF', '#3B3FF0', '#060921'], cobalt: ['#9BE8FF', '#4C8DFF', '#061552'], glass: ['#7CC8FF', '#4A6BFF', '#040A1C'], paper: ['#0A5CFF', '#00B3FF', '#EAF2FF'], ice: ['#E4F1FF', '#7FA6D6', '#050B16'], blueprint: ['#A6DCFF', '#2F6BFF', '#0A2A66'], neon: ['#5CF2FF', '#1E6BFF', '#04060F'], midnight: ['#9CC4FF', '#2B5BFF', '#030617'], steel: ['#6FB7FF', '#3A5F8F', '#07101C'], electric: ['#2DA8FF', '#0B3BFF', '#02061E'], frost: ['#BFE3FF', '#5C8DE8', '#0A1426'], deepsea: ['#35D0FF', '#0A5AA8', '#021426'], studio: ['#1F5BFF', '#FFD43B', '#F5F5F2'] };
   var looks = $('.looks'), ring = $('.ring'), lks = $$('.lk'), go = $$('.looks-ctl button'), ctl = $('.looks-ctl'), lookOn = -1, R = 0;
-  go.forEach(function (b, i) { b.addEventListener('click', function () { scrollTo({ top: boxes.looks.top + (boxes.looks.h - vh) * (i / 13 * .94 + .03), behavior: 'smooth' }); }); });
-  if ('IntersectionObserver' in window) { // the fourteen frames are fetched and decoded a little before the ring turns up, so its first turn does not stutter
+  go.forEach(function (b, i) { b.addEventListener('click', function () { scrollTo({ top: boxes.looks.top + (boxes.looks.h - vh) * (i / (lks.length - 1) * .94 + .03), behavior: 'smooth' }); }); });
+  if ('IntersectionObserver' in window) { // the frames are fetched and decoded a little before the ring turns up, so its first turn does not stutter
     var early = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return; early.disconnect();
       lks.reduce(function (q, l) { return q.then(function () { var im = $('img', l); im.loading = 'eager'; return im.decode().catch(function () {}); }); }, Promise.resolve());
@@ -114,11 +114,11 @@
     early.observe(looks);
   }
   function paintLooks(p) {
-    var t = clamp((p - .03) / .94, 0, 1) * 13, n = Math.round(t);
-    ring.style.transform = 'translateZ(' + (-R) + 'px) rotateY(' + (-t * 360 / 14) + 'deg)';
+    var t = clamp((p - .03) / .94, 0, 1) * (lks.length - 1), n = Math.round(t);
+    ring.style.transform = 'translateZ(' + (-R) + 'px) rotateY(' + (-t * 360 / lks.length) + 'deg)';
     if (n === lookOn) return; lookOn = n;
     var id = lks[n].getAttribute('data-look-id'), c = P[id];
-    looks.style.setProperty('--lk-ac', c[0]); looks.style.setProperty('--lk-ac2', c[1]); looks.style.setProperty('--lk-bg', c[2]); looks.classList.toggle('light', id === 'paper');
+    looks.style.setProperty('--lk-ac', c[0]); looks.style.setProperty('--lk-ac2', c[1]); looks.style.setProperty('--lk-bg', c[2]); looks.classList.toggle('light', id === 'paper' || id === 'studio');
     lks.forEach(function (l, i) { l.classList.toggle('on', i === n); });
     go.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === n)); });
     if (ctl.scrollWidth > ctl.clientWidth) ctl.scrollLeft = go[n].offsetLeft - ctl.clientWidth / 2 + go[n].clientWidth / 2;
@@ -128,8 +128,8 @@
     vh = innerHeight; vw = innerWidth;
     if (wide.matches) { railX = Math.max(0, track.scrollWidth + 2 * parseFloat(getComputedStyle($('.rail-view')).paddingLeft) - root.clientWidth); rail.style.setProperty('--rail-h', (vh + railX) + 'px'); }
     else { railX = 0; track.style.transform = ''; }
-    var w = lks[0].offsetWidth; R = w / 2 / Math.tan(Math.PI / 14) * 1.12;
-    lks.forEach(function (l, i) { l.style.transform = 'rotateY(' + (i * 360 / 14) + 'deg) translateZ(' + R + 'px)'; });
+    var w = lks[0].offsetWidth; R = w / 2 / Math.tan(Math.PI / lks.length) * 1.12;
+    lks.forEach(function (l, i) { l.style.transform = 'rotateY(' + (i * 360 / lks.length) + 'deg) translateZ(' + R + 'px)'; });
     [['stage', stage], ['band', band], ['rail', rail], ['deck', deck], ['looks', looks], ['pipe', steps], ['vote', vote]].forEach(function (x) { var r = x[1].getBoundingClientRect(); boxes[x[0]] = { top: r.top + scrollY, h: r.height }; });
     mids = stps.map(function (s) { var r = s.getBoundingClientRect(); return r.top + scrollY + r.height / 2; });
     dirty = true; kick();
