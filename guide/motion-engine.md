@@ -19,6 +19,7 @@ The generator can never choose another accent colour. All text auto-fits: a long
 | `anim.ts`, `reveal.tsx`, `bigfx.tsx` | The animation arsenal: picker, text reveals, big on-screen elements |
 | `visuals.tsx` | The **stage**: 13 animated visuals behind text scenes |
 | `looks.ts` | The 15 looks |
+| `worlds.ts` | The living world behind each look, also used by the website |
 | `decor.tsx` | Decoration of the look, callouts and the shock effects |
 | `ambient.tsx` | Effects picked from what the narration names (a plane, lightning, snow...) |
 | `cursor.tsx` | The mouse pointer layer |
@@ -51,9 +52,28 @@ A scene carries `text`, optional `accentText`, `kicker`, `value`, `items`, `code
 
 ## Looks
 
-Fifteen visual identities, all built on the channel blue (`looks.ts`, chosen by `services/looks.py`): *obsidian*, *ocean*, *indigo*, *cobalt*, *glass*, *paper* (light), *ice* (blue monochrome), *blueprint*, *neon*, *midnight*, *steel*, *electric*, *frost*, *deepsea* and *studio* (Dec 2026: black heavy type on warm white, the accent phrase under a yellow highlighter stroke, `marker` in the look; first choice for fix, decode, myth, simple, eli5, stop, rumor and review).
-A look sets the palette, the background (glow, aurora, gradient mesh, frosted spheres, dot matrix, grid), the particles, the headline typeface, left or centred layout, capitals,
-the camera move (drift, push, orbit, handheld, still), the pool of transitions, the HUD (mono line, story segments, corner brackets, ruler ticks) and the caption style.
+Fifteen visual identities, all built on the channel blue (`looks.ts`, chosen by `services/looks.py`). Each one is a different **place**, a living world drawn by code behind the whole video (`worlds.ts`):
+
+| Look | Its world | Look | Its world |
+|---|---|---|---|
+| *obsidian* | a faceted wall of volcanic glass and a wandering lamp | *midnight* | a city at night, its windows going on and off |
+| *ocean* | open sea under a huge moon | *steel* | trains of gears that really mesh |
+| *indigo* | a planet with rings of blocks | *electric* | a plasma globe |
+| *cobalt* | a halftone print whose dots swell | *frost* | northern lights over a snowed ridge |
+| *glass* | glass marbles over ribbons of light | *deepsea* | jellyfish and a shoal |
+| *paper* (light) | hills of cut paper and a paper plane | *studio* (light) | a Swiss poster that recomposes itself on every cut |
+| *ice* | a snow crystal that keeps growing | *neon* | a tunnel of neon frames |
+| *blueprint* | the plan of a PC tower, turning in 3D | | |
+
+How a world works:
+
+- It is one plain function that paints an instant on a canvas: `drawWorld(ctx, look, width, height, { t, hit, n, px, py, calm, captions, quiet, light })`. No state and no clock, so a frame is always the same frame. It replaced the old CSS backgrounds, the dust particles and the floor grid, and renders faster than they did (48-64 frames per second against 37-45, M2, Dec 2026).
+- Every **scene cut** is a blow (`hit`, seconds since it): a shock wave through the glass, a jump down the tunnel, the city lights going out block by block, a new layout of the poster.
+- **The text comes first.** The strip of the headline (y = 380 to 860) and the subtitles are kept quiet, and `calmOf` (`primitives.tsx`) makes the world step back behind tables, lists, bars and code. Check any change with stills of real scripts, not only with a headline.
+- The website paints the same file live (`docs/worlds.js`, compiled by `scripts/make_look_frames.py`), where the pointer is the lamp and a click is the blow. After touching `worlds.ts` run that script.
+
+*studio* also sets the accent phrase under a yellow highlighter stroke (`marker`); it is the first choice for fix, decode, myth, simple, eli5, stop, rumor and review.
+Besides its world, a look sets the palette, the headline typeface, left or centred layout, capitals, the camera move (drift, push, orbit, handheld, still), the pool of transitions, the HUD (mono line, story segments, corner brackets, ruler ticks) and the caption style.
 `choose_look` uses the format's affinities (`AFFINITY` in `services/looks.py`), after two dark videos always a light one (`LIGHT_LOOKS`: studio, paper) and never two light in a row, never one of the last three looks (kept in `shorts_history.preset` as `remotion_motion:<look>`), and varies the pick by a hash of the topic.
 Force one in a silent preview: `scripts/render_silent_preview.py <script.json> --look cobalt --out DIR`.
 
@@ -91,7 +111,7 @@ They appear behind `STAGE_SCENES` (`bigText`, `textWithAccent`, `card`, `counter
 
 `ambient.tsx` adds effects chosen from what the narration names: a plane crossing the screen, signal waves, lightning, embers, snow, packets, coins, an equalizer, notification banners, a filling battery,
 a clock, a padlock, a magnifier, binary rain. The big fly-bys appear once per video and no effect repeats within three scenes.
-`decor.tsx` puts a design element of the look in the empty lower part of text scenes (a giant outlined scene number, concentric rings or a dimension line).
+`decor.tsx` puts a design element of the look in the empty lower part of text scenes (a giant outlined scene number or a dimension line).
 
 ## Beats inside a video
 
@@ -168,14 +188,12 @@ All 241 banked scripts (`docs/generated_scripts/bank/` and the unused `story_ban
 
 All are picked automatically; nothing needs to be set per video (the checks in `tests/test_motion_validators.py` fail if a look names an option without code behind it).
 
-- **6 looks** (all blue): `neon` (slanted light stripes, capitals), `midnight` (bokeh lights), `steel` (circuit board), `electric` (rolling waves), `frost` (spotlight cone), `deepsea` (falling light streaks). Each has its own typeface (Lexend, Urbanist, Rubik) and format affinities in `services/looks.py`.
-- **6 backgrounds** behind them: `stripes`, `bokeh`, `circuit`, `waves`, `spotlight`, `rain`.
+- **6 looks** (all blue): `neon`, `midnight`, `steel`, `electric`, `frost`, `deepsea`, each with its own typeface and format affinities in `services/looks.py` (their backgrounds became worlds in Dec 2026, see [Looks](#looks)).
 - **6 big effects** (`bigfx.tsx`): `hexes`, `orbitDots`, `equalizer`, `radar`, `comets`, `ripples` (the last two are light enough for stage scenes).
 - **3 camera moves** (backdrop only, never the text): `rollIn`, `slideDiag`, `breathe`.
 - **4 transitions**: `pushDown`, `curtain`, `cornerIris`, `shutter`.
 - **3 text reveals**: `rise`, `focus`, `flip` (they end untransformed, so settled text never shimmers).
 - **3 caption styles**: `karaoke` (colour sweeps through the spoken word), `box` (marker box on the word), `bounce`.
-- **2 decors** for the empty lower part of text scenes: `bars` (equalizer), `arcs` (turning quarter arcs).
 
 A neon-look test video renders in about 78 s (the obsidian benchmark takes 55 s on a quiet machine; the machine was busy), so these add no heavy layer. Check one new look with `scripts/render_cover.mjs <props> <png> "" <frame> <scene>` before changing its numbers.
 

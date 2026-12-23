@@ -9,7 +9,7 @@ import { HEIGHT, MotionScene, SAFE_BOTTOM, SAFE_TOP } from './types';
 /** Scenes whose layout leaves the lower part of the frame empty: the look's decor fills it. */
 const DECOR_SCENES = new Set(['bigText', 'textWithAccent', 'counter', 'list', 'progressBar', 'outro', 'curve']);
 
-/** A design element of the look behind the text of the scene (a giant outlined scene number, concentric rings, a dimension line). It fills the empty lower part of text scenes. */
+/** A design element of the look behind the text of the scene (a giant outlined scene number, a dimension line). It fills the empty lower part of text scenes. */
 export const Decor: React.FC<{ scene: MotionScene; index: number; total: number }> = ({ scene, index, total }) => {
   const frame = useCurrentFrame();
   const look = useLook();
@@ -26,38 +26,6 @@ export const Decor: React.FC<{ scene: MotionScene; index: number; total: number 
       </AbsoluteFill>
     );
   }
-  if (look.decor === 'ring') {
-    return (
-      <AbsoluteFill style={{ pointerEvents: 'none' }}>
-        {[190, 310, 440].map((r, i) => (
-          <div key={r} style={{ position: 'absolute', left: 900 - r, top: HEIGHT - bottom - 240 - r, width: r * 2, height: r * 2, borderRadius: '50%', border: `${3 - i * 0.6}px solid ${i === 0 ? theme.accent : theme.accent2 ?? theme.accent}`, opacity: (0.34 - i * 0.1) * p, transform: `scale(${0.85 + 0.15 * p + Math.sin((frame + i * 30) / 40) * 0.015})` }} />
-        ))}
-      </AbsoluteFill>
-    );
-  }
-  if (look.decor === 'bars') {
-    // an equalizer in the empty lower-right corner
-    return (
-      <AbsoluteFill style={{ pointerEvents: 'none', opacity: p }}>
-        {Array.from({ length: 14 }).map((_, i) => {
-          const h = 40 + (0.5 + 0.5 * Math.sin(frame / 6 + i * 0.8) * Math.cos(frame / 13 + i * 0.5)) * 210;
-          return <div key={i} style={{ position: 'absolute', left: 560 + i * 34, bottom: bottom - 10, width: 20, height: h, borderRadius: 8, background: i % 3 ? theme.accent : theme.accent2 ?? theme.accent, opacity: 0.24 }} />;
-        })}
-      </AbsoluteFill>
-    );
-  }
-  if (look.decor === 'arcs') {
-    // quarter arcs growing out of the lower-left corner, slowly turning
-    return (
-      <AbsoluteFill style={{ pointerEvents: 'none', opacity: p }}>
-        <svg width={1080} height={HEIGHT} style={{ position: 'absolute', left: 0, top: 0 }}>
-          {[170, 290, 410, 530].map((r, i) => (
-            <path key={r} d={`M ${-10} ${HEIGHT - bottom - r} A ${r} ${r} 0 0 1 ${r - 10} ${HEIGHT - bottom}`} fill="none" stroke={i % 2 ? theme.accent2 ?? theme.accent : theme.accent} strokeWidth={5 - i} opacity={0.34 - i * 0.06} strokeDasharray={`${40 + i * 30} ${24}`} strokeDashoffset={-frame * (1 + i * 0.6)} />
-          ))}
-        </svg>
-      </AbsoluteFill>
-    );
-  }
   // dimension: a technical drawing's dimension line with the scene counter
   const y = HEIGHT - bottom - 40;
   const c = light ? 'rgba(10,18,32,0.55)' : 'rgba(255,255,255,0.55)';
@@ -66,7 +34,7 @@ export const Decor: React.FC<{ scene: MotionScene; index: number; total: number 
       <div style={{ position: 'absolute', left: 64, right: 64, top: y, height: 2, background: c }} />
       {[64, 1016].map((x) => <div key={x} style={{ position: 'absolute', left: x - 1, top: y - 16, width: 2, height: 34, background: c }} />)}
       <div style={{ position: 'absolute', left: 0, right: 0, top: y - 40, textAlign: 'center', fontFamily: MONO, fontSize: 26, letterSpacing: 6, color: c }}>
-        <span style={{ background: look.light ? '#EAF2FF' : theme.background, padding: '0 20px' }}>{n} / {String(total).padStart(2, '0')}</span>
+        <span style={{ background: look.light ? '#EAF2FF' : '#082356', padding: '0 20px' }}>{n} / {String(total).padStart(2, '0')}</span>
       </div>
     </AbsoluteFill>
   );

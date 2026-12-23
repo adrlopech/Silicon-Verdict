@@ -1,9 +1,9 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AbsoluteFill, Freeze, Sequence, interpolate, useCurrentFrame } from 'remotion';
-import { Background, Hud, ThemeCtx, clamp } from './primitives';
+import { Background, Hud, ThemeCtx, calmOf, clamp } from './primitives';
 import { ENTER, EXIT, pickTransition } from './transitions';
 import { FilmFinish } from './polish';
-import { Grid, Impact, Particles } from './fx';
+import { Impact } from './fx';
 import { PropField, pickIcons } from './props';
 import { BigText, Card, CodeBlock, Counter, Curve, Flash, Footage, ListScene, Outro, ProgressBar, TextWithAccent } from './scenes';
 import { Tier, Timeline, Verdict, Versus } from './formats';
@@ -158,7 +158,7 @@ const LoopBack: React.FC<{ total: number; children: React.ReactNode }> = ({ tota
   return <AbsoluteFill style={{ transform: `translateY(${(1 - p) * 100}%)`, overflow: 'hidden' }}><Freeze frame={0}>{children}</Freeze></AbsoluteFill>;
 };
 
-export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, theme = defaultTheme, title, series, look: lookName, captions }) => {
+export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, theme = defaultTheme, title, series, look: lookName, captions, bare }) => {
   if (!scenes?.length) throw new Error('MotionGraphic needs at least one scene');
   const frame = useCurrentFrame();
   const look = lookFor(lookName);
@@ -191,7 +191,8 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, theme = de
     scenes.forEach((sc, i) => {
       if (sc.type === 'list' && (sc.items?.length ?? 0) >= 3) saveAt = i;
     });
-    return { objects: objectsFor(scenes, title), starts, total: at, sceneIcons, fxs, visuals, reveals, moves, bigs, segments, rehookAt, saveAt };
+    const objects = objectsFor(scenes, title);
+    return { objects, calms: scenes.map((sc, i) => calmOf(sc.type, !!objects[i])), starts, total: at, sceneIcons, fxs, visuals, reveals, moves, bigs, segments, rehookAt, saveAt };
   }, [scenes, title, lookName, hasCaptions]);
   const { starts, total: start, sceneIcons, fxs, visuals, reveals, moves, bigs, segments, rehookAt } = plan;
   // which scene is current (decides the light/dark variant of the shared background)
@@ -224,24 +225,20 @@ export const MotionGraphic: React.FC<MotionGraphicProps> = ({ scenes, theme = de
     <LookCtx.Provider value={look}>
       <ThemeCtx.Provider value={{ theme: th, light }}>
         <AbsoluteFill style={{ width: WIDTH, height: HEIGHT }} data-cursor-root="1">
-          <Background light={light} background={th.background} accent={th.accent} />
-          {!flash && look.floorGrid && <Grid accent={th.accent} light={light} />}
-          <Particles accent={th.accent} accent2={th.accent2} light={light} style={look.particles} />
+          {!bare && <Background light={light} starts={starts} calms={plan.calms} captions={hasCaptions} />}
           {scenes.map((scene, i) => (
             <Sequence key={i} from={starts[i]} durationInFrames={scene.durationInFrames + (i === scenes.length - 1 ? 0 : OVERLAP)} layout="none">
               {drawScene(i)}
             </Sequence>
           ))}
-          {!flash && <FilmFinish scenes={scenes} starts={starts} current={current} />}
+          {!flash && !bare && <FilmFinish scenes={scenes} starts={starts} current={current} />}
           {!flash && <Captions chunks={chunks} scene={scenes[current]} />}
           {!flash && <CursorLayer scenes={cursorScenes} starts={starts} current={current} accent={th.accent} />}
           {!flash && <Hud index={current} total={scenes.length} label={title} series={series} segments={segments} />}
           {scenes.length > 1 && scenes[0].type !== 'footage' && (
             <LoopBack total={start}>
               <ThemeCtx.Provider value={{ theme: th, light: isLight(scenes[0]) }}>
-                <Background light={isLight(scenes[0])} background={th.background} accent={th.accent} />
-                {look.floorGrid && <Grid accent={th.accent} light={isLight(scenes[0])} />}
-                <Particles accent={th.accent} accent2={th.accent2} light={isLight(scenes[0])} style={look.particles} />
+                <Background light={isLight(scenes[0])} calms={plan.calms} captions={hasCaptions} />
                 {drawScene(0)}
                 <FilmFinish scenes={scenes} starts={starts} current={0} />
                 <Captions chunks={chunks} scene={scenes[0]} />

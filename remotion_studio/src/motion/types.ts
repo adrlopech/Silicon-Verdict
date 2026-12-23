@@ -80,6 +80,7 @@ export interface MotionGraphicProps {
   captions?: CaptionWord[]; // word timing of the narration for the caption strip (set by the pipeline)
   scenes: MotionScene[];
   theme: MotionTheme;
+  bare?: boolean; // only the type and the objects, over nothing: the website paints the living world behind (scripts/make_look_frames.py)
 }
 
 export const FPS = 30;

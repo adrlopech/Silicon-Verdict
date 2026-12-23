@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- The loop of the looks in README.md: a paint swatch book. Fifteen chips fan out from a rivet, close and are turned one by one; each turn sweeps the ground, the colours and the typeface.
-     Same Short in every chip (docs/assets/looks); colours and typefaces are those of remotion_studio/src/motion/looks.ts. draw(t) paints the instant t (seconds). Open it in a browser to watch it. -->
+<!-- The loop of the looks in README.md: a paint swatch book. Fifteen chips fan out from a rivet, close and are turned one by one; each turn sweeps in the living world of that look, its colours and its typeface.
+     Same Short in every chip (docs/assets/looks); worlds are docs/worlds.js, the drawing the videos use; colours and typefaces are those of remotion_studio/src/motion/looks.ts. draw(t) paints the instant t (seconds). Open it in a browser to watch it. -->
 <html lang="en"><meta charset="utf-8"><title>README looks loop</title>
 <link rel="stylesheet" href="../../docs/base.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@900&family=Space+Grotesk:wght@700&family=Sora:wght@800&family=Outfit:wght@800&family=Plus+Jakarta+Sans:wght@800&family=Manrope:wght@800&family=Lexend:wght@800&family=Urbanist:wght@800&family=Rubik:wght@800&display=block">
@@ -9,6 +9,7 @@
 body { margin: 0; background: #222; }
 #s { position: relative; width: 1200px; height: 600px; overflow: hidden; background: var(--ice); font-family: var(--body); }
 .ground { position: absolute; inset: 0; }
+.ground canvas, .shade { position: absolute; inset: 0; width: 100%; height: 100%; }
 .name { position: absolute; left: 60px; top: 158px; font-size: 128px; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
 .what { position: absolute; left: 65px; top: 306px; font: 600 33px/1.3 var(--body); }
 .head { position: absolute; left: 56px; top: 44px; margin: 0; font: 400 132px/140px var(--display); text-transform: uppercase; color: var(--ink); white-space: nowrap; }
@@ -21,33 +22,34 @@ body { margin: 0; background: #222; }
   <h1 class="head" id="head"><div><span>One Short</span></div><div><span><i>15 looks</i></span></div></h1>
   <div id="chips"></div>
 </div>
+<script src="../../docs/worlds.js"></script>
 <script>
-// name, typeface, capitals, background, accent, second accent, text, the pattern of its ground, what it is
+// name, typeface, capitals, background, accent, second accent, text, its world
 const LOOKS = [
-  ['paper', 'Manrope', 0, '#EAF2FF', '#0A5CFF', '#00B3FF', '#0A1220', 'radial-gradient(rgba(10,92,255,.2) 3px, transparent 3.6px) 0 0/34px 34px', 'Blue ink on a pale sheet'],
-  ['cobalt', 'Outfit', 0, '#061552', '#9BE8FF', '#4C8DFF', '#FFFFFF', 'radial-gradient(circle at 12% 10%, #1b45e0, transparent 55%), radial-gradient(circle at 75% 95%, #0f2ec4, transparent 50%)', 'Saturated cobalt gradients'],
-  ['obsidian', 'Inter', 0, '#05070C', '#00F0FF', '#007AFF', '#FFFFFF', 'radial-gradient(ellipse at 35% 108%, rgba(0,200,235,.55), transparent 58%)', 'Black with a cyan glow'],
-  ['blueprint', 'Space Grotesk', 1, '#0A2A66', '#A6DCFF', '#2F6BFF', '#FFFFFF', 'linear-gradient(rgba(166,220,255,.2) 2px, transparent 0) 0 0/50px 50px, linear-gradient(90deg, rgba(166,220,255,.2) 2px, transparent 0) 0 0/50px 50px', 'White lines, technical drawing'],
-  ['indigo', 'Sora', 0, '#060921', '#8FA8FF', '#3B3FF0', '#FFFFFF', 'radial-gradient(ellipse at 20% 100%, rgba(70,65,240,.75), transparent 62%)', 'Periwinkle over indigo'],
-  ['electric', 'Outfit', 0, '#02061E', '#2DA8FF', '#0B3BFF', '#FFFFFF', 'radial-gradient(ellipse 700px 190px at 20% 100%, #0d43ff 99%, transparent), radial-gradient(ellipse 760px 170px at 78% 98%, #0a2fc0 99%, transparent)', 'Rolling waves of light'],
-  ['ice', 'Inter', 0, '#050B16', '#E4F1FF', '#7FA6D6', '#F2F8FF', 'linear-gradient(90deg, #7FA6D6, transparent) 0 90px/520px 3px no-repeat, linear-gradient(270deg, #7FA6D6, transparent) 100% 430px/900px 3px no-repeat, linear-gradient(90deg, #7FA6D6, transparent) 0 510px/760px 3px no-repeat, radial-gradient(ellipse at 30% 110%, #16263f, transparent 60%)', 'Icy white on blue-black'],
-  ['neon', 'Lexend', 1, '#04060F', '#5CF2FF', '#1E6BFF', '#FFFFFF', 'repeating-linear-gradient(118deg, rgba(92,242,255,.3) 0 3px, transparent 3px 54px)', 'Diagonal stripes, like a sign'],
-  ['glass', 'Plus Jakarta Sans', 0, '#040A1C', '#7CC8FF', '#4A6BFF', '#FFFFFF', 'radial-gradient(circle at 14% 92%, rgba(124,200,255,.42) 0 170px, transparent 172px), radial-gradient(circle at 52% 8%, rgba(74,107,255,.42) 0 105px, transparent 107px)', 'Frosted spheres, drifting'],
-  ['deepsea', 'Space Grotesk', 0, '#021426', '#35D0FF', '#0A5AA8', '#FFFFFF', 'repeating-linear-gradient(90deg, rgba(53,208,255,.26) 0 3px, transparent 3px 76px), linear-gradient(#042c4e, transparent)', 'Light falling through water'],
-  ['midnight', 'Urbanist', 0, '#030617', '#9CC4FF', '#2B5BFF', '#FFFFFF', 'radial-gradient(circle at 10% 95%, rgba(43,91,255,.75), transparent 230px), radial-gradient(circle at 58% 4%, rgba(110,150,255,.55), transparent 200px)', 'Lights out of focus'],
-  ['steel', 'Rubik', 1, '#07101C', '#6FB7FF', '#3A5F8F', '#F2F8FF', 'linear-gradient(#3A5F8F 0 0) 0 480px/420px 4px no-repeat, linear-gradient(#3A5F8F 0 0) 420px 480px/4px 120px no-repeat, linear-gradient(#6FB7FF 0 0) 0 525px/300px 4px no-repeat, linear-gradient(#6FB7FF 0 0) 300px 525px/4px 80px no-repeat, linear-gradient(#3A5F8F 0 0) 520px 90px/700px 4px no-repeat, linear-gradient(#3A5F8F 0 0) 520px 0/4px 90px no-repeat', 'Traces of a circuit board'],
-  ['ocean', 'Space Grotesk', 0, '#030B1F', '#4DC3FF', '#0A4DFF', '#FFFFFF', 'linear-gradient(115deg, transparent 20%, rgba(10,77,255,.75) 45%, rgba(77,195,255,.25) 62%, transparent 80%)', 'A navy and royal aurora'],
-  ['frost', 'Plus Jakarta Sans', 0, '#0A1426', '#BFE3FF', '#5C8DE8', '#F4F9FF', 'conic-gradient(from 150deg at 30% -8%, transparent 6deg, rgba(191,227,255,.2) 14deg 46deg, transparent 54deg)', 'A cold spotlight from above'],
-  ['studio', 'Inter', 1, '#F5F5F2', '#1F5BFF', '#FFD43B', '#0B0B0F', 'linear-gradient(178deg, transparent 47%, #FFD43B 47.5% 92%, transparent 92.5%) 48px 172px/520px 110px no-repeat', 'Black ink, yellow marker'],
+  ['paper', 'Manrope', 0, '#EAF2FF', '#0A5CFF', '#00B3FF', '#0A1220', 'Hills of cut paper'],
+  ['cobalt', 'Outfit', 0, '#061552', '#9BE8FF', '#4C8DFF', '#FFFFFF', 'A halftone print, alive'],
+  ['obsidian', 'Inter', 0, '#05070C', '#00F0FF', '#007AFF', '#FFFFFF', 'Volcanic glass'],
+  ['blueprint', 'Space Grotesk', 1, '#0A2A66', '#A6DCFF', '#2F6BFF', '#FFFFFF', 'The plan of a PC tower'],
+  ['indigo', 'Sora', 0, '#060921', '#8FA8FF', '#3B3FF0', '#FFFFFF', 'A planet with rings of blocks'],
+  ['electric', 'Outfit', 0, '#02061E', '#2DA8FF', '#0B3BFF', '#FFFFFF', 'A plasma globe'],
+  ['ice', 'Inter', 0, '#050B16', '#E4F1FF', '#7FA6D6', '#F2F8FF', 'A snow crystal, growing'],
+  ['neon', 'Lexend', 1, '#04060F', '#5CF2FF', '#1E6BFF', '#FFFFFF', 'A tunnel of neon'],
+  ['glass', 'Plus Jakarta Sans', 0, '#040A1C', '#7CC8FF', '#4A6BFF', '#FFFFFF', 'Marbles over ribbons'],
+  ['deepsea', 'Space Grotesk', 0, '#021426', '#35D0FF', '#0A5AA8', '#FFFFFF', 'Jellyfish and a shoal'],
+  ['midnight', 'Urbanist', 0, '#030617', '#9CC4FF', '#2B5BFF', '#FFFFFF', 'A city that never sleeps'],
+  ['steel', 'Rubik', 1, '#07101C', '#6FB7FF', '#3A5F8F', '#F2F8FF', 'Gears that really mesh'],
+  ['ocean', 'Space Grotesk', 0, '#030B1F', '#4DC3FF', '#0A4DFF', '#FFFFFF', 'Open sea, by moonlight'],
+  ['frost', 'Plus Jakarta Sans', 0, '#0A1426', '#BFE3FF', '#5C8DE8', '#F4F9FF', 'Northern lights'],
+  ['studio', 'Inter', 1, '#F5F5F2', '#1F5BFF', '#FFD43B', '#0B0B0F', 'A Swiss poster'],
 ];
 const $ = (id) => document.getElementById(id), N = LOOKS.length, OPEN = 1.5, CLOSE = .7, STEP = .69, BACK = .95;
 const RUN = OPEN + CLOSE, END = RUN + N * STEP, DUR = Math.ceil((END + BACK) * 15) / 15;  // poster, the book closes, fifteen turns, it opens again
 const cl = (x) => Math.max(0, Math.min(1, x)), k = (t, a, d) => cl((t - a) / d), out = (x) => 1 - (1 - x) ** 4, io = (x) => x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2, mix = (a, b, x) => a + (b - a) * x;
 const back = (x) => 1 + 2 * (x - 1) ** 3 + (x - 1) ** 2;
-$('grounds').innerHTML = LOOKS.map(([n, f, up, bg, ac, a2, tx, pat, what]) => `<div class="ground" style="background:${pat},${bg};color:${tx}"><div class="name" style="font-family:'${f}';font-weight:900;${up ? 'text-transform:uppercase' : ''}">${n[0].toUpperCase() + n.slice(1)}</div><div class="what" style="color:${ac}">${what}</div></div>`).join('');
+$('grounds').innerHTML = LOOKS.map(([n, f, up, bg, ac, a2, tx, what]) => `<div class="ground" style="background:${bg};color:${tx}"><canvas width="1200" height="600"></canvas><i class="shade" style="background:linear-gradient(90deg,${bg}${n === 'studio' ? 'FF 46%' : 'D8 22%'},${bg}00 ${n === 'studio' ? 56 : 62}%)"></i><div class="name" style="font-family:'${f}';font-weight:900;${up ? 'text-transform:uppercase' : ''}">${n[0].toUpperCase() + n.slice(1)}</div><div class="what" style="color:${ac}">${what}</div></div>`).join('');
 $('chips').innerHTML = LOOKS.map(([n, , , bg, ac, a2, tx]) => `<div class="chip"><div class="tones">${[ac, a2, bg].map((c) => `<b style="background:${c}"></b>`).join('')}</div><img src="../../docs/assets/looks/${n}.webp" alt=""></div>`).join('');
 const G = [...$('grounds').children], C = [...$('chips').children], PX = 860, PY = 604;
-G.forEach((g) => { const n = g.firstChild; g.w = () => { const w = n.scrollWidth; if (w > 610) n.style.fontSize = 128 * 610 / w + 'px'; }; });
+G.forEach((g) => { const n = g.querySelector('.name'); g.pen = g.querySelector('canvas').getContext('2d'); g.w = () => { const w = n.scrollWidth; if (w > 610) n.style.fontSize = 128 * 610 / w + 'px'; }; });
 const fanAngle = (i) => -40 + i * 6.7;                                    // where chip i rests in the open fan; the last one lies on top
 const vis = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
 // what a line through the rivet has already swept: everything on its left, from 100 degrees left to a degrees
@@ -64,6 +66,7 @@ function draw(t) {
   const line = (j) => mix(-101, 101, io(k(t, RUN - .2 + j * STEP, .46)));
   G.forEach((g, j) => { const next = j + 1 < N ? line(j + 1) : -101; if (again || next >= 100) { vis(g, again && j === N - 1 && t < END + .5); if (again) g.style.clipPath = 'none'; } else swept(g, line(j)); });
   if (again) { const a = mix(-101, 101, io(k(t, END - .02, .5))); const g = G[N - 1], pts = [`${PX}px ${PY}px`]; for (let d = 100; ; d = Math.max(a, d - 20)) { pts.push(`${PX + Math.sin(d * Math.PI / 180) * 1500}px ${PY - Math.cos(d * Math.PI / 180) * 1500}px`); if (d <= a) break; } g.style.clipPath = `polygon(${pts.join(',')})`; vis(g, a < 100); }
+  G.forEach((g, j) => { if (g.style.visibility !== 'hidden') SVWorlds.drawWorld(g.pen, LOOKS[j][0], 1200, 600, { t: 4 + t - (RUN + j * STEP), hit: Math.max(0, t - (RUN + j * STEP) - .1), hx: 2750, hy: 1000, n: 1, quiet: 0 }); });
   C.forEach((c, i) => {
     let a, s, z;
     if (again) { const p = back(k(t, END + .02 + (N - 1 - i) * .018, .6)); a = mix(i === N - 1 ? 0 : 118, fanAngle(i), p); if (i === N - 1) a = mix(0, fanAngle(i), io(k(t, END, .45))); s = mix(.88, .7, io(k(t, END, .5))); z = i; }

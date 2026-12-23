@@ -30,7 +30,7 @@ Remotion, mixes the sound, runs a quality gate and uploads it. Videos last 62-90
 | **Scene** | One screen of the video: a type (`bigText`, `counter`, `versus`...), its text, and the narration read over it |
 | **Format** | A recipe with its own scene types, prompt rules and validator (myth, versus, evolution...). See [Formats](formats.md) |
 | **Kind** | `curiosity` (a tech idea) or `game` (an engineering fact told over real game footage) |
-| **Look** | One of eight visual identities (palette, background, camera, transitions, captions). All are blue |
+| **Look** | One of fifteen visual identities (palette, living world behind the video, typeface, camera, transitions, captions). All are blue |
 | **Stage** | The animated visual behind a text scene (chip, waveform, network...) chosen from what the narration names |
 | **Cursor** | The mouse pointer used as a character: it selects, drags and clicks things only when that means something |
 | **Slot** | One of the 2 publication hours of each posting day in a `genera` batch: 13:00 and 19:00 UTC by default (14:00 and 20:00 in Madrid), then the 2 best-ranked hours once the log has data |

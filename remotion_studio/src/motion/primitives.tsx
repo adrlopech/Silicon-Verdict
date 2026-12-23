@@ -1,9 +1,10 @@
-import React, { createContext, useContext } from 'react';
+import React, { createContext, useContext, useLayoutEffect, useRef } from 'react';
 import { AbsoluteFill, Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { MONO, SANS, SERIF } from './fonts';
 import { LookCtx, useLook, useSceneCtx } from './looks';
 import { RevealWord } from './reveal';
-import { BRAND_BLUE, MotionTheme, SAFE_BOTTOM, SAFE_TOP } from './types';
+import { BRAND_BLUE, HEIGHT, MotionScene, MotionTheme, SAFE_BOTTOM, SAFE_TOP, WIDTH } from './types';
+import { drawWorld } from './worlds';
 
 export const ThemeCtx = createContext<{ theme: MotionTheme; light: boolean }>({ theme: { accent: '#00F0FF', background: '#05070C', text: '#FFF' }, light: false });
 export const useTheme = () => useContext(ThemeCtx);
@@ -16,196 +17,25 @@ export const EASE_OUT = Easing.bezier(0.16, 1, 0.3, 1); // expo-out style: fast 
 export const EASE_IO = Easing.bezier(0.65, 0, 0.35, 1);
 export const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
-/** The shared background of the video; its style comes from the look (glow, aurora, scanlines, stripes, dots, blueprint, mono). Slow and continuous. */
-export const Background: React.FC<{ light: boolean; background: string; accent: string }> = ({ light, background, accent }) => {
+/** How far the world steps back behind a scene: not at all behind a headline with its object, half behind a headline alone (it sits lower) or a big figure, and well back behind
+ *  what fills the frame (tables, lists, bars, code), so the data reads first. */
+export const calmOf = (type: MotionScene['type'], hasObject: boolean): number => (type === 'flash' || type === 'footage' ? 0 : ['bigText', 'textWithAccent', 'card', 'rank', 'counter'].includes(type) ? (hasObject ? (type === 'counter' ? 0.4 : 0) : 0.75) : 1);
+
+/** The background of the whole video: the living world of its look (worlds.ts), painted frame by frame on one canvas. Every scene cut is a blow the world answers to
+ *  (a shock wave through the glass wall, a jump down the neon tunnel, a new layout of the poster). */
+export const Background: React.FC<{ light: boolean; starts?: number[]; calms: number[]; captions: boolean }> = ({ light, starts = [0], calms, captions }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const look = useLook();
-  const { theme } = useTheme();
-  const a2 = theme.accent2 ?? BRAND_BLUE;
-  const drift = Math.sin(frame / 55) * 70;
-  const sweep = interpolate(frame % 120, [0, 120], [-20, 120]);
-  const base = light && !look.light ? '#EAF1F8' : background;
-  const vignette = <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 70% at 50% 50%, transparent 52%, ${light ? 'rgba(40,70,110,0.20)' : 'rgba(0,0,0,0.72)'} 100%)` }} />;
-  if (look.bg === 'aurora') {
-    const blob = (x: number, y: number, r: number, c: string, o: string) => <AbsoluteFill style={{ background: `radial-gradient(circle ${r}px at ${x}% ${y}%, ${c}${o} 0%, transparent 70%)` }} />;
-    return (
-      <AbsoluteFill style={{ background: base }}>
-        {blob(25 + Math.sin(frame / 90) * 18, 30 + Math.cos(frame / 110) * 12, 760, accent, '40')}
-        {blob(78 + Math.cos(frame / 80) * 14, 62 + Math.sin(frame / 100) * 14, 900, a2, '66')}
-        {blob(50 + Math.sin(frame / 130) * 22, 92, 720, a2, '55')}
-        {vignette}
-      </AbsoluteFill>
-    );
-  }
-  if (look.bg === 'mesh') {
-    // a saturated cobalt gradient mesh: big soft blobs of blue drifting over a deep-to-bright diagonal, with a faint film grain
-    const blob = (x: number, y: number, r: number, c: string, o: string) => <AbsoluteFill style={{ background: `radial-gradient(circle ${r}px at ${x}% ${y}%, ${c}${o} 0%, transparent 70%)` }} />;
-    const grain = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>")`;
-    return (
-      <AbsoluteFill style={{ background: `linear-gradient(165deg, #0E3FE0 0%, ${base} 48%, #030A2E 100%)` }}>
-        {blob(20 + Math.sin(frame / 95) * 16, 22 + Math.cos(frame / 120) * 10, 820, '#38A8FF', '66')}
-        {blob(84 + Math.cos(frame / 85) * 10, 48 + Math.sin(frame / 105) * 14, 760, a2, '77')}
-        {blob(46 + Math.sin(frame / 140) * 20, 96, 880, '#1A3BFF', '88')}
-        <AbsoluteFill style={{ background: 'linear-gradient(115deg, transparent 38%, rgba(255,255,255,0.07) 50%, transparent 62%)', transform: `translateX(${Math.sin(frame / 160) * 90}px)` }} />
-        <AbsoluteFill style={{ backgroundImage: grain, opacity: 0.09, mixBlendMode: 'overlay' }} />
-        {vignette}
-      </AbsoluteFill>
-    );
-  }
-  if (look.bg === 'orbs') {
-    // frosted glass spheres drifting over midnight blue
-    const orb = (x: number, y: number, d: number, i: number) => (
-      <div key={i} style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, width: d, height: d, marginLeft: -d / 2, marginTop: -d / 2, borderRadius: '50%', background: `radial-gradient(circle at 32% 28%, ${accent}55 0%, ${a2}33 38%, transparent 72%)`, border: '1.5px solid rgba(255,255,255,0.14)', boxShadow: `inset 0 0 ${d * 0.16}px rgba(255,255,255,0.10), 0 0 ${d * 0.3}px ${a2}33`  }} />
-    );
-    return (
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${base}, #071433)` }}>
-        <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 30% at 50% 0%, ${accent}22 0%, transparent 70%)` }} />
-        {orb(18 + Math.sin(frame / 110) * 8, 24 + Math.cos(frame / 90) * 6, 520, 0)}
-        {orb(86 + Math.cos(frame / 100) * 7, 48 + Math.sin(frame / 120) * 8, 380, 1)}
-        {orb(30 + Math.cos(frame / 95) * 9, 78 + Math.sin(frame / 105) * 6, 640, 2)}
-        {orb(78 + Math.sin(frame / 130) * 6, 92 + Math.cos(frame / 80) * 4, 300, 3)}
-        {vignette}
-      </AbsoluteFill>
-    );
-  }
-  if (look.bg === 'stripes') {
-    // neon sign: slanted light stripes sliding across, a hot band sweeping through them
-    const slide = (frame * 0.9) % 84;
-    const band = ((frame * 5) % 3200) - 700;
-    return (
-      <AbsoluteFill style={{ background: base }}>
-        <AbsoluteFill style={{ backgroundImage: `repeating-linear-gradient(115deg, ${accent}1F 0px, ${accent}1F 3px, transparent 3px, transparent 84px)`, backgroundPosition: `${slide}px 0`, backgroundSize: '100% 100%' }} />
-        <AbsoluteFill style={{ background: `linear-gradient(115deg, transparent ${band / 32 - 10}%, ${a2}40 ${band / 32}%, transparent ${band / 32 + 10}%)` }} />
-        <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 38% at 50% 100%, ${a2}77 0%, transparent 72%)` }} />
-        {vignette}
-      </AbsoluteFill>
-    );
-  }
-  if (look.bg === 'bokeh') {
-    // out-of-focus lights drifting upward at different speeds
-    return (
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${base}, #08143A)` }}>
-        {Array.from({ length: 11 }).map((_, i) => {
-          const d = 150 + random(`bk-d${i}`) * 330;
-          const x = random(`bk-x${i}`) * 110 - 5 + Math.sin(frame / (90 + i * 13) + i) * 4;
-          const y = ((random(`bk-y${i}`) * 140 - frame * (0.015 + random(`bk-s${i}`) * 0.03) * 10 / 10 * 1) % 130 + 130) % 130 - 15;
-          return <div key={i} style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, width: d, height: d, marginLeft: -d / 2, marginTop: -d / 2, borderRadius: '50%', background: `radial-gradient(circle, ${i % 3 ? accent : a2}${i % 2 ? '55' : '33'} 0%, ${a2}22 55%, transparent 72%)` }} />;
-        })}
-        {vignette}
-      </AbsoluteFill>
-    );
-  }
-  if (look.bg === 'circuit') {
-    // a circuit board: a trace grid with pulses running along the lines
-    const cell = 120;
-    const pulse = (i: number) => {
-      const row = Math.floor(random(`cp-r${i}`) * 15) + 1;
-      const x = (((frame * (7 + (i % 4) * 3) + random(`cp-x${i}`) * 1400) % 1500) - 200);
-      const horizontal = i % 2 === 0;
-      return <div key={i} style={{ position: 'absolute', left: horizontal ? x : row * cell - 3, top: horizontal ? row * cell - 3 : x + 300, width: horizontal ? 190 : 6, height: horizontal ? 6 : 190, borderRadius: 4, background: `linear-gradient(${horizontal ? 90 : 180}deg, transparent, ${accent})`, boxShadow: `0 0 18px ${accent}` }} />;
-    };
-    return (
-      <AbsoluteFill style={{ background: `linear-gradient(170deg, ${base}, #0B1B33)` }}>
-        <AbsoluteFill style={{ backgroundImage: `linear-gradient(${accent}1A 2px, transparent 2px), linear-gradient(90deg, ${accent}1A 2px, transparent 2px)`, backgroundSize: `${cell}px ${cell}px` }} />
-        <AbsoluteFill style={{ backgroundImage: `radial-gradient(circle, ${accent}55 5px, transparent 6px)`, backgroundSize: `${cell}px ${cell}px`, backgroundPosition: '-0px -0px' }} />
-        {Array.from({ length: 8 }).map((_, i) => pulse(i))}
-        <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 40% at 50% 100%, ${a2}55 0%, transparent 70%)` }} />
-        {vignette}
-      </AbsoluteFill>
-    );
-  }
-  if (look.bg === 'waves') {
-    // layered sine waves of light rolling across the lower half
-    const wave = (k: number, y: number, amp: number, c: string, o: number) => {
-      let d = `M 0 ${y}`;
-      for (let x = 0; x <= 1080; x += 40) d += ` L ${x} ${y + Math.sin(x / (150 + k * 60) + frame / (22 + k * 9) + k * 2) * amp}`;
-      d += ' L 1080 1920 L 0 1920 Z';
-      return <path key={k} d={d} fill={c} opacity={o} />;
-    };
-    return (
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${base}, #05123F)` }}>
-        <svg width={1080} height={1920} style={{ position: 'absolute', left: 0, top: 0 }}>
-          {wave(0, 1250, 46, a2, 0.34)}
-          {wave(1, 1380, 56, accent, 0.2)}
-          {wave(2, 1500, 40, a2, 0.4)}
-          {wave(3, 1640, 32, accent, 0.18)}
-        </svg>
-        {vignette}
-      </AbsoluteFill>
-    );
-  }
-  if (look.bg === 'spotlight') {
-    // a cold cone of light swinging slowly from above, with dust drifting in it
-    const sway = Math.sin(frame / 80) * 6;
-    return (
-      <AbsoluteFill style={{ background: base }}>
-        <AbsoluteFill style={{ background: `conic-gradient(from ${180 - 20 + sway}deg at 50% -6%, transparent 0deg, ${accent}30 20deg, ${accent}55 20deg, transparent 40deg)`, WebkitMaskImage: 'linear-gradient(180deg, #000 0%, transparent 80%)', maskImage: 'linear-gradient(180deg, #000 0%, transparent 80%)', opacity: 0.8 }} />
-        {Array.from({ length: 16 }).map((_, i) => <div key={i} style={{ position: 'absolute', left: `${22 + random(`sp-x${i}`) * 56 + Math.sin(frame / 60 + i) * 2}%`, top: `${((random(`sp-y${i}`) * 100 + frame * 0.06 * (1 + (i % 3))) % 100)}%`, width: 5, height: 5, borderRadius: '50%', background: accent, opacity: 0.35 }} />)}
-        <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 24% at 50% 100%, ${a2}55 0%, transparent 70%)` }} />
-        {vignette}
-      </AbsoluteFill>
-    );
-  }
-  if (look.bg === 'rain') {
-    // streaks of light falling through dark water
-    return (
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${base}, #03233F)` }}>
-        {Array.from({ length: 26 }).map((_, i) => {
-          const len = 180 + random(`rn-l${i}`) * 420;
-          const sp = 6 + random(`rn-s${i}`) * 14;
-          const y = ((frame * sp + random(`rn-y${i}`) * 2600) % (1920 + len * 2)) - len;
-          return <div key={i} style={{ position: 'absolute', left: 20 + (i / 26) * 1040 + random(`rn-x${i}`) * 26, top: y, width: 3 + random(`rn-w${i}`) * 3, height: len, borderRadius: 3, background: `linear-gradient(180deg, transparent, ${i % 4 ? accent : a2})`, opacity: 0.12 + random(`rn-o${i}`) * 0.3 }} />;
-        })}
-        <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 30% at 50% 100%, ${a2}66 0%, transparent 70%)` }} />
-        {vignette}
-      </AbsoluteFill>
-    );
-  }
-  if (look.bg === 'dots') {
-    const dot = light ? 'rgba(10,18,32,0.14)' : `${accent}33`;
-    return (
-      <AbsoluteFill style={{ background: base }}>
-        <AbsoluteFill style={{ backgroundImage: `radial-gradient(circle, ${dot} 2.4px, transparent 2.6px)`, backgroundSize: '44px 44px', backgroundPosition: `${(frame * 0.35) % 44}px ${(frame * 0.2) % 44}px` }} />
-        <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 40% at 50% 100%, ${a2}${light ? '22' : '44'} 0%, transparent 70%)` }} />
-        {vignette}
-      </AbsoluteFill>
-    );
-  }
-  if (look.bg === 'blueprint') {
-    return (
-      <AbsoluteFill style={{ background: `linear-gradient(160deg, ${base}, #06193F)` }}>
-        <AbsoluteFill style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px)', backgroundSize: '27px 27px' }} />
-        <AbsoluteFill style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.16) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,0.16) 2px, transparent 2px)', backgroundSize: '135px 135px', backgroundPosition: `0 ${(frame * 0.3) % 135}px` }} />
-        <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 40% at 50% 100%, ${a2}66 0%, transparent 70%)` }} />
-        {vignette}
-      </AbsoluteFill>
-    );
-  }
-  if (look.bg === 'plain') {
-    // flat warm white, a barely visible paper grain at the edges: nothing competes with the type
-    return (
-      <AbsoluteFill style={{ background: base }}>
-        <AbsoluteFill style={{ background: 'radial-gradient(ellipse 90% 70% at 50% 45%, transparent 60%, rgba(10,18,32,0.06) 100%)' }} />
-      </AbsoluteFill>
-    );
-  }
-  if (look.bg === 'mono') {
-    return (
-      <AbsoluteFill style={{ background: base }}>
-        <AbsoluteFill style={{ background: `radial-gradient(ellipse 60% 35% at 50% 8%, rgba(255,255,255,0.10) 0%, transparent 70%)` }} />
-        <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 30% at 50% 100%, rgba(143,168,192,0.14) 0%, transparent 70%)` }} />
-        {vignette}
-      </AbsoluteFill>
-    );
-  }
-  return (
-    <AbsoluteFill style={{ background: base }}>
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 42% at ${50 + drift / 14}% 66%, ${a2}${light ? '30' : '66'} 0%, ${a2}${light ? '14' : '30'} 45%, transparent 72%)` }} />
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 30% at 50% 0%, ${a2}${light ? '14' : '26'} 0%, transparent 75%)` }} />
-      {!light && <div style={{ position: 'absolute', top: 1180, left: `${sweep}%`, width: 520, height: 3, background: `linear-gradient(90deg, transparent, ${accent}, transparent)`, opacity: 0.35, filter: 'blur(1.5px)' }} />}
-      {vignette}
-    </AbsoluteFill>
-  );
+  const ref = useRef<HTMLCanvasElement>(null);
+  let n = 0;
+  while (n + 1 < starts.length && frame >= starts[n + 1]) n++;
+  const calm = n ? interpolate(frame - starts[n], [0, 14], [calms[n - 1], calms[n]], clamp) : calms[0];
+  useLayoutEffect(() => {
+    const ctx = ref.current?.getContext('2d', { alpha: false });
+    if (ctx) drawWorld(ctx, look.name, WIDTH, HEIGHT, { t: frame / fps + 4, n, hit: n ? (frame - starts[n]) / fps : 99, light, calm, captions });
+  }, [frame, fps, look.name, light, n, starts, calm, captions]);
+  return <canvas ref={ref} width={WIDTH} height={HEIGHT} style={{ position: 'absolute', left: 0, top: 0 }} />;
 };
 
 /** HUD of the video: label, timecode and a progress indicator, drawn in the look's style (mono line, story segments, corner brackets, ruler ticks). */

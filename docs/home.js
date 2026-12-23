@@ -109,10 +109,49 @@
   if ('IntersectionObserver' in window) { // the frames are fetched and decoded a little before the ring turns up, so its first turn does not stutter
     var early = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return; early.disconnect();
+      var js = document.createElement('script'); js.src = 'worlds.js?v=1'; js.onload = function () { looks.classList.add('living'); wakeWorld(); }; document.head.appendChild(js);
       lks.reduce(function (q, l) { return q.then(function () { var im = $('img', l); im.loading = 'eager'; return im.decode().catch(function () {}); }); }, Promise.resolve());
     }, { rootMargin: '200% 0px' });
     early.observe(looks);
   }
+  /* the living world behind the ring: worlds.js paints any instant of it; here it gets a clock, the pointer and the clicks. It runs only while the section is on screen */
+  var world = $('.world'), pen = world.getContext('2d', { alpha: false }), say = $('.looks-say p'), pause = $('.looks-pause'), W = { on: false, live: false, id: '', old: '', since: 9, t: 6, hit: 99, n: 0, last: 0, q: 1, slow: 0 };
+  var touch = matchMedia('(hover: none)').matches;
+  function fgOf(i) { // the type and the object of a look without its background, fetched only for the looks about to reach the front
+    var l = lks[(i + lks.length) % lks.length]; if (l.querySelector('.fg')) return;
+    var im = new Image(); im.className = 'fg'; im.alt = ''; im.width = 450; im.height = 800; im.decoding = 'async'; im.onload = function () { l.classList.add('ready'); };
+    im.src = 'assets/looks/' + l.getAttribute('data-look-id') + '-fg.webp'; l.insertBefore(im, l.querySelector('span'));
+  }
+  function sizeWorld() { var d = Math.min(devicePixelRatio || 1, 1.5) * W.q, w = world.clientWidth, h = world.clientHeight, k = Math.min(1, 1500 / Math.max(w * d, 1)); world.width = Math.round(w * d * k); world.height = Math.round(h * d * k); }
+  function paintWorld() {
+    var w = world.width, h = world.height, s = { t: W.t, hit: W.hit, n: W.n, hx: W.hx, hy: W.hy, px: W.px, py: W.py, quiet: .3 };
+    if (W.since < .75 && W.old) { // the new world opens from the card
+      SVWorlds.drawWorld(pen, W.old, w, h, s);
+      var e = W.since / .75, cy = h * (W.mid || .5); e = 1 - Math.pow(1 - e, 3);
+      pen.save(); pen.beginPath(); pen.arc(w / 2, cy, e * Math.hypot(w, h) * .62, 0, 7); pen.clip(); SVWorlds.drawWorld(pen, W.id, w, h, s); pen.restore();
+    } else SVWorlds.drawWorld(pen, W.id, w, h, s);
+  }
+  function runWorld(now) {
+    if (!W.on || !window.SVWorlds) { W.live = false; return; }
+    requestAnimationFrame(runWorld);
+    var dt = Math.min(.05, (now - W.last) / 1000 || .016); W.slow = W.slow * .95 + (now - W.last > 26 ? .05 : 0); W.last = now;
+    if (W.slow > .6 && W.q > .5) { W.q *= .75; W.slow = 0; sizeWorld(); } // a slow machine gets fewer pixels, not fewer frames
+    var still = pause.getAttribute('aria-pressed') === 'true';
+    if (!still) W.t += dt;
+    if (still && !W.dirty && W.since > .8 && W.hit > 2) return;
+    W.dirty = false; W.since += dt; W.hit += dt;
+    if (W.tx != null) { W.px += (W.tx - W.px) * .14; W.py += (W.ty - W.py) * .14; }
+    paintWorld();
+  }
+  function wakeWorld() { if (W.on && !W.live && window.SVWorlds) { W.live = true; W.last = performance.now(); sizeWorld(); requestAnimationFrame(runWorld); } }
+  function toWorld(e) { var r = world.getBoundingClientRect(), u = 1920 / r.height; return [(e.clientX - r.left) * u, (e.clientY - r.top) * u]; }
+  var pin = $('.looks-pin');
+  pin.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var q = toWorld(e); W.tx = q[0]; W.ty = q[1]; if (W.px == null) { W.px = q[0]; W.py = q[1]; } W.dirty = true; }, { passive: true });
+  pin.addEventListener('pointerleave', function () { W.tx = W.px = undefined; });
+  pin.addEventListener('click', function (e) { if (e.target.closest('button')) return; var q = toWorld(e); W.hx = q[0]; W.hy = q[1]; W.hit = 0; W.n++; W.dirty = true; if (touch) { W.tx = q[0]; W.ty = q[1]; if (W.px == null) { W.px = q[0]; W.py = q[1]; } } });
+  pause.addEventListener('click', function () { var on = pause.getAttribute('aria-pressed') !== 'true'; pause.setAttribute('aria-pressed', String(on)); pause.textContent = on ? 'Play the motion' : 'Pause the motion'; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { W.on = es[0].isIntersecting; wakeWorld(); }).observe(pin);
+
   function paintLooks(p) {
     var t = clamp((p - .03) / .94, 0, 1) * (lks.length - 1), n = Math.round(t);
     ring.style.transform = 'translateZ(' + (-R) + 'px) rotateY(' + (-t * 360 / lks.length) + 'deg)';
@@ -120,6 +159,8 @@
     var id = lks[n].getAttribute('data-look-id'), c = P[id];
     looks.style.setProperty('--lk-ac', c[0]); looks.style.setProperty('--lk-ac2', c[1]); looks.style.setProperty('--lk-bg', c[2]); looks.classList.toggle('light', id === 'paper' || id === 'studio');
     lks.forEach(function (l, i) { l.classList.toggle('on', i === n); });
+    if (W.id !== id) { W.old = W.id; W.id = id; W.since = 0; W.hit = 99; W.dirty = true; } fgOf(n); fgOf(n + 1); fgOf(n - 1);
+    var tx = lks[n].querySelector('span'); say.innerHTML = '<b>' + tx.querySelector('i').textContent + '</b> ' + (touch ? tx.querySelector('em').textContent.replace('click', 'tap') : tx.querySelector('em').textContent); // text of this very page
     go.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === n)); });
     if (ctl.scrollWidth > ctl.clientWidth) ctl.scrollLeft = go[n].offsetLeft - ctl.clientWidth / 2 + go[n].clientWidth / 2;
   }
@@ -132,6 +173,7 @@
     lks.forEach(function (l, i) { l.style.transform = 'rotateY(' + (i * 360 / lks.length) + 'deg) translateZ(' + R + 'px)'; });
     [['stage', stage], ['band', band], ['rail', rail], ['deck', deck], ['looks', looks], ['pipe', steps], ['vote', vote]].forEach(function (x) { var r = x[1].getBoundingClientRect(); boxes[x[0]] = { top: r.top + scrollY, h: r.height }; });
     mids = stps.map(function (s) { var r = s.getBoundingClientRect(); return r.top + scrollY + r.height / 2; });
+    var rv = $('.ring-view').getBoundingClientRect(), pr = pin.getBoundingClientRect(); if (W.live) sizeWorld(); W.dirty = true; W.mid = pr.height ? (rv.top - pr.top + rv.height / 2) / pr.height : .5;
     dirty = true; kick();
   }
   function remeasure() { if (root.classList.contains('fx') && boxes) requestAnimationFrame(measure); }

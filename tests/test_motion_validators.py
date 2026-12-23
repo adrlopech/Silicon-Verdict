@@ -718,12 +718,13 @@ def test_priced_format_and_new_scene_types():
 
 
 def test_every_visual_option_a_look_asks_for_is_implemented():
-    """A look names a background, caption style, decor and transitions; each must have code behind it, or the video would silently fall back to the default."""
+    """A look has a world (its living background) and names a caption style, decor and transitions; each must have code behind it, or the video would silently fall back to the default."""
     src = LOOKS_TS.read_text(encoding="utf-8")
     motion = LOOKS_TS.parent
     read = lambda name: (motion / name).read_text(encoding="utf-8")  # noqa: E731
-    for bg in set(re.findall(r"bg: '(\w+)'", src)) - {"glow"}:
-        assert f"look.bg === '{bg}'" in read("primitives.tsx"), bg
+    worlds = read("worlds.ts")
+    for look in LOOKS:
+        assert f"\nconst {look}: World = " in worlds and f"\n  {look}: ['#" in worlds, look
     for cap in set(re.findall(r"captions: '(\w+)'", src)) - {"plain", "oneword", "twotone"}:
         assert f"style === '{cap}'" in read("captions.tsx"), cap
     for decor in set(re.findall(r"decor: '(\w+)'", src)) - {"none", "dimension"}:

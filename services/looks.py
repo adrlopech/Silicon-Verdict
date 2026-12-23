@@ -1,6 +1,6 @@
 """Visual looks of the Motion videos: which one a video gets.
 
-A look (remotion_studio/src/motion/looks.ts) is a whole visual identity: palette, background, headline typeface, alignment, HUD, camera, transitions and caption style.
+A look (remotion_studio/src/motion/looks.ts) is a whole visual identity: palette, a living world behind the video (worlds.ts), headline typeface, alignment, HUD, camera, transitions and caption style.
 The audit of Nov 2026 found every video drawn with the same obsidian-and-cyan look, centred, with the same icons: they read as one video. Now each video gets one of fifteen looks,
 chosen by the format's affinities, never one of the last few used, and varied by a hash of the topic. All are blue (cyan, ocean, indigo, cobalt, glass, paper, ice, blueprint, neon, midnight, steel, electric, frost, deepsea).
 """
