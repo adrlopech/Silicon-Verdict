@@ -6,7 +6,7 @@ the week strip (Monday to Sunday, the posting days lit) and one compact card per
   python scripts/update_week_schedule.py --manifest data/batches/retry.json --merge   # adds the videos of a retry manifest to the week already shown
   python scripts/update_week_schedule.py --rebuild                         # rewrites the block from the cards already shown (after a markup change)
 
-Covers are copied as 9:16 JPEGs to docs/assets/week/<video_id>.jpg (local copies: the portal loads nothing from a third party); covers of videos no
+Covers are copied as 9:16 WebP files to docs/assets/week/<video_id>.webp (local copies: the portal loads nothing from a third party); covers of videos no
 longer in the week are deleted. docs/schedule.js turns a card into a YouTube link once its hour has passed (scheduled videos are private until then)
 and counts down to the next one. Run it after `genera` (see .claude/commands/genera.md), then commit and push docs/."""
 import argparse
@@ -55,9 +55,9 @@ def save_cover(src: str, video_id: str) -> str:
     elif w / h < target:
         nh = int(w / target)
         im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
-    im = im.resize((COVER_W * 2, COVER_H * 2), Image.LANCZOS)  # 2x for sharp covers on retina screens
-    out = WEEK_DIR / f"{video_id}.jpg"
-    im.save(out, "JPEG", quality=82, optimize=True, progressive=True)
+    im = im.resize((COVER_W * 8 // 5, COVER_H * 8 // 5), Image.LANCZOS)  # 1.6x, sharp covers on retina screens
+    out = WEEK_DIR / f"{video_id}.webp"
+    im.save(out, "WEBP", quality=82, method=6)
     return f"assets/week/{out.name}"
 
 
@@ -137,8 +137,8 @@ def main() -> int:
                 continue
             e["cover_src"] = save_cover(cover, e["video_id"])
     entries = [e for e in entries if not e.get("skip")]
-    keep = {f"{e['video_id']}.jpg" for e in entries}
-    for f in WEEK_DIR.glob("*.jpg"):
+    keep = {f"{e['video_id']}.webp" for e in entries}
+    for f in WEEK_DIR.glob("*.webp"):
         if f.name not in keep:
             f.unlink()
     page = page[:page.index(START)] + block(entries) + page[page.index(END) + len(END):]

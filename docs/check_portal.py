@@ -14,6 +14,7 @@ for page in sorted(D.glob("*.html")):
         if url.startswith(("http", "mailto:", "data:", "//")):
             continue
         path, _, frag = url.partition("#")
+        path = path.partition("?")[0]  # ?v=2 only refreshes the browser cache
         if path and not (D / path).exists():
             bad.append(f"{page.name}: missing file {url}")
         if frag and not path and frag not in ids:

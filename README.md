@@ -57,12 +57,12 @@ This is a single-owner automation suite for the official channels: no public acc
 
 <table>
   <tr>
-    <td align="center" width="16%"><img src="docs/assets/formats/versus.jpg" alt="Cover of a Spec Duel Short" width="100%"><br><b>Spec Duel</b><br><code>versus</code></td>
-    <td align="center" width="16%"><img src="docs/assets/formats/whatif.jpg" alt="Cover of a What if… Short" width="100%"><br><b>What if…</b><br><code>whatif</code></td>
-    <td align="center" width="16%"><img src="docs/assets/formats/decode.jpg" alt="Cover of a Decoded Short" width="100%"><br><b>Decoded</b><br><code>decode</code></td>
-    <td align="center" width="16%"><img src="docs/assets/formats/tier.jpg" alt="Cover of a Tier list Short" width="100%"><br><b>Tier list</b><br><code>tier</code></td>
-    <td align="center" width="16%"><img src="docs/assets/formats/myth.jpg" alt="Cover of a Myth or fact Short" width="100%"><br><b>Myth or fact</b><br><code>myth</code></td>
-    <td align="center" width="16%"><img src="docs/assets/formats/evolution.jpg" alt="Cover of a Evolution Short" width="100%"><br><b>Evolution</b><br><code>evolution</code></td>
+    <td align="center" width="16%"><img src="docs/assets/formats/versus.webp" alt="Cover of a Spec Duel Short" width="100%"><br><b>Spec Duel</b><br><code>versus</code></td>
+    <td align="center" width="16%"><img src="docs/assets/formats/whatif.webp" alt="Cover of a What if… Short" width="100%"><br><b>What if…</b><br><code>whatif</code></td>
+    <td align="center" width="16%"><img src="docs/assets/formats/decode.webp" alt="Cover of a Decoded Short" width="100%"><br><b>Decoded</b><br><code>decode</code></td>
+    <td align="center" width="16%"><img src="docs/assets/formats/tier.webp" alt="Cover of a Tier list Short" width="100%"><br><b>Tier list</b><br><code>tier</code></td>
+    <td align="center" width="16%"><img src="docs/assets/formats/myth.webp" alt="Cover of a Myth or fact Short" width="100%"><br><b>Myth or fact</b><br><code>myth</code></td>
+    <td align="center" width="16%"><img src="docs/assets/formats/evolution.webp" alt="Cover of a Evolution Short" width="100%"><br><b>Evolution</b><br><code>evolution</code></td>
   </tr>
 </table>
 

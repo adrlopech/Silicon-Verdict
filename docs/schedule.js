@@ -110,7 +110,7 @@
       var set = function (k, v) { var el = units.querySelector('[data-u="' + k + '"]'); if (el && el.textContent !== String(v)) el.textContent = v; };
       set('d', d); set('h', pad(h)); set('m', pad(m)); set('s', pad(s));
     }
-    if (pill) pill.textContent = 'Next Short in ' + (d ? d + 'd ' : '') + (d || h ? h + 'h ' : '') + pad(m) + 'm';
+    if (pill) { var pt = 'Next Short in ' + (d ? d + 'd ' : '') + (d || h ? h + 'h ' : '') + pad(m) + 'm'; if (pill.textContent !== pt) pill.textContent = pt; }
   }
 
   // time zone selector: Local (default, from Intl) / Madrid / New York
@@ -127,6 +127,6 @@
   paintTimes();
   tick();
   // every second, always from the wall clock, so a sleeping tab never leaves the countdown frozen
-  setInterval(tick, 1000);
+  setInterval(function () { if (!document.hidden) tick(); }, 1000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
 })();

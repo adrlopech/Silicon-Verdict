@@ -26,11 +26,9 @@
   var links = [].slice.call(document.querySelectorAll('.pill-links a[href^="#"]'));
   if (!links.length) return;
   var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-  var tick = function () {
-    var cur = -1, vh = window.innerHeight;
-    secs.forEach(function (s, n) { if (!s) return; var r = s.getBoundingClientRect(); if (r.top < vh * .4 && r.bottom > vh * .4) cur = n; });
-    links.forEach(function (a, n) { a.classList.toggle('active', n === cur); });
-  };
-  window.addEventListener('scroll', tick, { passive: true });
-  tick();
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var n = secs.indexOf(e.target); if (n > -1) links[n].classList.toggle('active', e.isIntersecting); });
+  }, { rootMargin: '-40% 0px -59.9% 0px' });
+  secs.forEach(function (s) { if (s) io.observe(s); });
 })();

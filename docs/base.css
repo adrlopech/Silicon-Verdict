@@ -13,7 +13,7 @@
 
 /* navigation */
 header.pill-wrap { position: fixed; inset: 14px 0 auto; z-index: 60; padding: 0 var(--pad); display: flex; justify-content: center; pointer-events: none; }
-header.pill-wrap nav.navpill { pointer-events: auto; width: 100%; max-width: 1312px; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 8px 0 18px; margin: 0; background: var(--ink); color: #fff; border: 0; border-radius: 14px; box-shadow: 0 10px 30px rgba(5, 7, 12, .28); backdrop-filter: none; }
+header.pill-wrap nav.navpill { pointer-events: auto; width: 100%; max-width: 1312px; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 8px 0 18px; margin: 0; background: var(--ink); color: #fff; border: 0; border-radius: 14px; box-shadow: 0 0 0 1px rgba(160, 190, 255, .16), 0 10px 30px rgba(5, 7, 12, .28); backdrop-filter: none; }
 .navpill .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 400 1.32rem/1 var(--display); letter-spacing: .01em; text-transform: uppercase; }
 .navpill .brand img { width: 32px; height: 32px; }
 .navpill .brand b { color: var(--yellow); font: inherit; margin-left: .22em; text-shadow: none; }

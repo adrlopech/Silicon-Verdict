@@ -44,7 +44,7 @@
       if (nameEl) nameEl.textContent = cap(id);
       if (metaEl) metaEl.textContent = p[3] + ' · ' + p[4] + ' camera';
       if (pal) pal.innerHTML = [['Accent', p[0]], ['Second', p[1]], ['Background', p[2]]].map(function (x) { return '<span><i style="background:' + x[1] + '"></i>' + x[0] + ' <b class="lk-hex">' + x[1] + '</b></span>'; }).join(' ');
-      var src = 'assets/looks/' + id + '.jpg', alt = 'The opening frame in the ' + cap(id) + ' look';
+      var src = 'assets/looks/' + id + '.webp', alt = 'The opening frame in the ' + cap(id) + ' look';
       if (RM || !frame) { img.src = src; img.alt = alt; return; }
       // cross-fade: a new layer fades in over the old one, then replaces it
       var next = new Image(); next.width = 360; next.height = 640; next.decoding = 'async'; next.alt = alt; next.className = 'out';

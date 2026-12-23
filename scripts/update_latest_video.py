@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Refreshes the 'Latest video' card of the portal hero (docs/index.html, between the LATEST markers) with the newest PUBLIC video of the YouTube channel:
-its cover (cropped from the thumbnail to 9:16, saved as docs/assets/latest/cover.jpg), title, date and links to YouTube and TikTok.
+its cover (cropped from the thumbnail to 9:16, saved as docs/assets/latest/cover.webp), title, date and links to YouTube and TikTok.
 It also refreshes the 'Latest videos' wall (between the RECENT markers): the next six public videos, their covers saved in docs/assets/recent/ (local copies,
 so the portal never loads anything from a third party and its "no tracking" promise holds).
 
@@ -27,7 +27,7 @@ from PIL import Image  # noqa: E402
 
 
 INDEX = BASE / "docs" / "index.html"
-COVER = BASE / "docs" / "assets" / "latest" / "cover.jpg"
+COVER = BASE / "docs" / "assets" / "latest" / "cover.webp"
 
 
 CHANNEL_ID = "UCm0Xb9KY_Hu12j1CijF2KHQ"
@@ -64,7 +64,7 @@ def save_cover(vid: str, out: Path = COVER, height: int = 0) -> None:
     if height and im.height > height:
         im = im.resize((round(height * 9 / 16), height), Image.LANCZOS)
     out.parent.mkdir(parents=True, exist_ok=True)
-    im.save(out, quality=84, optimize=True, progressive=True)
+    im.save(out, "WEBP", quality=84, method=6)
 
 
 def _clean_title(t: str) -> str:
@@ -99,7 +99,7 @@ def wall(videos: list) -> str:
         series, rest = split_series(full)
         day = _day(v)
         badge = f'<span class="vw-badge">{html.escape(series)}</span>' if series else ""
-        cards.append(f'''<a class="vw-card" href="https://www.youtube.com/shorts/{vid}" target="_blank" rel="noopener" data-vid="{vid}"><span class="vw-cover"><img src="assets/recent/{vid}.jpg" alt="Cover of {html.escape(full)}" width="270" height="480" loading="lazy" decoding="async">{badge}<span class="vw-play">{_mono('ui-play')}</span><span class="vw-tag"><time datetime="{v["snippet"]["publishedAt"][:10]}">{html.escape(day.rsplit(" ", 1)[0])}</time></span></span><span class="vw-meta"><b>{html.escape(rest)}</b></span></a>''')
+        cards.append(f'''<a class="vw-card" href="https://www.youtube.com/shorts/{vid}" target="_blank" rel="noopener" data-vid="{vid}"><span class="vw-cover"><img src="assets/recent/{vid}.webp" alt="Cover of {html.escape(full)}" width="270" height="480" loading="lazy" decoding="async">{badge}<span class="vw-play">{_mono('ui-play')}</span><span class="vw-tag"><time datetime="{v["snippet"]["publishedAt"][:10]}">{html.escape(day.rsplit(" ", 1)[0])}</time></span></span><span class="vw-meta"><b>{html.escape(rest)}</b></span></a>''')
     return "\n          ".join(cards)
 
 
@@ -113,9 +113,9 @@ def update_wall(s: str, videos: list) -> str:
     if f"{m.group(1)}\n          {wall(videos)}\n          {m.group(2)}" == m.group(0):
         return s
     for v in videos:
-        if not (RECENT_DIR / f"{v['id']}.jpg").exists():
-            save_cover(v["id"], RECENT_DIR / f"{v['id']}.jpg", height=960)
-    for f in RECENT_DIR.glob("*.jpg"):
+        if not (RECENT_DIR / f"{v['id']}.webp").exists():
+            save_cover(v["id"], RECENT_DIR / f"{v['id']}.webp", height=720)
+    for f in RECENT_DIR.glob("*.webp"):
         if f.stem not in ids:
             f.unlink()
     return pat.sub(lambda mm: f"{mm.group(1)}\n          {wall(videos)}\n          {mm.group(2)}", s)
@@ -130,7 +130,7 @@ def loop_video() -> str:
     if not srcs:
         return ""
     sources = "".join(f'<source src="assets/hero/{f}" type="{t}">' for f, t in srcs)
-    return f'<video class="lt-loop" autoplay muted loop playsinline preload="metadata" poster="assets/latest/cover.jpg" aria-hidden="true" tabindex="-1">{sources}</video>'
+    return f'<video class="lt-loop" autoplay muted loop playsinline preload="metadata" poster="assets/latest/cover.webp" aria-hidden="true" tabindex="-1">{sources}</video>'
 
 
 def card(v: dict, tiktok_id: str | None, fan: list = ()) -> str:
@@ -147,7 +147,7 @@ def card(v: dict, tiktok_id: str | None, fan: list = ()) -> str:
     return f'''<div class="latest" data-vid="{vid}">
             <div class="lt-bar"><span class="lt-dot" aria-hidden="true"></span><b>Latest video</b> <em><time datetime="{v["snippet"]["publishedAt"][:10]}">{html.escape(day)}</time></em></div>
             <div class="lt-body">
-              <div class="lt-stack">{''.join(f'<img class="lt-fan f{k}" src="assets/recent/{f}.jpg" alt="" width="270" height="480" aria-hidden="true" decoding="async">' for k, f in enumerate(fan[:2], 1))}<a class="lt-cover" href="{yt_url}" target="_blank" rel="noopener" aria-label="Watch {html.escape(title)} on YouTube"><img src="assets/latest/cover.jpg" alt="Cover of {html.escape(title)}" width="404" height="720" fetchpriority="high" decoding="async">{loop_video()}<span class="lt-play">{_mono('ui-play')}</span></a></div>
+              <div class="lt-stack">{''.join(f'<img class="lt-fan f{k}" src="assets/recent/{f}.webp" alt="" width="270" height="480" aria-hidden="true" loading="lazy" decoding="async">' for k, f in enumerate(fan[:2], 1))}<a class="lt-cover" href="{yt_url}" target="_blank" rel="noopener" aria-label="Watch {html.escape(title)} on YouTube"><img src="assets/latest/cover.webp" alt="Cover of {html.escape(title)}" width="404" height="720" loading="lazy" decoding="async">{loop_video()}<span class="lt-play">{_mono('ui-play')}</span></a></div>
               <div class="lt-info">
                 {badge}
                 <h3>{html.escape(rest)}</h3>
