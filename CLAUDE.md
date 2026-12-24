@@ -36,6 +36,7 @@ PYTHONPATH=. .venv/bin/python scripts/genera_batch.py --topics reintento.json --
 .venv/bin/python scripts/upload_existing.py "<video.mp4>" [--privacy private --publish-at 2026-11-17T13:00:00Z]
 .venv/bin/python scripts/report_retention.py
 PYTHONPATH=. .venv/bin/python scripts/comments.py [--post]   # comentarios sin responder + respuesta sugerida (necesita el permiso force-ssl)
+PYTHONPATH=. .venv/bin/python scripts/build_library.py [--add data/batches/latest.json] [--check --check-sources]   # biblioteca de vídeos de la web (data/library.json): respuestas, fuentes y síntomas
 .venv/bin/python scripts/price_drops.py                   # movimientos de precio entre los dos últimos archivos de data/prices/
 PYTHONPATH=. .venv/bin/python scripts/health_check.py [--notify]   # token, voice credits, bank, prices, disk (genera_batch runs it and notifies when it ends)
 .venv/bin/python -m pytest && .venv/bin/ruff check . && (cd remotion_studio && npx tsc --noEmit -p .)

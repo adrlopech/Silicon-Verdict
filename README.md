@@ -165,6 +165,7 @@ game screenshots and trailer clips come from official Steam store pages and are 
 ## Contact & official links
 
 * **Web Portal**: [https://adrlopech.github.io/Silicon-Verdict/](https://adrlopech.github.io/Silicon-Verdict/)
+* **Video library**: [every Short with its answer in writing and its sources](https://adrlopech.github.io/Silicon-Verdict/library.html)
 * **Official TikTok**: [@siliconverdict](https://www.tiktok.com/@siliconverdict)
 * **Official YouTube**: [@SiliconVerdictHQ](https://www.youtube.com/@SiliconVerdictHQ)
 * **Developer & Contact Email**: `imnotchego@gmail.com`

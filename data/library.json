@@ -1,0 +1,3028 @@
+{
+ "videos": [
+  {
+   "id": "nC9xcw6mGKY",
+   "slug": "crowdstrike-update-crash",
+   "title": "The Update That Crashed 8.5 Million PCs",
+   "series": "Tech Fails #1",
+   "date": "2026-12-26",
+   "public": false,
+   "topics": [
+    "history"
+   ],
+   "answer": "A faulty update of the CrowdStrike security tool reached millions of Windows PCs at once on 19 July 2024. It ran deep inside Windows, so one bad read stopped the whole machine. The file was withdrawn in 78 minutes, but many PCs had to be repaired by hand, one at a time.",
+   "sources": [
+    {
+     "claim": "About 8.5 million Windows PCs were affected",
+     "url": "https://en.wikipedia.org/wiki/2024_CrowdStrike-related_IT_outages",
+     "quote": "8.5 million devices were affected by the update"
+    },
+    {
+     "claim": "The bad file was withdrawn in 78 minutes (04:09 to 05:27 UTC)",
+     "url": "https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/",
+     "quote": "reverted on Friday, July 19, 2024 at 05:27 UTC"
+    }
+   ],
+   "said": [
+    "One update crashed 8.5 million PCs, and nobody attacked anyone.",
+    "On July 19, 2024, airports, banks and hospitals woke up to the same blue screen.",
+    "The culprit was a security tool called CrowdStrike, updating itself like any other day.",
+    "CrowdStrike's own report says the code expected 21 values, and only 20 were supplied.",
+    "It ran deep inside Windows, where one bad read stops everything. The twist is the fix.",
+    "The bad file was withdrawn after 78 minutes. By then the damage was done.",
+    "Because many PCs needed a person to boot safe mode and delete one file, one by one.",
+    "It was not the first. McAfee broke PCs in 2010, and Knight Capital sank in 2012.",
+    "One insurer put the loss for the biggest American companies above 5 billion dollars.",
+    "Now those updates go to a few machines first, instead of everyone at once.",
+    "My take: the bug was small. Shipping it to everyone at once was the real mistake.",
+    "Silicon verdict: never ship to everyone at once. Auto updates or manual?"
+   ]
+  },
+  {
+   "id": "495AQeLV6sI",
+   "slug": "pc-building-mistakes",
+   "title": "Top 5 PC Building Mistakes Beginners Make",
+   "series": "",
+   "date": "2026-12-26",
+   "public": false,
+   "topics": [
+    "fixes",
+    "build"
+   ],
+   "answer": "A new PC that refuses to start usually has something forgotten, not something broken. Check the plastic film under the cooler, the processor power cable at the top left of the board, the memory slots, the monitor cable and the metal shield. If the screen stays black, reseat the memory first.",
+   "sources": [],
+   "said": [
+    "A new PC that refuses to start is usually not broken. Something was forgotten.",
+    "Number five of the mistakes beginners make building a PC: no metal shield behind the motherboard.",
+    "Number four: plugging the monitor into the motherboard, so the new graphics card does nothing.",
+    "Number three: two memory sticks side by side. Most boards want the second and fourth slots.",
+    "That can cost you half your memory bandwidth. And the last one is the scariest.",
+    "Number two: the processor power cable, top left. Without it the fans may spin, but nothing boots.",
+    "Number one: the plastic film under the cooler. Leave it on, and the processor overheats in minutes.",
+    "Before you press power, run this list. It takes one minute and can save a whole evening.",
+    "Honestly, I'd check the film twice. It is clear plastic, and it hides very well.",
+    "And if the screen stays black, reseat the memory and check both power cables before returning anything.",
+    "Silicon verdict: peel the film, then build. Film or cable?"
+   ]
+  },
+  {
+   "id": "sHlClWtv1fA",
+   "slug": "how-much-ssd-storage-for-gaming",
+   "title": "How Much SSD Storage Do You Need for Gaming?",
+   "series": "Tier List #14",
+   "date": "2026-12-24",
+   "public": true,
+   "topics": [
+    "storage",
+    "games"
+   ],
+   "answer": "2 TB is the sweet spot for gaming: room for the biggest games, your clips and next year's updates. 1 TB is the sensible minimum if money is tight, and most boards have a second slot for later. Leave about a tenth of the drive empty, because a nearly full SSD often writes more slowly.",
+   "sources": [],
+   "said": [
+    "Too little SSD storage and you keep deleting games. Too much is wasted money.",
+    "250 gigabytes: Windows takes its share, and one giant shooter takes the rest. For gaming, F tier.",
+    "500 gigabytes holds a few big games, so you delete one to play another. D tier.",
+    "8 terabytes is C tier for gaming: you pay for space most people never fill. Stay to the end, one size wins.",
+    "4 terabytes is lovely for a huge library, but buy it only if you never uninstall anything. B tier.",
+    "1 terabyte is the real minimum today: Windows, several big games and a bit of discipline. A tier.",
+    "And the winner, 2 terabytes: room for the giants, your clips and next year's updates. S tier.",
+    "Leave roughly ten percent empty. A nearly full SSD often slows down when it writes.",
+    "My take: start with one terabyte if money is tight. Most boards have a second slot waiting.",
+    "Silicon verdict: two terabytes, and stop deleting games. One terabyte or two?"
+   ]
+  },
+  {
+   "id": "oeulo3kq3Sc",
+   "slug": "1080p-or-1440p-for-gaming",
+   "title": "1080p or 1440p for Gaming: Which Should You Buy?",
+   "series": "Spec Duel #14",
+   "date": "2026-12-24",
+   "public": true,
+   "topics": [
+    "screens",
+    "gpu"
+   ],
+   "answer": "Buy 1440p for a 27 inch screen, and keep 1080p for a 24 inch one or a tight budget. 1440p has 78 percent more pixels to draw, so the same graphics card gives fewer frames. Quality upscaling such as DLSS or FSR hands back much of that cost.",
+   "sources": [],
+   "said": [
+    "The sharper gaming monitor can cost you a quarter of your frames. Buy it anyway?",
+    "At 1080p, every frame is 2.1 million pixels. At 1440p it is 3.7 million, which is 78 percent more work.",
+    "Your graphics card pays for every one of them. But the real twist comes in a moment.",
+    "If 1080p gives you 100 frames, expect very roughly 75 at 1440p with the same card.",
+    "In esports games the gap often shrinks, because the processor is the one holding you back.",
+    "On a 27 inch screen, 1080p shows 82 pixels per inch. 1440p shows 109, and you see it in every letter.",
+    "On a 24 inch screen, 1080p still looks clean, so the extra pixels matter less.",
+    "Now the twist. With quality upscaling, 1440p renders about 1.6 million pixels, fewer than the 2.1 of native 1080p.",
+    "So upscaling hands back much of what the extra pixels took.",
+    "I'd buy 1440p at 27 inches, and keep 1080p for a small screen or a small budget.",
+    "Silicon verdict: 1440p, if the screen is 27 inches. 1080p or 1440p?"
+   ]
+  },
+  {
+   "id": "qUUtNFlxjwA",
+   "slug": "pc-stuttering-with-high-fps",
+   "title": "PC Stuttering With High FPS? Fix It in Windows",
+   "series": "Fix It Now #7",
+   "date": "2026-12-22",
+   "public": true,
+   "topics": [
+    "fixes",
+    "games"
+   ],
+   "answer": "The average hides uneven frames: one slow frame is a hitch you feel, whatever the counter says. Cap the frame rate a little below your monitor's refresh rate, turn on variable refresh rate in Windows graphics settings, and close overlays, launchers and browser video while you play.",
+   "sources": [],
+   "said": [
+    "Your PC shows high FPS, and games still keep stuttering. The average is lying.",
+    "In Windows or anywhere else, a hundred FPS means one frame every 10 milliseconds.",
+    "But one frame that takes fifty milliseconds is a hitch you feel, and the average barely moves.",
+    "So the problem is uneven timing. And the last fix is the one most people miss.",
+    "First, cap your frame rate just below your monitor's refresh rate, in the game or the driver.",
+    "A capped card stops racing ahead, so frames arrive evenly and it usually runs cooler too.",
+    "Second, in Windows 11, open Graphics settings and turn on variable refresh rate if you see it.",
+    "Now the screen waits for each frame instead of showing you pieces of two.",
+    "And the last one: overlays, launchers and browser video that wake up in mid match.",
+    "Honestly, I'd cap first. Losing four frames you never saw is the best trade in gaming.",
+    "Steady at ninety feels better than a hundred and forty with hiccups.",
+    "Silicon verdict: cap your frames. Capped or uncapped?"
+   ]
+  },
+  {
+   "id": "J5_lJCThwaE",
+   "slug": "never-clean-your-pc",
+   "title": "What If You Never Cleaned Your PC?",
+   "series": "",
+   "date": "2026-12-22",
+   "public": true,
+   "topics": [
+    "fixes",
+    "cooling"
+   ],
+   "answer": "It would not die, it would get slower. Dust blocks the fins that carry heat away, the fans spin faster, and the chips lower their own speed to stay safe. Twice a year, unplug the PC, hold the fans still and blow the dust out with short bursts of air.",
+   "sources": [],
+   "said": [
+    "Never clean your PC, and it will not die. It will quietly get slower.",
+    "In the first year, dust settles on the filters and between the thin metal fins.",
+    "Those fins exist to touch air. Covered in dust, they hold on to the heat instead.",
+    "One reviewer cleaned a PC after six months, and its processor ran 11 degrees cooler.",
+    "So the fans spin faster to compensate. And the next part is the one nobody notices.",
+    "When a chip gets too hot, it slows itself down to survive. That is thermal throttling.",
+    "Many desktop processors start holding back at around 95 degrees.",
+    "You would hear it first, then feel weaker air, then see stutter in long gaming sessions.",
+    "The good news: modern parts shut down before they burn. Dust costs speed, not your PC.",
+    "The fix takes ten minutes: unplug it, hold the fans still, and use short bursts of air.",
+    "I'd do it twice a year. Yes, even with the glass panel that makes it look clean.",
+    "Silicon verdict: dust steals speed, not lives. Cleaned this year or never?"
+   ]
+  },
+  {
+   "id": "AQN4-DSC_2E",
+   "slug": "core-ultra-7-265k-vs-ryzen-7-9800x3d",
+   "title": "Intel or AMD for Gaming? Core Ultra 7 265K vs Ryzen 7 9800X3D",
+   "series": "Spec Duel #13",
+   "date": "2026-12-19",
+   "public": true,
+   "topics": [
+    "cpu",
+    "build"
+   ],
+   "answer": "For games, the Ryzen 7 9800X3D: its 96 MB of L3 cache keeps the cores fed. If you also render, compile or stream, the Core Ultra 7 265K has 20 cores, a higher boost clock and a lower launch price, so it is the better value.",
+   "sources": [
+    {
+     "claim": "Core Ultra 7 265K: 5.5 GHz boost, 30 MB of L3, 394 dollars at launch",
+     "url": "https://en.wikipedia.org/wiki/Arrow_Lake_(microprocessor)",
+     "quote": "30 MB 125 W 250 W Oct 24, 2024 $394"
+    },
+    {
+     "claim": "Ryzen 7 9800X3D: 5.2 GHz boost, 479 dollars at launch",
+     "url": "https://en.wikipedia.org/wiki/Zen_5",
+     "quote": "5.2 November 7, 2024 US $479"
+    }
+   ],
+   "said": [
+    "One of these chips has more than twice the cores, and still loses in games.",
+    "Four rounds of real specs, and the last round decides most builds.",
+    "Round one, cores. The Core Ultra 7 has 20, the Ryzen 7 has 8.",
+    "More cores win in rendering, compiling and streaming while you play.",
+    "Round two, cache. The Ryzen carries 96 megabytes of L3, the Intel 30.",
+    "Games reuse the same data constantly, so a huge cache keeps the cores fed.",
+    "Round three, boost clock. The Intel reaches 5.5 gigahertz, the Ryzen 5.2.",
+    "And the last round, price. At launch, 394 dollars for the Intel, 479 for the Ryzen.",
+    "So Intel wins cores, clock and price, while AMD wins the cache that games love.",
+    "In reviews, that cache made the Ryzen the faster gaming chip of the two.",
+    "If you also render or stream, the Intel's extra cores give better value.",
+    "Follow for more tech. Intel or AMD?"
+   ]
+  },
+  {
+   "id": "-FJvwyH-uVo",
+   "slug": "used-graphics-card-checks",
+   "title": "Top 5 Checks Before You Buy a Used Graphics Card",
+   "series": "",
+   "date": "2026-12-19",
+   "public": true,
+   "topics": [
+    "gpu",
+    "build"
+   ],
+   "answer": "Test it in person before you pay. Confirm in GPU-Z that the card is really the model in the listing, run a stress test for at least 15 minutes while you watch for colored dots and heat, inspect the power connector, listen to the fans, and ask for the receipt.",
+   "sources": [],
+   "said": [
+    "A cheap used graphics card can be a steal, or a dead card in disguise.",
+    "Five checks before you pay, and the last one is the one most people skip.",
+    "Number five: ask for the receipt, because some warranties move to the new owner.",
+    "Number four: spin the fans. Rattling or grinding means worn bearings.",
+    "Number three: check the power connector and the board for burns or bent parts.",
+    "Number two: run a stress test for at least 15 minutes and watch the temperature.",
+    "On most cards, the core should stay under about 85 degrees under full load.",
+    "Also watch for flickering dots or colored lines. They often point to failing memory.",
+    "Number one: confirm the card is really the model in the listing.",
+    "Open GPU-Z on the seller's PC and compare the name, memory and shader count.",
+    "Relabeled older cards are a known scam, and the box will not tell you.",
+    "So test it in person, then pay. Never the other way around.",
+    "Follow for more tech. New or used?"
+   ]
+  },
+  {
+   "id": "du0bCA55Pt8",
+   "slug": "how-much-ram-do-you-need",
+   "title": "How Much RAM Do You Need in 2026? Every Size Ranked",
+   "series": "Tier List #13",
+   "date": "2026-12-17",
+   "public": true,
+   "topics": [
+    "ram",
+    "build"
+   ],
+   "answer": "32 GB: every game, plus everything running beside it. 16 GB still plays most games but fills up with a browser and Discord open, and 64 GB pays off for video editing. Whatever size you choose, buy two matching sticks so they run in dual channel.",
+   "sources": [],
+   "said": [
+    "Buy too little RAM and your games stutter. Buy too much and you waste money.",
+    "Seven sizes ranked for 2026, and the sweet spot is the last one placed.",
+    "4 gigabytes cannot even run Windows comfortably anymore. F tier.",
+    "8 gigabytes runs older games, but new ones stutter and stream textures. D tier.",
+    "128 gigabytes is wasted money for gaming. Only huge simulations use it. C tier.",
+    "16 gigabytes still plays most games, but with Discord and a browser open it fills up. B tier.",
+    "64 gigabytes is great for video editing and streaming while you play. A tier.",
+    "48 gigabytes, sold as two 24 gigabyte sticks, gives room to grow. Also A tier.",
+    "And the winner, 32 gigabytes: every game, plus everything running beside it. S tier.",
+    "Whatever size you choose, buy it as two matching sticks for dual channel.",
+    "Follow for more tech. 32 or 64 gigabytes?"
+   ]
+  },
+  {
+   "id": "37jArGV0fsg",
+   "slug": "new-gpu-same-fps",
+   "title": "New GPU, Same FPS? Check These 5 Things (Fix)",
+   "series": "Fix It Now #6",
+   "date": "2026-12-17",
+   "public": true,
+   "topics": [
+    "fixes",
+    "gpu"
+   ],
+   "answer": "Plug the monitor into the graphics card, not into the motherboard. Then choose the highest refresh rate in advanced display settings, remove the old drivers and install new ones, use the top long slot, and push every power connector until it clicks.",
+   "sources": [],
+   "said": [
+    "New graphics card, same FPS? Your monitor is probably in the wrong port.",
+    "There are five checks, and the last one catches even experienced builders.",
+    "Plug the monitor into the graphics card ports, not the motherboard ones above them.",
+    "The motherboard ports use the processor's own graphics, so your new card sits idle.",
+    "Then open advanced display settings and pick the highest refresh rate listed.",
+    "Many high refresh monitors still run at 60 hertz until you change this.",
+    "Next, remove the old drivers with DDU, then install the newest driver for your card.",
+    "Fourth, the card belongs in the top long slot, closest to the processor.",
+    "That slot usually gives the card all 16 lanes, while lower slots can drop to 4.",
+    "And the last check is the one people skip.",
+    "Every power connector must click fully in, ideally with separate cables from the supply.",
+    "Run your game again, and the new card should finally show what it can do.",
+    "Follow for more tech. Cable or drivers?"
+   ]
+  },
+  {
+   "id": "hrZNpANiR4U",
+   "slug": "graphics-card-myths-that-cost-money",
+   "title": "4 Graphics Card Myths That Cost You Money",
+   "series": "Myth or Fact #10",
+   "date": "2026-12-15",
+   "public": true,
+   "topics": [
+    "gpu",
+    "build"
+   ],
+   "answer": "Clock speed alone tells you little, because each architecture does different work per clock. Extra VRAM prevents stutter but adds no raw speed. Driver updates can really help, and at 4K a faster processor changes little. Look at tests of your own games at your own resolution.",
+   "sources": [],
+   "said": [
+    "Graphics card advice can cost you money. Let us check four popular claims.",
+    "Partly true. Extra VRAM prevents stutter in heavy games, but it does not raise raw speed.",
+    "It stores textures and data, so too little forces slow swapping with system memory. Stay for it.",
+    "Myth. Different architectures do different work per clock, so megahertz alone tells you little.",
+    "Independent benchmarks of the games you play tell you far more than a spec sheet.",
+    "Fact. Driver updates often optimize new games and can improve speed or fix bugs.",
+    "Updating takes minutes and can fix crashes, so check before a big release.",
+    "Myth. At 4K the graphics card does most of the work, so a faster CPU changes little.",
+    "As resolution rises, the graphics card becomes the bottleneck more and more.",
+    "Before you buy, look at tests of your own games at your own resolution.",
+    "Follow for more tech. Buy or wait?"
+   ]
+  },
+  {
+   "id": "VOUgcZtjIQ4",
+   "slug": "cheapest-ways-to-get-more-fps",
+   "title": "Top 5 Cheapest Ways to Get More FPS",
+   "series": "",
+   "date": "2026-12-15",
+   "public": true,
+   "topics": [
+    "fixes",
+    "games"
+   ],
+   "answer": "Start with the two free ones: turn on upscaling (DLSS, FSR or XeSS) in the game, and enable XMP or EXPO in the BIOS so your memory runs at its rated speed. After that come a second matching memory stick, a clean PC with fresh thermal paste, and only then new parts.",
+   "sources": [],
+   "said": [
+    "The biggest FPS boost for your PC might cost you nothing at all.",
+    "Five upgrades ranked by FPS per dollar, and number one is the one most people skip.",
+    "Number five: clean the dust and replace old thermal paste, so the chip stops throttling.",
+    "Number four: a faster processor, but only if your graphics card is waiting on it.",
+    "A new graphics card is the biggest jump of all, and also the most expensive one.",
+    "Number three: a second RAM stick, because two sticks run in dual channel.",
+    "With 2 matching sticks, the processor reads memory over two channels instead of one.",
+    "Number two is free: turn on XMP or EXPO in the BIOS.",
+    "Without it, DDR5 often runs at 4800 instead of the speed printed on the box.",
+    "Open the BIOS, find the memory settings, and enable the profile your kit lists.",
+    "Number one: upscaling. Turn on DLSS, FSR or XeSS in the game's graphics settings.",
+    "Quality mode renders each axis at about 67 percent, then rebuilds a sharp full image.",
+    "So try the two free fixes before you spend money on new parts.",
+    "Follow for more tech. Upscaling or RAM?"
+   ]
+  },
+  {
+   "id": "QVL1KZYJ9o0",
+   "slug": "history-of-web-browsers",
+   "title": "30 Years of Web Browsers in 60 Seconds",
+   "series": "Evolution #15",
+   "date": "2026-12-15",
+   "public": true,
+   "topics": [
+    "history",
+    "internet"
+   ],
+   "answer": "Browsers went from showing simple pages to running whole applications. Mosaic made the web visual, Internet Explorer took over, Firefox gave people a choice, and Chrome won on speed. Today each tab runs in its own protected box, so one bad page cannot easily reach the rest of your computer.",
+   "sources": [
+    {
+     "claim": "Chrome is the most used browser in the world",
+     "url": "https://en.wikipedia.org/wiki/Web_browser",
+     "quote": "the most used browsers worldwide are Google Chrome"
+    }
+   ],
+   "said": [
+    "The browser went from a simple page viewer to a full application platform.",
+    "Mosaic made the web visual, and Internet Explorer arrived two years later.",
+    "Firefox 1.0 reached around 100 million downloads in its first year, a sign people wanted choice.",
+    "Rivals pushed speed, security, and open standards forward for everyone. Stay for it.",
+    "Firefox challenged the old giant, and then Chrome arrived, built for speed and safety.",
+    "Chrome now accounts for roughly 65 percent of web browsing worldwide.",
+    "Web pages grew far more complex, and browsers had to become much faster engines.",
+    "A browser today is closer to an operating system than a simple viewer.",
+    "Each tab runs in a protected box, so one bad page cannot easily take over your computer.",
+    "So the browser quietly became the most important program on most computers.",
+    "Follow for more tech. Chrome or Firefox?"
+   ]
+  },
+  {
+   "id": "6l14p9V749g",
+   "slug": "pc-with-1-tb-of-ram",
+   "title": "What If Your PC Had 1 TB of RAM?",
+   "series": "",
+   "date": "2026-12-15",
+   "public": true,
+   "topics": [
+    "ram"
+   ],
+   "answer": "Games and browsers would feel about the same, because extra memory does nothing once your software has enough. Only very large workloads would gain, by never having to swap to disk. Spend on a faster processor or drive first, and buy memory that fits your work.",
+   "sources": [],
+   "said": [
+    "What if your desktop PC had a full terabyte of memory?",
+    "Most computers today have 8 to 32 gigabytes of RAM, so this would be a huge jump.",
+    "Your system could keep apps, files, and caches in memory almost permanently. It gets worse, so stay.",
+    "Heavy workloads that juggle large data would suddenly run without swapping to disk.",
+    "A game or a browser would not use that memory, so it would feel about the same.",
+    "At current prices, a terabyte of fast memory would cost about 3000 dollars or more.",
+    "Past the amount your software uses, extra RAM adds almost nothing.",
+    "And it would still forget everything the moment you turned the power off.",
+    "Most people are best served by enough RAM that they never run out.",
+    "So spend on a faster processor or drive first, and buy RAM that fits your work.",
+    "Follow for more tech. Buy more RAM or a faster CPU?"
+   ]
+  },
+  {
+   "id": "nfptPGS21rI",
+   "slug": "video-cables-ranked",
+   "title": "Every Video Cable Ranked by Bandwidth",
+   "series": "Tier List #12",
+   "date": "2026-12-12",
+   "public": true,
+   "topics": [
+    "screens"
+   ],
+   "answer": "DisplayPort 2.1 carries the most, up to 80 Gbit/s, followed by HDMI 2.1 with 48. HDMI 2.0 stops at 4K and 60 Hz, and HDMI 1.4 at 4K and 30 Hz. The cable only helps if the graphics card and the monitor both support that version.",
+   "sources": [
+    {
+     "claim": "DisplayPort 2.1 reaches 80 Gbit/s",
+     "url": "https://en.wikipedia.org/wiki/DisplayPort",
+     "quote": "UHBR20 (80 Gbit/s)"
+    },
+    {
+     "claim": "HDMI 2.1 reaches 48 Gbit/s and HDMI 2.0 reaches 18",
+     "url": "https://en.wikipedia.org/wiki/HDMI",
+     "quote": "HDMI 2.0 increases the maximum bandwidth to 18.0 Gbit/s"
+    }
+   ],
+   "said": [
+    "The wrong cable can lock your expensive monitor at half its refresh rate.",
+    "Seven video connectors, ranked by bandwidth, and the last one placed is the winner.",
+    "First, DVI dual link, at roughly 8 gigabits per second and no audio at all. F tier.",
+    "HDMI 1.4 manages about 10 gigabits per second, so 4K runs at just 30 hertz. D tier.",
+    "HDMI 2.0 carries 18 gigabits per second, so 4K stops at 60 hertz. C tier.",
+    "DisplayPort 1.4 tops out around 32 gigabits per second. Still solid, B tier.",
+    "Thunderbolt 4 moves 40 gigabits per second and can drive two 4K screens. A tier.",
+    "HDMI 2.1 carries 48 gigabits per second, enough for 4K at 120 hertz. Also A tier.",
+    "And the winner, DisplayPort 2.1, with up to 80 gigabits per second. S tier.",
+    "So check which port your monitor and graphics card both support, and buy that cable.",
+    "Follow for more tech. HDMI or DisplayPort?"
+   ]
+  },
+  {
+   "id": "6bx1Z4fFepI",
+   "slug": "phone-dies-in-the-cold",
+   "title": "Why Your Phone Dies Faster in the Cold",
+   "series": "Everyday Tech #6",
+   "date": "2026-12-12",
+   "public": true,
+   "topics": [
+    "phones",
+    "fixes"
+   ],
+   "answer": "The battery is not broken. In the cold its ions move more slowly, the voltage dips, and the phone shuts down as if it were empty. Warm it up and the charge comes back. Keep it in an inside pocket, and let it warm before you charge it.",
+   "sources": [
+    {
+     "claim": "iPhones are made for use between 0 and 35 °C",
+     "url": "https://support.apple.com/en-us/118431",
+     "quote": "the ambient temperature is between 0º and 35º C"
+    }
+   ],
+   "said": [
+    "Your phone can drop from thirty percent to dead in the cold, without any warning.",
+    "The battery is not broken. The catch is a chemistry problem, and it fixes itself.",
+    "Inside, tiny lithium ions travel between two layers to deliver power.",
+    "In the cold, those ions move more slowly, so the battery struggles to deliver current.",
+    "Most phones are rated to work down to 32 degrees Fahrenheit, which is zero Celsius.",
+    "The voltage dips, the phone thinks the battery is empty, and it shuts down to protect itself.",
+    "But the energy is still there. Warm the phone up, and the percentage comes back.",
+    "Keep it in an inside pocket, close heavy apps, and charge it only once it is warm.",
+    "Charging a frozen battery can damage it for good, so let it warm first.",
+    "In short, your body heat is the best battery case you own.",
+    "Follow for more tech. Inside pocket or warm gloves?"
+   ]
+  },
+  {
+   "id": "_sEmt8VKc0s",
+   "slug": "tech-quiz-usb-wifi-bug",
+   "title": "Tech Quiz: Only 1 in 10 Gets All Three",
+   "series": "",
+   "date": "2026-12-10",
+   "public": true,
+   "topics": [
+    "history"
+   ],
+   "answer": "USB stands for Universal Serial Bus. Wi-Fi does not officially stand for anything: it was invented as a brand name. And the first recorded computer bug really was an insect, a moth found in 1947 inside the Harvard Mark II.",
+   "sources": [
+    {
+     "claim": "The moth in the Harvard Mark II was the first recorded bug",
+     "url": "https://en.wikipedia.org/wiki/Harvard_Mark_II",
+     "quote": "first recorded instance of an actual bug (a moth)"
+    },
+    {
+     "claim": "A brand consultancy invented the name Wi-Fi",
+     "url": "https://en.wikipedia.org/wiki/Wi-Fi",
+     "quote": "was coined by the brand-consulting firm Interbrand"
+    }
+   ],
+   "said": [
+    "Three tech names you use every day, and almost nobody knows all three.",
+    "Answer before the reveal, and stay for the last one, because it is a real insect.",
+    "Question one. USB stands for Universal Serial Bus, Ultra Speed Bridge, or Unified System Board?",
+    "It is Universal Serial Bus, because one port replaced many older kinds of plug.",
+    "Question two. Wi-Fi stands for: A, Wireless Fidelity, B, Wide Field, or C, nothing at all?",
+    "Surprise: Wi-Fi means nothing. It was invented as a catchy brand name.",
+    "Last question. The famous first computer bug was a typo, a moth, or a virus?",
+    "In 1947, engineers found a real moth stuck inside the Harvard Mark II computer.",
+    "So the answers were Universal Serial Bus, nothing at all, and a moth.",
+    "Now share it with the friend who thinks they know tech.",
+    "Follow for more tech. Harder question: USB or Wi-Fi?"
+   ]
+  },
+  {
+   "id": "8INxhHHE37Y",
+   "slug": "first-iphone-in-numbers",
+   "title": "The First iPhone in 5 Numbers",
+   "series": "By the Numbers #1",
+   "date": "2026-12-10",
+   "public": true,
+   "topics": [
+    "history",
+    "phones"
+   ],
+   "answer": "The first iPhone had a 3.5 inch screen of 320 by 480 pixels, 128 MB of memory, a 412 MHz processor and a 2 megapixel camera that could not record video. It cost 499 dollars for the smallest model, and the App Store arrived a year later.",
+   "sources": [
+    {
+     "claim": "412 MHz processor, 320 by 480 pixels, 499 dollars at launch",
+     "url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+     "quote": "at the price of $499 for the 4 GB model"
+    }
+   ],
+   "said": [
+    "The phone that changed everything would lose to almost any phone sold today.",
+    "Five numbers tell its story, and the last one made people gasp in 2007.",
+    "Its 3.5 inch screen was just 320 pixels wide and 480 tall.",
+    "That sounds tiny now, but next to keyboard phones it looked enormous.",
+    "Inside, it had only 128 megabytes of RAM to run the whole phone.",
+    "And there was no App Store at launch. That only arrived a year later.",
+    "Its processor ran at 412 megahertz, roughly a tenth of a modern phone core.",
+    "Yet the touchscreen felt smoother than any phone people had held before.",
+    "The camera had just 2 megapixels, with no video recording at all.",
+    "It could not record video until the iPhone 3GS arrived in 2009.",
+    "And the last number: it cost 499 dollars, for the smallest model.",
+    "Small numbers, but the idea behind them reshaped the whole industry.",
+    "Follow for more tech. Impressive or ancient?"
+   ]
+  },
+  {
+   "id": "rldNTM4Qof0",
+   "slug": "speed-up-a-slow-pc",
+   "title": "Top 5 Free Ways to Speed Up a Slow PC",
+   "series": "",
+   "date": "2026-12-08",
+   "public": true,
+   "topics": [
+    "fixes"
+   ],
+   "answer": "Open Task Manager, go to Startup apps, and disable what you do not need at every start. Then update the drivers, clean the dust, keep at least a tenth of the system drive empty, and use Restart now and then, because shutting down with fast startup keeps part of the last session.",
+   "sources": [
+    {
+     "claim": "Startup apps and low disk space slow Windows down",
+     "url": "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96",
+     "quote": "Low disk space can reduce system performance"
+    }
+   ],
+   "said": [
+    "Your slow PC does not need new parts. It needs five free fixes.",
+    "Here they are, ranked, and the number one fix is the one most people skip.",
+    "Number five: restart instead of shutting down, because fast startup keeps old junk in memory.",
+    "Number four: a drive that is almost full slows everything down. Delete what you do not need.",
+    "A good rule is to keep at least 10 percent of your system drive empty.",
+    "Number three: old graphics and chipset drivers can make a fast PC feel slow.",
+    "Number two: dust traps heat, and a hot processor slows itself down to stay safe.",
+    "And for number one, open Task Manager, go to Startup apps, and look at the list.",
+    "Number one: disable the apps that launch with Windows. Each one steals time and memory.",
+    "It takes about a minute, and you can switch any app back on later.",
+    "So try these five before you spend a cent on new hardware.",
+    "Follow for more tech. Startup apps or a full drive?"
+   ]
+  },
+  {
+   "id": "9TnCa1Tzxlo",
+   "slug": "ps5-vs-xbox-series-x",
+   "title": "PS5 vs Xbox Series X: Four Rounds",
+   "series": "Spec Duel #12",
+   "date": "2026-12-08",
+   "public": true,
+   "topics": [
+    "games"
+   ],
+   "answer": "On paper the Xbox Series X leads in graphics power, storage size and processor clock, and the PS5 has a much faster SSD. In practice the difference is small, so buy the console that has the games you want to play.",
+   "sources": [
+    {
+     "claim": "PS5: 10.28 teraflops and an SSD of 5.5 GB/s",
+     "url": "https://en.wikipedia.org/wiki/PlayStation_5",
+     "quote": "theoretical peak performance of 10.28 teraFLOPS"
+    },
+    {
+     "claim": "Xbox Series X: 12.155 teraflops and an SSD of 2.4 GB/s",
+     "url": "https://en.wikipedia.org/wiki/Xbox_Series_X_and_Series_S",
+     "quote": "12.155 teraflops of computational power"
+    }
+   ],
+   "said": [
+    "The two big consoles are close. Let us run four rounds on their hardware numbers.",
+    "Round one, graphics power. The PlayStation 5 delivers about 10.3 teraflops, while the Series X reaches about 12.2, so Microsoft wins this round.",
+    "Round two, raw SSD speed. The PS5 reads about 5.5 gigabytes per second, against roughly 2.4 on the Series X, so Sony takes it.",
+    "Round three, built in storage. The PS5 ships with about 825 gigabytes, and the Series X with 1000, so Xbox leads again.",
+    "Round four, processor clock. The PS5 runs up to about 3.5 gigahertz, while the Series X runs at around 3.8. Stay for it.",
+    "On paper Xbox leads in three rounds, but game design, optimization, and exclusive titles matter more than raw numbers.",
+    "Series X leads three rounds, but the best console is the one with the games you want.",
+    "Team PS5 or team Xbox Series X? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "pzrr-09a6aY",
+   "slug": "graphics-card-myths",
+   "title": "5 Graphics Card Myths You Still Believe",
+   "series": "Myth or Fact #9",
+   "date": "2026-12-05",
+   "public": true,
+   "topics": [
+    "gpu",
+    "cooling"
+   ],
+   "answer": "Dust really does slow a PC down. The rest is mostly myth: more VRAM than a game needs adds no speed, 80 degrees is normal for a graphics card, a PCIe 5.0 slot barely changes games today, and Resizable BAR helps some games and does nothing in others.",
+   "sources": [],
+   "said": [
+    "Half of what you believe about graphics cards is simply wrong.",
+    "Five claims, five verdicts, and the last one catches most people out.",
+    "First claim: more VRAM always means more speed. Not so, because it only stores data.",
+    "VRAM holds textures and frames. Once you have enough, extra gigabytes will not add speed.",
+    "Second claim: eighty degrees kills a card. Modern GPUs are built to run that warm.",
+    "Open Task Manager and watch the temperature while gaming. Steady numbers mean you are fine.",
+    "Third claim: a PCIe five slot doubles your frame rate. In games today, it barely changes anything.",
+    "The bandwidth really does go up two times, but graphics cards rarely fill even the older slot.",
+    "Fourth claim: Resizable BAR is free performance. It helps in some games and does nothing in others.",
+    "Fifth claim: dust slows your PC down. That one is true, because trapped heat makes chips throttle.",
+    "Power off, unplug, hold the fans still, and blow the dust out with compressed air.",
+    "So before you spend money on a myth, check what really limits your frames.",
+    "Follow for more tech. Bigger VRAM or better cooling?"
+   ]
+  },
+  {
+   "id": "Pv04lX8KVZc",
+   "slug": "how-a-mechanical-switch-works",
+   "title": "How a Mechanical Keyboard Switch Really Works",
+   "series": "Silicon Files #7",
+   "date": "2026-12-05",
+   "public": true,
+   "topics": [
+    "peripherals"
+   ],
+   "answer": "Pressing the stem makes two metal contacts touch about halfway down, and that sends the signal. Linear switches are smooth, tactile ones have a bump and clicky ones add a sound. The newer Hall effect kind uses a magnet and a sensor, so you can choose where the key registers.",
+   "sources": [
+    {
+     "claim": "Most Cherry MX switches register at about 2 mm. Cherry now rates them for up to 100 million presses; the video gives the older figure of 50",
+     "url": "https://en.wikipedia.org/wiki/Cherry_MX",
+     "quote": "advertised lifespan of up to 100 million actuations"
+    }
+   ],
+   "said": [
+    "Every key on a mechanical keyboard is its own tiny machine.",
+    "Three feels, one new technology, and the last one is changing keyboards right now.",
+    "Linear feels smooth, tactile has a bump you can feel, and clicky adds an audible click.",
+    "Most switches register your press after about 2 millimeters of travel.",
+    "Full travel is about 4 millimeters, so a press registers halfway down the key.",
+    "Cherry MX switches are rated for 50 million keystrokes before they wear out.",
+    "Press the stem, two metal contacts touch, and a signal races to your computer.",
+    "The newer kind swaps metal contacts for a magnet and a sensor, called Hall effect.",
+    "With no contacts to wear out, you can set the actuation point wherever you like.",
+    "A shallow setting makes games feel faster, though it also means more accidental presses.",
+    "In the end, the feel under your fingers matters more than any spec sheet.",
+    "Follow for more tech. Linear or tactile?"
+   ]
+  },
+  {
+   "id": "Q8Jgi6ZqQyE",
+   "slug": "history-of-wifi",
+   "title": "30 Years of Wi-Fi in 60 Seconds",
+   "series": "Evolution #14",
+   "date": "2026-12-03",
+   "public": true,
+   "topics": [
+    "internet",
+    "history"
+   ],
+   "answer": "Wi-Fi went from 2 Mbit/s in 1997 to a promised 46 Gbit/s with Wi-Fi 7. Those are laboratory maximums: walls, distance and other devices cut them a lot. Your internet plan and where the router sits decide what you really get.",
+   "sources": [
+    {
+     "claim": "802.11g reached 54 Mbit/s and Wi-Fi 4 reached 600",
+     "url": "https://en.wikipedia.org/wiki/IEEE_802.11g-2003",
+     "quote": "extended link rate to up to 54 Mbit/s"
+    }
+   ],
+   "said": [
+    "Wi-Fi started at two megabits per second and now promises tens of gigabits.",
+    "Seven standards got us here, and the catch is what those numbers really mean.",
+    "It began in 1997 at 2 megabits, then 11 in 1999, and 54 in 2003.",
+    "By 2003, 802.11g topped out at 54 megabits per second, enough for early broadband.",
+    "In 2009, Wi-Fi 4 added multiple antennas, so one router could send several streams at once.",
+    "That jump pushed the theoretical top speed to 600 megabits per second.",
+    "And the curve only gets steeper from here.",
+    "Wi-Fi 5 in 2013, Wi-Fi 6 in 2019, and Wi-Fi 7 in 2024.",
+    "Wi-Fi 7 promises up to 46 gigabits per second, on paper.",
+    "Those are lab maximums. Walls, distance and other devices cut real speeds a lot.",
+    "Your internet plan, your distance from the router, and the walls in between decide what you get.",
+    "Follow for more tech. Wi-Fi or Ethernet?"
+   ]
+  },
+  {
+   "id": "PgRxyYVqS7w",
+   "slug": "what-does-ryzen-7-7800x3d-mean",
+   "title": "What Does Ryzen 7 7800X3D Actually Mean?",
+   "series": "Decoded #9",
+   "date": "2026-12-03",
+   "public": true,
+   "topics": [
+    "cpu",
+    "decode"
+   ],
+   "answer": "Ryzen 7 is the tier, the first 7 is the series, 800 is the model, and X3D means extra cache stacked on the chip, 96 MB of L3 in total. Extra cache often helps games the most. X alone means higher clocks, and G means integrated graphics.",
+   "sources": [
+    {
+     "claim": "The Ryzen 7 7800X3D has 96 MB of L3 cache",
+     "url": "https://en.wikipedia.org/wiki/Zen_4",
+     "quote": "Ryzen 7 7800X3D 8 (16) 4.2 5.0 32 MB + 64 MB"
+    }
+   ],
+   "said": [
+    "Ryzen 7 7800X3D looks long, but it breaks into four clean pieces.",
+    "Tier, series, model, and a suffix, in that order. Stay for it.",
+    "Ryzen seven is the tier, the first seven the series, eight hundred the model, X3D the suffix.",
+    "The first digit of the four digit number is the series, which is the generation.",
+    "The X3D part stacks extra cache, giving this chip about ninety-six megabytes of L3.",
+    "A plain X suffix usually means higher clock speeds than the base model.",
+    "G means integrated graphics, X means higher clocks, and X3D means stacked cache.",
+    "Extra cache often helps games the most.",
+    "AMD adjusts its patterns now and then, so check the series.",
+    "Stacked cache is the headline feature.",
+    "Any Ryzen name is now readable.",
+    "So read the name piece by piece.",
+    "Did you know that, or is it news? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "WHOei6q2vAw",
+   "slug": "mouse-feels-off-in-games",
+   "title": "Why Your Mouse Feels Off in Games (Fix)",
+   "series": "Fix It Now #5",
+   "date": "2026-12-01",
+   "public": true,
+   "topics": [
+    "fixes",
+    "peripherals"
+   ],
+   "answer": "Windows changes how far the cursor moves depending on how fast you move your hand. Open the additional mouse settings, go to Pointer Options, and untick Enhance pointer precision. Leave the pointer speed on the sixth of its eleven steps, then check the sensitivity inside the game.",
+   "sources": [],
+   "said": [
+    "If your aim feels inconsistent, one Windows setting is probably to blame.",
+    "Windows turns on a feature that changes how far your cursor moves, and it hurts your aim.",
+    "And the fix takes ten seconds. The last step is the one people skip.",
+    "Open Settings, then Bluetooth and devices, Mouse, Additional mouse settings, and Pointer Options.",
+    "Untick Enhance pointer precision, then press Apply. That is the acceleration switch.",
+    "Also leave the pointer speed on 6 of 11, because that is the one-to-one setting.",
+    "If it still feels off, check your in-game sensitivity, polling rate, and the mouse software.",
+    "At 1000 hertz, your mouse reports its position every single millisecond.",
+    "To test it, flick your mouse across the pad and check that the distance stays consistent.",
+    "Consistent movement lets your hand learn distances, and that is what builds muscle memory.",
+    "That is a free aim upgrade, and it costs you nothing.",
+    "Follow for more tech. Acceleration on or off?"
+   ]
+  },
+  {
+   "id": "GU3IB3QYuCk",
+   "slug": "what-does-80-plus-gold-750w-mean",
+   "title": "What Does 80 Plus Gold 750W Actually Mean?",
+   "series": "Decoded #8",
+   "date": "2026-12-01",
+   "public": true,
+   "topics": [
+    "decode",
+    "build"
+   ],
+   "answer": "80 Plus Gold is an efficiency grade: how little wall power is lost as heat, about 90 percent efficient at half load. 750 W is the most the supply can deliver, not what your PC always uses. Neither says how well it is built, so read independent reviews too.",
+   "sources": [],
+   "said": [
+    "80 Plus Gold 750 watts is on every power supply box.",
+    "One part is an efficiency tier, the other is how much it can deliver.",
+    "80 Plus is an efficiency program, Gold the tier, and seven fifty watts the maximum output.",
+    "Efficiency is how much wall power becomes PC power instead of heat. Stay for the last part.",
+    "At half load, a Gold supply is certified for about ninety percent efficiency.",
+    "From bronze to silver, gold, platinum and titanium, the waste shrinks.",
+    "The rating is the maximum it can deliver, not what your PC always uses.",
+    "Efficiency doesn't tell you build quality.",
+    "For build quality and protections, read independent reviews.",
+    "Wattage is a ceiling, not a target.",
+    "Any power supply label is readable now.",
+    "So size it for your parts, with some headroom.",
+    "Follow for more tech. Gold or Platinum?"
+   ]
+  },
+  {
+   "id": "88-GH2SyLWA",
+   "slug": "double-your-internet-speed",
+   "title": "What If Your Internet Speed Doubled?",
+   "series": "",
+   "date": "2026-12-01",
+   "public": true,
+   "topics": [
+    "internet"
+   ],
+   "answer": "Downloads would take half the time, but lag would stay the same. Ping depends on the distance to the server and on your connection, not on the size of your plan. To cut lag, use a cable, choose a nearby server and pause background uploads.",
+   "sources": [],
+   "said": [
+    "Doubling your internet speed would not fix your lag, and that surprises most people.",
+    "Speed and latency are different things, and the second one is the catch.",
+    "Right now, a 100 gigabyte game at 100 megabits takes about 133 minutes.",
+    "Double the speed and that download takes 67 minutes, just 50 percent of the time.",
+    "So big downloads and updates really do finish twice as fast.",
+    "Jump to one gigabit and that download shrinks to roughly 13 minutes.",
+    "But your ping stays put, because distance to the server is what sets it.",
+    "Run a speed test before and after. The download jumps, but ping barely moves.",
+    "Light in fiber travels about 200000 kilometers per second, which sets a floor on ping.",
+    "That is why a server across an ocean always feels slower than one nearby.",
+    "To cut lag, plug in a cable, choose a nearby server, and pause background uploads.",
+    "So pay for speed if you download a lot, and fix lag with a cable instead.",
+    "Follow for more tech. Faster plan or lower ping?"
+   ]
+  },
+  {
+   "id": "t4loqQSsopM",
+   "slug": "cpu-cache-explained",
+   "title": "Why is a CPU cache like a kitchen pantry?",
+   "series": "Explained Simply #1",
+   "date": "2026-11-25",
+   "public": true,
+   "topics": [
+    "cpu"
+   ],
+   "answer": "Cache is a small, very fast memory next to the processor. Like a pantry beside a cook, it keeps the things used most within reach, so the processor does not have to make the long trip to main memory every time. That is why repeated work feels instant.",
+   "sources": [],
+   "said": []
+  },
+  {
+   "id": "BRqCIVp7PQc",
+   "slug": "what-does-pcie-4-x4-nvme-mean",
+   "title": "What Does PCIe 4.0 x4 NVMe 7000 MB/s Mean?",
+   "series": "Decoded #7",
+   "date": "2026-11-25",
+   "public": true,
+   "topics": [
+    "storage",
+    "decode"
+   ],
+   "answer": "PCIe 4.0 is the generation of the link, x4 is the number of lanes, and NVMe is the language the drive speaks. The big number on the box is sequential speed, the best case. For everyday use, compare random speed, endurance and whether the drive has its own cache.",
+   "sources": [
+    {
+     "claim": "Four lanes of PCIe 4.0 carry 7.877 GB/s",
+     "url": "https://en.wikipedia.org/wiki/PCI_Express",
+     "quote": "4.0 2017 16 GT/s 1.969 3.938 7.877"
+    }
+   ],
+   "said": [
+    "PCIe four point oh by four NVMe sounds like alphabet soup.",
+    "It describes the link to your PC and the language the drive speaks.",
+    "PCIe four is the link generation, times four is the lanes, and NVMe the protocol.",
+    "More lanes and newer generations both raise the maximum bandwidth. Stay for the last part.",
+    "A PCIe four by four link tops out near eight gigabytes per second.",
+    "The headline speed is usually a sequential read, the best case.",
+    "Look for random speed, write endurance, and whether the drive has its own cache.",
+    "Everyday files are smaller than the benchmark files.",
+    "So everyday use rarely reaches the printed peak.",
+    "That headline number is sequential speed.",
+    "Any SSD label is readable now.",
+    "So compare the whole spec row, not just the big number.",
+    "Follow for more tech. Buy it or skip it?"
+   ]
+  },
+  {
+   "id": "7xcHrYw-Qs4",
+   "slug": "hard-drive-at-100000-rpm",
+   "title": "What If a Hard Drive Spun at 100,000 RPM?",
+   "series": "",
+   "date": "2026-11-25",
+   "public": true,
+   "topics": [
+    "storage"
+   ],
+   "answer": "It would tear itself apart. A normal desktop drive spins at about 7200 turns a minute; at 100,000 the edge of the disk would move faster than sound. The industry took another road: SSDs removed the moving parts instead of spinning them faster.",
+   "sources": [],
+   "said": [
+    "What if your hard drive spun at one hundred thousand revolutions per minute?",
+    "Today's desktop drives usually spin at about 7200 revolutions per minute. Stay for it.",
+    "A faster disk brings the data under the head sooner, which cuts the wait.",
+    "But at that speed, the rim of the disk would move at around 500 meters per second.",
+    "That is faster than sound in air, which travels at about 343 meters per second.",
+    "The disk, the head, and the air around them would all face extreme forces.",
+    "Forces on the disk rise with the square of the speed, so doubling speed quadruples the stress.",
+    "A normal disk would simply fail long before reaching that speed.",
+    "Instead of spinning faster, SSDs removed the moving parts entirely.",
+    "That is why flash storage became the fast option, and spinning drives stayed slow.",
+    "Follow for more tech. Spinning or solid?"
+   ]
+  },
+  {
+   "id": "-aXmKiG1zaI",
+   "slug": "which-core-i7-is-worth-it",
+   "title": "Which Core i7 Is Actually Worth It Today?",
+   "series": "Tier List #11",
+   "date": "2026-11-25",
+   "public": true,
+   "topics": [
+    "cpu",
+    "prices"
+   ],
+   "answer": "With the prices of 23 November 2026, the Core i7 13700KF was the best value, and the old 11700KF the worst by far. The versions ending in F have no integrated graphics and are cheaper, which is fine if you have a graphics card.",
+   "sources": [],
+   "said": [
+    "Seven Core i7 chips ranked by value, and the most expensive one gets an F.",
+    "The Core i7 12700KF costs two hundred sixty-four euros and has twelve cores. Stay to the end, one price is absurd.",
+    "The 12700K adds integrated graphics and costs three hundred four euros. That is forty euros more than the 12700KF.",
+    "The Core Ultra 7 265KF costs three hundred fifty-seven euros, yet often trails older chips in games.",
+    "The Core i7 14700KF has twenty cores for three hundred sixty euros.",
+    "The 14700K with graphics is four hundred four euros, more than the KF.",
+    "And the absurd one: the Core i7 11700KF costs five hundred ninety euros for eight old cores.",
+    "The Core i7 13700KF has sixteen cores for three hundred fifty-five euros, the best value here.",
+    "One last thing: K means unlocked, F means no integrated graphics, and the F is always cheaper.",
+    "Buy the F version and a graphics card, and save a little.",
+    "Prices change every day. Which would you buy, 12700KF or 13700KF?"
+   ]
+  },
+  {
+   "id": "z639CLGAluY",
+   "slug": "radeon-at-todays-price",
+   "title": "Every Radeon on Sale at Today's Price",
+   "series": "Tier List #5",
+   "date": "2026-11-24",
+   "public": true,
+   "topics": [
+    "gpu",
+    "prices"
+   ],
+   "answer": "With the prices of 23 November 2026, the RX 9070 XT was the clear pick, for a little more than the plain RX 9070. In the middle, the 16 GB RX 9060 XT made more sense than the 8 GB version. Prices move every week, so check before you buy.",
+   "sources": [],
+   "said": []
+  },
+  {
+   "id": "H2HlB6v9Jn8",
+   "slug": "rtx-cards-at-todays-price",
+   "title": "Every RTX 40 and 50 Card at Today's Price",
+   "series": "Tier List #7",
+   "date": "2026-11-24",
+   "public": true,
+   "topics": [
+    "gpu",
+    "prices"
+   ],
+   "answer": "With the prices of 23 November 2026, the 16 GB RTX 5060 Ti was the sensible pick for memory, and the RTX 5080 cost only a little more than the RTX 5070 Ti. The RTX 40 series was almost gone from the shop. Prices move every week, so check before you buy.",
+   "sources": [],
+   "said": [
+    "Seven RTX cards, each with its own price. Which one is worth it today?",
+    "The RTX 5060 costs six hundred euros and has eight gigabytes. Stay to the end, one card is a bargain.",
+    "The 5060 Ti with eight gigabytes costs six hundred twenty euros, little more than the plain 5060.",
+    "The sixteen gigabyte 5060 Ti is nine hundred thirty euros, the sweet spot for memory.",
+    "The RTX 5070 costs one thousand four hundred sixty-four euros for twelve gigabytes. Hard to justify.",
+    "The RTX 5070 Ti is one thousand seven hundred ninety-five euros, with sixteen gigabytes.",
+    "The RTX 5080 is one thousand eight hundred fifty euros, only a little more than the 5070 Ti.",
+    "The RTX 5090 costs eight thousand seven hundred seventeen euros. The fastest card, at absurd value.",
+    "The RTX 40 series is nearly gone: no 4070 Super or 4080 Super cards are listed.",
+    "Right now the 5080 beats the 5070 Ti on value. Check prices before you buy.",
+    "Follow for more prices. Which would you buy, 5060 Ti or 5080?"
+   ]
+  },
+  {
+   "id": "0awWlpD2814",
+   "slug": "ryzen-7-at-todays-price",
+   "title": "Every Ryzen 7 at Today's Price",
+   "series": "Tier List #6",
+   "date": "2026-11-24",
+   "public": true,
+   "topics": [
+    "cpu",
+    "prices"
+   ],
+   "answer": "With the prices of 23 November 2026, the Ryzen 7 7800X3D was the best value for games and the 9800X3D the fastest. The older 5800X3D cost more than the newer 7800X3D, so it only made sense for a PC that already uses the AM4 socket.",
+   "sources": [],
+   "said": [
+    "Nine Ryzen 7 chips, and one of today's prices makes no sense.",
+    "The Ryzen 7 5700X costs one hundred ninety-four euros, eight cores on AM4. Stay to the end, one price makes no sense.",
+    "The Ryzen 7 5800X is two hundred sixteen euros for nearly the same eight cores.",
+    "The Ryzen 7 7700X is only two hundred fifty euros, but it needs a separate cooler.",
+    "The 5800XT costs two hundred eighty-one euros, a slightly faster 5800X for more money.",
+    "The Ryzen 7 9700X is two hundred ninety-nine euros, efficient but with no extra cache.",
+    "The Ryzen 7 7700 costs three hundred twenty-one euros, mostly for the included cooler.",
+    "The Ryzen 7 7800X3D is three hundred thirty-six euros, the best gaming value today.",
+    "And the price that makes no sense: the old 5800X3D costs three hundred sixty-four euros, more than the 7800X3D.",
+    "The Ryzen 7 9800X3D is four hundred forty-four euros, the fastest chip here.",
+    "The pattern is simple: for games, cache beats cores. And old chips can cost more than new ones.",
+    "Follow for more prices. Which would you buy, 7800X3D or 9800X3D?"
+   ]
+  },
+  {
+   "id": "dkPzWdEL0aE",
+   "slug": "wifi-myths",
+   "title": "4 Wi-Fi Myths Slowing You Down",
+   "series": "Myth or Fact #7",
+   "date": "2026-11-23",
+   "public": true,
+   "topics": [
+    "internet",
+    "fixes"
+   ],
+   "answer": "Hiding the network name does not protect you, and more antennas do not guarantee more speed. A central, raised router does help, because walls and distance weaken the signal. A newer router speeds up your home network, but your provider still sets your internet speed.",
+   "sources": [],
+   "said": [
+    "Everyone has Wi-Fi advice. Some of it helps, and some of it is pure myth.",
+    "Myth. A hidden name is still broadcast in other messages, and simple tools can reveal it.",
+    "Real security comes from a strong password and modern encryption, not from hiding a name.",
+    "Fact. Walls and distance weaken the signal, so a central and raised router covers more space.",
+    "The signal spreads outward, so the middle of your home is usually best. Stay for it.",
+    "Partly true. It improves speed inside your home, but your provider still sets your internet speed.",
+    "It helps most with many devices at once, and does not change your plan's top speed.",
+    "Myth. Extra antennas help, but design, band, and distance matter more than their count.",
+    "Signal strength drops quickly with distance, so antenna count only helps so much.",
+    "Test your speed in a few rooms before you buy anything new.",
+    "Did you believe any, or know them all? Tell me below, and follow for more."
+   ]
+  },
+  {
+   "id": "ap-WSqjZW8o",
+   "slug": "blu-ray-vs-dvd",
+   "title": "Blu-ray vs DVD: Four Rounds",
+   "series": "Spec Duel #10",
+   "date": "2026-11-23",
+   "public": true,
+   "topics": [
+    "history",
+    "storage"
+   ],
+   "answer": "Blu-ray wins every round. Its blue-violet laser has a shorter wavelength, 405 against 650 nanometers, so it reads smaller marks and fits 25 GB on one layer, where a DVD holds 4.7. That is why it can carry high definition video.",
+   "sources": [
+    {
+     "claim": "Blu-ray uses a 405 nm laser and holds 25 GB per layer",
+     "url": "https://en.wikipedia.org/wiki/Blu-ray",
+     "quote": "discs contain 25 GB per layer"
+    }
+   ],
+   "said": [
+    "Both are shiny discs, yet very different inside. Let us run four rounds.",
+    "Round one, capacity. A single layer Blu-ray holds 25 gigabytes, and a single layer DVD holds 4.7, so Blu-ray wins easily. Stay for it.",
+    "Round two, data rate. Blu-ray reads at 36 megabits per second at one times speed, and a DVD at about 11, so Blu-ray wins.",
+    "Round three, wavelength, where lower wins. Blu-ray's blue laser is 405 nanometers, a DVD's red laser is 650, so Blu-ray packs data tighter.",
+    "Round four, picture detail. Blu-ray supports 1080 lines of video, while DVD tops out at about 480, so Blu-ray wins every round.",
+    "A shorter wavelength makes a smaller laser spot, which reads smaller pits, so more data fits in the same disc.",
+    "Blu-ray wins every round, thanks mostly to its blue violet laser.",
+    "Team Blu-ray or team DVD? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "ZR4vbqoGTRg",
+   "slug": "history-of-the-internet",
+   "title": "55 Years of the Internet in 60 Seconds",
+   "series": "Evolution #12",
+   "date": "2026-11-23",
+   "public": true,
+   "topics": [
+    "internet",
+    "history"
+   ],
+   "answer": "It began in 1969 with four computers linked by the ARPANET. A shared language joined separate networks, the World Wide Web gave ordinary people a way to browse them, and phones brought in billions more. The internet is still not one thing, but many networks that agree to share traffic.",
+   "sources": [
+    {
+     "claim": "The ARPANET began with four hosts in 1969",
+     "url": "https://en.wikipedia.org/wiki/ARPANET",
+     "quote": "Initial four hosts"
+    }
+   ],
+   "said": [
+    "The internet started as a link between a handful of research computers.",
+    "The first network, a shared language, and the first website laid the groundwork.",
+    "By the end of 1969, the ARPANET linked just 4 computers.",
+    "The World Wide Web gave ordinary people a simple way to browse pages.",
+    "Search, video, and the smartphone brought billions of people online.",
+    "Over 5 billion people are now online, well over half of humanity.",
+    "The number of users has grown rapidly, especially after phones made access cheap.",
+    "The internet reshaped nearly every part of life, from work to how we find friends.",
+    "Billions of devices now connect, from cars to light bulbs.",
+    "So the internet is not one thing, but countless networks agreeing to share traffic.",
+    "Did you see that coming, or not? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "JOROPtrv3OY",
+   "slug": "1000-hz-monitor",
+   "title": "What If Your Screen Ran at 1000 Hz?",
+   "series": "",
+   "date": "2026-11-23",
+   "public": true,
+   "topics": [
+    "screens"
+   ],
+   "answer": "Fast motion would look much sharper, because each picture would stay on screen for one millisecond. But your PC would have to draw a thousand frames a second, and past a few hundred hertz most people notice very little. The jump from 60 to 144 Hz is the one you feel.",
+   "sources": [],
+   "said": [
+    "What if your monitor refreshed one thousand times every second?",
+    "A new picture would appear every 1 millisecond, versus 16.7 on a normal screen.",
+    "To use it, your computer would need to produce a thousand frames every second.",
+    "That is 1000 frames per second, far beyond what most games manage. Stay for it.",
+    "Several parts of your system would have to keep up at once.",
+    "Fast motion would blur far less, because each picture stays on screen for so short a time.",
+    "The jump from 60 to 144 hertz is big, and each extra step brings a smaller improvement.",
+    "Past a few hundred hertz, most people notice very little.",
+    "Panels need extremely fast pixels, and cables must carry far more data.",
+    "So it is a cool lab idea, but a big jump from what most people need.",
+    "Would you notice, or never know? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "rP6snZLd37s",
+   "slug": "steam-deck-vs-nintendo-switch",
+   "title": "Steam Deck vs Nintendo Switch: By the Numbers",
+   "series": "Spec Duel #9",
+   "date": "2026-11-20",
+   "public": true,
+   "topics": [
+    "games"
+   ],
+   "answer": "The original Steam Deck has the bigger screen, more memory and a much larger battery. The original Switch is lighter and runs Nintendo's own games. One is a small PC and the other a console, so the games you want decide it.",
+   "sources": [
+    {
+     "claim": "Steam Deck: 669 g, 40 Wh battery, 16 GB of memory",
+     "url": "https://en.wikipedia.org/wiki/Steam_Deck",
+     "quote": "LCD: 669 g"
+    },
+    {
+     "claim": "Nintendo Switch: 297 g, 398 g with its controllers",
+     "url": "https://en.wikipedia.org/wiki/Nintendo_Switch",
+     "quote": "Original: 297 g (10.5 oz)"
+    }
+   ],
+   "said": [
+    "Two very different handhelds. Let us compare four numbers.",
+    "Round one, screen size. The Steam Deck has a 7 inch display, and the original Switch has 6.2, so Valve wins the round.",
+    "Round two, battery capacity. The Steam Deck holds about 40 watt hours, and the Switch about 16, so the Deck wins on capacity.",
+    "Round three, memory. The Steam Deck carries 16 gigabytes of RAM, while the Switch has 4, so the Deck wins again. Stay for it.",
+    "Round four, weight, lower wins. The Steam Deck weighs about 669 grams, and the Switch about 398, so the Switch is easier to carry.",
+    "The Deck runs PC games and drains its bigger battery faster, while the Switch is light and runs Nintendo's games.",
+    "The Deck wins three rounds, but the Switch is lighter and has Nintendo's exclusive games.",
+    "Team Steam Deck or team Switch? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "gHYdmF_KwVo",
+   "slug": "what-does-ddr5-6000-cl30-mean",
+   "title": "What Does DDR5-6000 CL30 Actually Mean?",
+   "series": "Decoded #6",
+   "date": "2026-11-20",
+   "public": true,
+   "topics": [
+    "ram",
+    "decode"
+   ],
+   "answer": "DDR5 is the generation, 6000 the speed in million transfers a second, and CL30 the wait in cycles. Together they give a delay of about 10 nanoseconds. Judge memory by both numbers, and remember to turn on its rated profile in the BIOS.",
+   "sources": [],
+   "said": [
+    "DDR5 6000 CL30 packs three facts into one short label.",
+    "Generation, speed, and delay, all in one line. The last part is easy to miss.",
+    "DDR5 is the generation, six thousand the speed, and CL thirty the delay in cycles.",
+    "Six thousand means six thousand million transfers per second, often written as MT per second.",
+    "Thirty cycles at that speed works out to roughly ten nanoseconds.",
+    "At the same speed, a lower CL means a shorter wait.",
+    "Compare the generation, then the speed, then the latency in nanoseconds.",
+    "At six thousand transfers, one channel moves about forty-eight gigabytes every second.",
+    "Your motherboard and processor decide how fast the kit can really run.",
+    "Remember to enable the rated profile.",
+    "Any RAM label is readable now.",
+    "So judge memory by both numbers together.",
+    "Did you know that, or is it news? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "RfU3xf8GVwk",
+   "slug": "wifi-standards-ranked",
+   "title": "Wi-Fi Standards Ranked From Worst to Best",
+   "series": "Tier List #2",
+   "date": "2026-11-20",
+   "public": true,
+   "topics": [
+    "internet"
+   ],
+   "answer": "Newer is faster on paper: 11 Mbit/s for 802.11b, 600 for Wi-Fi 4, about 9.6 Gbit/s for Wi-Fi 6 and about 46 for Wi-Fi 7. Wi-Fi 6 is also better with many devices at once. Real speeds depend on distance, walls and your plan.",
+   "sources": [],
+   "said": [
+    "Let us rank six Wi-Fi generations by maximum theoretical speed, oldest to newest.",
+    "The original popular standard, 802.11b, topped out at just 11 megabits per second. That is slower than most phones today.",
+    "Wi-Fi 3, called 802.11g, raised the ceiling to 54 megabits per second, which was great for the early two thousands.",
+    "Wi-Fi 4 introduced multiple antennas and reached up to 600 megabits per second in the best case. Stay for it.",
+    "Wi-Fi 5 moved to the 5 gigahertz band and can reach several gigabits per second in theory.",
+    "Wi-Fi 6 tops out near 9.6 gigabits per second, and is better at handling many devices at once.",
+    "Wi-Fi 7 aims for a theoretical peak of roughly 46 gigabits per second, with wider channels and smarter combining.",
+    "Remember, these are lab maximums. Real speeds depend on distance, walls, and your internet plan.",
+    "Do you agree with this ranking, or would you change it? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "34RkGC1taz8",
+   "slug": "missing-storage-on-a-new-drive",
+   "title": "Where Did My Drive's Missing Storage Go?",
+   "series": "Silicon Files #6",
+   "date": "2026-11-20",
+   "public": true,
+   "topics": [
+    "storage",
+    "fixes"
+   ],
+   "answer": "Nothing is missing. The maker counts a terabyte as a thousand billion bytes, and Windows divides by 1024 at each step but still writes GB, so a 1 TB drive shows about 931. A small slice also goes to the file system.",
+   "sources": [],
+   "said": [
+    "You bought a one terabyte drive and Windows shows less. Where did the rest go?",
+    "The answer is that drive makers and operating systems count with different units.",
+    "Makers use powers of ten, so one terabyte is 1000 billion bytes, exactly a trillion.",
+    "But memory addresses use powers of two, so a binary kilobyte is 1024 bytes.",
+    "Windows divides by 1024 each step, but still labels the result GB. Stay for it.",
+    "So a trillion bytes becomes about 931 gigabytes in the file explorer.",
+    "All trillion bytes are still there. The label just uses a different yardstick.",
+    "There are proper names for the binary units, though few people use them.",
+    "The gap grows with size, because the difference compounds at every step.",
+    "A small slice also goes to the file system and reserved areas on the drive.",
+    "So your drive is not smaller than advertised. It is measured in a different language.",
+    "Did that surprise you, or did you know it? Tell me below, and follow for more."
+   ]
+  },
+  {
+   "id": "u1Gd2jfMXXc",
+   "slug": "1-terabit-internet",
+   "title": "What If Your Internet Was 1 Terabit Per Second?",
+   "series": "",
+   "date": "2026-11-19",
+   "public": true,
+   "topics": [
+    "internet",
+    "storage"
+   ],
+   "answer": "A 100 GB game would download in under a second, if your PC could save it. A very fast SSD writes about fifteen times more slowly than that, so the rest of the system would become the limit. And distance would still add the same delay to every click.",
+   "sources": [],
+   "said": [
+    "What if your home internet ran at one terabit per second?",
+    "At that speed, a 100 gigabyte game would download in under 1 second.",
+    "But your computer would struggle to save the data that fast. It gets worse.",
+    "A very fast SSD writes at about 7 gigabytes per second, around a fifteenth of that.",
+    "Suddenly everything else in your system would be too slow to keep up.",
+    "The other end would also have to send data at that speed, which is rare.",
+    "Past a certain speed, the extra bandwidth stops making everyday tasks feel faster.",
+    "The slowest part of the chain would decide how fast it felt.",
+    "Distance would still add delay, because even light needs time to cross the ocean.",
+    "So a huge pipe helps big downloads, but small things feel the same.",
+    "Would you notice, or never know? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "t6KDmFkBCsM",
+   "slug": "ssd-myths-tested",
+   "title": "Four SSD Myths Busted",
+   "series": "Myth or Fact #6",
+   "date": "2026-11-19",
+   "public": true,
+   "topics": [
+    "storage"
+   ],
+   "answer": "SSDs do not wear out in two years of normal use, and defragmenting one only adds needless writes. Heat and a nearly full drive can really slow it down, because the controller protects itself and has less spare room. Cheap models often leave out the fast cache.",
+   "sources": [],
+   "said": []
+  },
+  {
+   "id": "Zr_B_nT7QZ4",
+   "slug": "rtx-4090-vs-rtx-4080",
+   "title": "RTX 4090 vs RTX 4080: Worth the Extra?",
+   "series": "Spec Duel #8",
+   "date": "2026-11-19",
+   "public": true,
+   "topics": [
+    "gpu"
+   ],
+   "answer": "The RTX 4090 is clearly faster, with 16,384 cores and 24 GB of memory. The RTX 4080 has 9,728 and 16 GB, uses less power, and cost 400 dollars less at launch. The extra money pays off mostly at very high resolutions.",
+   "sources": [
+    {
+     "claim": "RTX 4090: 16,384 cores, 450 W, 1,599 dollars at launch",
+     "url": "https://en.wikipedia.org/wiki/GeForce_RTX_40_series",
+     "quote": "on October 12, 2022, for $1,599 US"
+    }
+   ],
+   "said": [
+    "The RTX 4090 costs far more than the 4080. What does the extra money buy?",
+    "Round one, shader cores. The RTX 4090 has 16384 cores, while the RTX 4080 has 9728, so the 4090 wins comfortably. Stay for it.",
+    "Round two, video memory. The RTX 4090 carries 24 gigabytes, and the RTX 4080 carries 16, another win for the 4090.",
+    "Round three, power, lower wins. The 4090 is rated about 450 watts, and the 4080 about 320, so the 4080 is more efficient.",
+    "Round four, launch price, lower wins. The 4090 launched at 1599 dollars, and the 4080 at 1199, so the 4080 is the cheaper card.",
+    "The 4090 is faster, but it costs more, needs more power, and benefits mostly from very high resolutions.",
+    "So the 4090 wins on speed, while the 4080 wins on price and power.",
+    "Team RTX 4090 or team RTX 4080? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "Ni319dihVa4",
+   "slug": "history-of-digital-cameras",
+   "title": "50 Years of Digital Cameras in 60 Seconds",
+   "series": "Evolution #11",
+   "date": "2026-11-19",
+   "public": true,
+   "topics": [
+    "history",
+    "phones"
+   ],
+   "answer": "The first digital camera, built in 1975, recorded a black and white picture of 0.01 megapixels in 23 seconds. Phones later put a camera in every pocket. Today software does as much as the sensor: a phone merges several shots into one good photo.",
+   "sources": [
+    {
+     "claim": "The 1975 camera took pictures of 100 by 100 pixels",
+     "url": "https://en.wikipedia.org/wiki/Steven_Sasson",
+     "quote": "only 100 × 100 pixels"
+    }
+   ],
+   "said": [
+    "The first digital camera took 23 seconds to record a single black and white photo.",
+    "Digital photography began in a lab, and cameras soon moved into phones. Stay for it.",
+    "The 1975 camera captured images of about ten thousand pixels, roughly 0.01 megapixels.",
+    "Phone cameras became so convenient that dedicated cameras faded for casual use.",
+    "The iPhone made phone photography mainstream, night modes lit dark scenes, and sensors grew.",
+    "Modern flagship phones now use sensors of 48 megapixels, nearly five thousand times more.",
+    "Image quality rose quickly, driven as much by software as by better sensors.",
+    "Pixel count is only part of it, because other changes made a bigger difference.",
+    "Today a phone merges many shots and uses AI to make one great photo.",
+    "So the camera went from a research project to the tool we use the most.",
+    "Did you see that coming, or not? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "l4qJfyxGnH0",
+   "slug": "pc-with-no-fans",
+   "title": "What If Your PC Had No Fans?",
+   "series": "",
+   "date": "2026-11-18",
+   "public": true,
+   "topics": [
+    "cooling"
+   ],
+   "answer": "It would switch itself off, probably in the middle of a game. Almost all the power a processor uses turns into heat, on a chip smaller than a postage stamp. Without a cooler it heats up in seconds, slows itself down, and then shuts off to survive.",
+   "sources": [],
+   "said": [
+    "What if your computer had no fans and no heatsink at all?",
+    "Almost all the electricity a processor uses ends up as heat. It gets worse, so stay.",
+    "A desktop processor can draw well over 100 watts, like a small incandescent bulb.",
+    "And all of that heat comes from a chip smaller than a postage stamp.",
+    "Without cooling, the chip heats up in seconds, and protections kick in one after another.",
+    "Processors watch their own temperature and slow down or shut off to survive.",
+    "Without a way to shed heat, temperature climbs faster and faster until the limit hits.",
+    "Your computer would shut itself off, probably during a game.",
+    "Heatsinks spread heat over a larger area, and fans carry it away from your parts.",
+    "Better cooling lets a chip hold higher speeds for longer, which is why it matters.",
+    "Would you notice, or never know? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "jbQhvI1MSHw",
+   "slug": "phone-hot-while-charging",
+   "title": "Why Your Phone Gets Hot While Charging",
+   "series": "Everyday Tech #6",
+   "date": "2026-11-18",
+   "public": true,
+   "topics": [
+    "phones",
+    "fixes"
+   ],
+   "answer": "A warm phone is normal: every step of charging loses a little energy as heat, and faster charging loses more. Using the phone at the same time adds to it, so the phone slows its own charging to protect the battery. If it is too hot to hold, unplug it and let it cool.",
+   "sources": [],
+   "said": [
+    "Your phone gets hot when it charges. Is something wrong with it? Not really.",
+    "Moving energy is never perfectly efficient. Some of it always turns into heat.",
+    "First, the charger converts wall power into the right voltage. That conversion wastes a little as heat.",
+    "Then the phone pushes that energy into the battery. Stay for the catch.",
+    "Chemical reactions inside the battery have resistance, and resistance makes warmth too.",
+    "The faster you charge, the more current flows, and the more heat you get.",
+    "That's why your phone often slows its own charging when it gets hot.",
+    "It's protecting the battery, because heat wears lithium cells down faster. But there's more.",
+    "Using the phone while it charges adds processor and screen heat on top of everything else.",
+    "So a warm phone is normal.",
+    "A phone too hot to hold is a sign to stop and let it cool. Wild, right?",
+    "Charging is basically a controlled energy leak. So, do you charge overnight, or in short bursts?"
+   ]
+  },
+  {
+   "id": "sImW8b9H-SI",
+   "slug": "core-i9-13900k-vs-ryzen-9-7950x",
+   "title": "Core i9-13900K vs Ryzen 9 7950X",
+   "series": "Spec Duel #7",
+   "date": "2026-11-17",
+   "public": true,
+   "topics": [
+    "cpu"
+   ],
+   "answer": "They are very close. The Core i9 has more cores in total and a slightly higher boost clock, and the Ryzen 9 has more L3 cache. Real results depend on the programs you use and on the cooling, so decide by price and by the motherboard you want.",
+   "sources": [],
+   "said": [
+    "Two flagship processors went head to head. Let us compare four numbers.",
+    "Round one, cores. The Core i9 combines 8 performance and 16 efficiency cores for 24, while the Ryzen 9 has 16, so Intel wins.",
+    "Round two, boost clock. The Core i9 reaches up to 5.8 gigahertz, and the Ryzen 9 up to 5.7, a tiny edge for Intel.",
+    "Round three, L3 cache. The Core i9 offers 36 megabytes, and the Ryzen 9 carries 64, so AMD takes the cache round.",
+    "The last round, rated power, lower wins. The Core i9 is listed at 125 watts and the Ryzen 9 at 170, so Intel wins.",
+    "Both chips are extremely fast, and real results depend on the software you run and on how well each is cooled.",
+    "Intel takes three rounds, but both are superb, so pick by price and platform.",
+    "Team Intel or team AMD? Tell me below, and follow for more tech truths."
+   ]
+  },
+  {
+   "id": "gp5_sT-SKUk",
+   "slug": "history-of-tv-screens",
+   "title": "70 Years of TV Screens in 60 Seconds",
+   "series": "Evolution #10",
+   "date": "2026-11-17",
+   "public": true,
+   "topics": [
+    "history",
+    "screens"
+   ],
+   "answer": "Television went from a small glowing box to screens the size of a wall. Color came in the fifties, flat panels decades later, then 4K and the deep blacks of OLED. A 4K picture has about 8.3 million pixels, but contrast and brightness now matter as much as sharpness.",
+   "sources": [
+    {
+     "claim": "A 4K picture has about 8.3 million pixels",
+     "url": "https://en.wikipedia.org/wiki/4K_resolution",
+     "quote": "3840 × 2160 pixels equal approximately 8.3 megapixels"
+    }
+   ],
+   "said": [
+    "Television went from a small glowing box to wall sized screens in seventy years.",
+    "Color arrived in the fifties, and flat panels took over decades later.",
+    "A standard definition picture had only about 350 thousand pixels. Stay for the last one.",
+    "Flat panels were lighter and sharper, and soon came in far bigger sizes.",
+    "Resolution jumped with 4K, deep blacks arrived with OLED, and 8K came after.",
+    "A 4K screen has about 8.3 million pixels, more than twenty times a standard definition picture.",
+    "Resolution has grown quickly, though the eye notices fewer gains at each step.",
+    "Sharpness is only part of the story, because contrast, color, and brightness matter just as much.",
+    "A great screen needs great video, which is why 8K has been slow to catch on.",
+    "So today's TV is a computer with a very good display attached.",
+    "Did you see that coming, or not? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "Vj6SGwtKzNw",
+   "slug": "battery-myths",
+   "title": "4 Battery Myths That Waste Your Time",
+   "series": "Myth or Fact #5",
+   "date": "2026-11-17",
+   "public": true,
+   "topics": [
+    "phones"
+   ],
+   "answer": "Heat is what wears a battery most, not the plug. Charging in short bursts is fine, and draining it to zero adds wear. The phone stops the current when it is full, so charging overnight is safe if it stays cool, off the pillow and out of a hot car.",
+   "sources": [],
+   "said": [
+    "You have probably heard these battery rules. Let us see which ones hold up.",
+    "Myth. Modern lithium batteries prefer partial charges, and deep drains add extra wear.",
+    "Topping up through the day is fine and avoids deep discharge stress.",
+    "Partly true. Sitting at full charge can add stress, but heat is the real troublemaker.",
+    "Warm temperatures speed up wear far more than the plug does. Stay for it.",
+    "Fact. High temperatures speed up the chemical reactions that wear a battery down.",
+    "Leaving a phone in a hot car or under a pillow while charging adds heat.",
+    "Myth. The phone's charging chip stops the current once the battery is full.",
+    "The phone tops up occasionally, and many phones delay the last part until you wake.",
+    "So stop worrying about perfect charging, and mostly keep your devices cool.",
+    "Did you believe any, or know them all? Tell me below, and follow for more."
+   ]
+  },
+  {
+   "id": "8D64QlXV0-I",
+   "slug": "wifi-slower-through-walls",
+   "title": "Why Wi-Fi Gets Slower Through Walls",
+   "series": "Silicon Files #5",
+   "date": "2026-11-17",
+   "public": true,
+   "topics": [
+    "internet",
+    "fixes"
+   ],
+   "answer": "Walls absorb and reflect radio waves, and the 5 GHz band suffers more than the 2.4 GHz one. Brick, concrete and metal are the worst. Put the router somewhere central and high, use 5 GHz near it and 2.4 GHz in the far rooms.",
+   "sources": [
+    {
+     "claim": "Microwave ovens work in the 2.4 GHz band",
+     "url": "https://en.wikipedia.org/wiki/Electromagnetic_interference_at_2.4_GHz",
+     "quote": "emitting a very high power signal in the 2.4 GHz band"
+    }
+   ],
+   "said": [
+    "Your Wi-Fi is perfect in the living room and awful upstairs. Walls are the reason.",
+    "Wi-Fi is radio waves, a cousin of light, and walls absorb and reflect them.",
+    "Most routers use two bands, and they behave very differently around obstacles. Stay for it.",
+    "At 2.4 gigahertz one wave is about 12 centimeters long, which slips around obstacles better.",
+    "Higher frequencies lose more strength when they hit walls, floors, and furniture.",
+    "That is why 5 gigahertz is quick nearby but fades fast through concrete.",
+    "Think of it as a trade, speed against reach, chosen per device.",
+    "Drywall barely matters. Brick, concrete, and metal are far worse, and wet walls hurt too.",
+    "A running microwave oven can disturb 2.4 gigahertz, because it works near that frequency.",
+    "So put the router somewhere central and high, and use 5 gigahertz for nearby devices.",
+    "Most weak spots are physics, not a broken router.",
+    "Did that surprise you, or did you know it? Tell me below, and follow for more."
+   ]
+  },
+  {
+   "id": "rjApn6HxlwA",
+   "slug": "why-your-pc-stutters",
+   "title": "Top 5: Why Your PC Stutters",
+   "series": "",
+   "date": "2026-11-16",
+   "public": true,
+   "topics": [
+    "fixes",
+    "games"
+   ],
+   "answer": "The usual causes are full graphics memory, full system memory, games on a hard drive, a hot processor and background apps. Lower the textures first, then watch temperature and memory while you play. Check those before you buy a faster chip.",
+   "sources": [],
+   "said": [
+    "Your PC doesn't stutter by accident. Here are five real reasons, ranked.",
+    "Stay to the end, because the number one cause surprises most people.",
+    "Number five: background apps quietly eat memory and processor time while you play.",
+    "Number four: when a chip gets too hot, it slows itself down to stay safe.",
+    "Number three: games streaming from a hard drive wait much longer than from an SSD.",
+    "At sixty frames per second, every frame gets about sixteen point seven milliseconds.",
+    "Number two: when memory runs out, Windows swaps data to disk, and frames hitch.",
+    "And number one: graphics memory runs out, so textures must be fetched mid-game.",
+    "Often, the fastest chip loses to a smaller, steadier pool of memory.",
+    "Check temperatures and memory before you spend money on a faster chip.",
+    "Follow for more tech. Which hurts more, heat or low memory?"
+   ]
+  },
+  {
+   "id": "NVFFRLzDasI",
+   "slug": "what-does-core-ultra-7-265k-mean",
+   "title": "What Does Core Ultra 7 265K Mean?",
+   "series": "Decoded #4",
+   "date": "2026-11-16",
+   "public": true,
+   "topics": [
+    "cpu",
+    "decode"
+   ],
+   "answer": "Core Ultra is the brand, 7 the tier, the first digit of the number the series, and the other two the model. K still means unlocked, and F still means no integrated graphics. Compare the whole number, not just the tier.",
+   "sources": [
+    {
+     "claim": "K means unlocked, and F needs a graphics card",
+     "url": "https://www.intel.com/content/www/us/en/processors/processor-numbers.html",
+     "quote": "F Requires discrete graphics"
+    }
+   ],
+   "said": [
+    "Intel dropped the i and changed its naming, so let's decode the new one.",
+    "It's the same idea as before, with a slightly new format. Stay for it.",
+    "Core Ultra is the brand, seven the tier, and the digits mark series and model.",
+    "The seven is still a tier, and a higher tier usually means more cores.",
+    "Intel's Core Ultra line offers up to four tiers, from three up to nine.",
+    "The first digit of the model number points to the series, replacing the old generation number.",
+    "K still means unlocked, and F still means no integrated graphics.",
+    "Laptop chips use different letters and different power.",
+    "So compare the full model number, not just the Ultra tier.",
+    "The series digit replaces the generation.",
+    "The new names are readable now.",
+    "So treat the digits as your guide.",
+    "Did you know that, or is it news? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "INFyvkQPitw",
+   "slug": "monitor-plugged-into-motherboard",
+   "title": "If You Own a PC, Check Where Your Monitor Is Plugged In",
+   "series": "Fix It Now #4",
+   "date": "2026-11-16",
+   "public": true,
+   "topics": [
+    "fixes",
+    "gpu",
+    "screens"
+   ],
+   "answer": "If the monitor cable goes to the motherboard, your graphics card sits idle and the weak built-in graphics do the work. Shut the PC down, move the cable to the ports on the big card with fans, and check in Task Manager that the GPU climbs during a game.",
+   "sources": [],
+   "said": [
+    "Look at the back of your PC. Is your monitor plugged into the right place?",
+    "Because plenty of people plug the cable into the motherboard, while the graphics card sits unused.",
+    "Most graphics cards have several video ports, often three DisplayPorts and one HDMI.",
+    "The graphics card is what actually renders your games. Stay for the last step.",
+    "Find the big card with fans and plug the monitor into its ports.",
+    "Motherboard ports usually belong to the processor's built-in graphics, which are weaker for gaming.",
+    "Symptoms: poor frame rates, GPU usage near zero in Task Manager, wrong graphics in settings.",
+    "In GPU-heavy games, the graphics card often works at ninety percent or more.",
+    "Shut the PC down before moving cables, then switch the monitor input if needed.",
+    "Open Task Manager, click Performance, pick your GPU, and watch it climb in a game.",
+    "One cable move can turn a stuttery mess into a smooth game.",
+    "So take thirty seconds and look at where your cable really goes.",
+    "Did that fix it, or still no luck? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "3DWE_F-bhSk",
+   "slug": "four-digit-passwords",
+   "title": "What If Every Password Was 4 Digits?",
+   "series": "",
+   "date": "2026-11-16",
+   "public": true,
+   "topics": [
+    "internet"
+   ],
+   "answer": "Every account would open in an instant, because there are only 10,000 codes to try. A phone PIN is safe only because the phone locks after a few mistakes. Length is what protects a password: each extra character multiplies the work, so a long phrase beats a clever short word.",
+   "sources": [],
+   "said": [
+    "What if every password on Earth was only four digits long?",
+    "There are only 10000 four digit codes, from zero zero zero zero to nine nine nine nine.",
+    "A computer can try every one of those codes in a blink. It gets worse.",
+    "The attack is a simple loop that tries each code and stops when one works.",
+    "Even a slow online attack finishes quickly, and an offline attack finishes instantly.",
+    "Lockouts after a few tries help online, but not when a database leaks.",
+    "Each extra digit multiplies the possibilities by ten, so length protects you quickly.",
+    "Ten thousand guesses is nothing to modern hardware.",
+    "A long passphrase has astronomically more combinations, which is why length beats cleverness.",
+    "A phone PIN is safe only because the device locks after a few wrong tries.",
+    "Would you notice, or never know? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "-eaA_XE6Ijo",
+   "slug": "history-of-ram",
+   "title": "50 Years of RAM in 60 Seconds",
+   "series": "Evolution #9",
+   "date": "2026-11-16",
+   "public": true,
+   "topics": [
+    "history",
+    "ram"
+   ],
+   "answer": "Memory went from 1 kilobit on a chip in 1970 to 64 GB on a single stick. Capacity and bandwidth grew enormously, but the time to fetch one value has barely changed. That is why modern processors lean so heavily on cache.",
+   "sources": [
+    {
+     "claim": "The Intel 1103 held 1 kilobit",
+     "url": "https://en.wikipedia.org/wiki/Intel_1103",
+     "quote": "developed two very similar 1024-bit chips"
+    }
+   ],
+   "said": [
+    "Computer memory went from a kilobit per chip to gigabytes per stick.",
+    "Dynamic memory began in 1970, then moved to synchronous designs and double data rate.",
+    "The 1103 stored just 1 kilobit, that is only 128 bytes, on a single chip.",
+    "DDR sends data on both clock edges, and each new version raised speed and cut power.",
+    "Newer generations came every few years, each faster and thriftier. Stay for it.",
+    "A single DDR5 module can hold 64 gigabytes, half a billion times more than the 1103.",
+    "Bandwidth and capacity per module have grown exponentially, though latency has barely changed.",
+    "Faster, bigger memory keeps your processor fed, which affects everything from games to editing.",
+    "Bandwidth soared, but the time to fetch one value has stayed around the same.",
+    "So today's memory is far larger, but each access takes about as long as before.",
+    "Did you see that coming, or not? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "rRWKHJH-2EQ",
+   "slug": "gta-vi-myths",
+   "title": "GTA VI Myth or Fact: What You Got Wrong",
+   "series": "Myth or Fact #4",
+   "date": "2026-11-15",
+   "public": true,
+   "topics": [
+    "games"
+   ],
+   "answer": "Before launch, Rockstar said that the boxed version holds a download code instead of a disc, that its characters are handcrafted, and that you carry two main weapons and two sidearms. The size of the map was only a report. Check the studio's own pages before you share a claim.",
+   "sources": [],
+   "said": [
+    "Some of what you believe about GTA VI is already wrong.",
+    "Let's test the beliefs, and the last one catches most people out.",
+    "First belief: the box holds a disc. Actually it holds a download code.",
+    "Rockstar swapped discs for codes to stop leaks, and you can preload early.",
+    "Next belief: the crowds are AI generated. Rockstar says they are handcrafted instead.",
+    "No procedural generation. Every NPC is handcrafted, with traits shaped by district and behavior.",
+    "Third belief: the old unlimited weapon inventory returns. It does not, there are strict limits now.",
+    "You carry two primary firearms and two sidearms. The rest stays in your vehicle.",
+    "Fourth belief: the map is three times bigger than Red Dead Redemption 2. Reported, not confirmed.",
+    "Reports say roughly three times the playable area of Red Dead Redemption 2.",
+    "Fifth belief: no microtransactions at launch. That one is true, Rockstar confirmed it.",
+    "Those are three confirmed points, straight from Rockstar.",
+    "Here is the catch from earlier: Xbox One can play it, but only via Xbox Cloud Gaming.",
+    "Most people never check the source, so check before you share the next myth.",
+    "Follow for more tech. Which shocked you more, the disc myth or the weapon limit?"
+   ]
+  },
+  {
+   "id": "jaiITZfVZz0",
+   "slug": "from-gta-v-to-gta-vi",
+   "title": "From GTA V to GTA VI: How Rockstar's Worlds Grew",
+   "series": "Evolution #8",
+   "date": "2026-11-15",
+   "public": true,
+   "topics": [
+    "games",
+    "history"
+   ],
+   "answer": "Each Rockstar world packed in more than the last: from 55,000 character animations in GTA V to 300,000 in Red Dead Redemption 2 and, according to the studio, over 600,000 in GTA VI. The team that makes them grew as well.",
+   "sources": [],
+   "said": [
+    "Rockstar went from fifty-five thousand NPC animations to over six hundred thousand.",
+    "Here is how three open worlds grew, and the last number is the one nobody expected.",
+    "Grand Theft Auto V in 2013, Red Dead Redemption 2 in 2018, then GTA VI.",
+    "Grand Theft Auto V shipped with 55,000 unique NPC animations, which was already a lot.",
+    "Red Dead Redemption 2 pushed that to 300,000, with a volumetric clouds and fog system on top.",
+    "And GTA VI now has over 600,000 unique NPC animations, double what Red Dead Redemption 2 had.",
+    "In between, Rockstar confirmed the game, revealed it, and broke trailer records.",
+    "Fog and clouds in Red Dead became a world that is much more localised and persistent.",
+    "Now the last number: the team grew from 2,441 people to 4,711, across twelve offices.",
+    "Each Rockstar open world has packed in more animation, more weather and more people than the last.",
+    "From fifty-five thousand animations to over six hundred thousand in just two generations.",
+    "Follow for more tech. Does GTA VI need to be bigger or deeper?"
+   ]
+  },
+  {
+   "id": "AMNj8KIbXGE",
+   "slug": "gta-vi-crowds",
+   "title": "How GTA VI Handles Massive Crowds Without Crashing",
+   "series": "",
+   "date": "2026-11-15",
+   "public": true,
+   "topics": [
+    "games"
+   ],
+   "answer": "The studio says its characters are handcrafted, with different bodies. Instead of recording every animation for every height, the engine adapts one animation to each skeleton as the game runs. The hard part that remains is the processor, which has to simulate all those people at once.",
+   "sources": [],
+   "said": []
+  },
+  {
+   "id": "ADFZ3XHGNJ8",
+   "slug": "gta-vi-weather",
+   "title": "How GTA VI Changes Dynamic Weather Forever",
+   "series": "",
+   "date": "2026-11-15",
+   "public": true,
+   "topics": [
+    "games"
+   ],
+   "answer": "The weather of GTA VI is local: it can rain on one part of the map and not on another, with storms that cut visibility, puddles that stay and water that runs off the roofs. It builds on the clouds and fog of Red Dead Redemption 2.",
+   "sources": [],
+   "said": []
+  },
+  {
+   "id": "lDpGZikic6U",
+   "slug": "cpu-vs-gpu",
+   "title": "CPU vs GPU: Core i9 Against RTX 4090",
+   "series": "Spec Duel #6",
+   "date": "2026-11-14",
+   "public": true,
+   "topics": [
+    "cpu",
+    "gpu"
+   ],
+   "answer": "Neither is better, they do different work. A processor has a few very fast cores that can handle anything, and a graphics card has thousands of simple ones that do the same job together. Drawing millions of pixels suits the second, and running the game's logic suits the first.",
+   "sources": [],
+   "said": [
+    "A top processor and a top graphics card are built very differently. Four rounds.",
+    "Round one, core count. The Core i9 has 24 cores, while the RTX 4090 has 16384, so the graphics card wins. Stay for it.",
+    "Round two, clock speed. The Core i9 boosts up to about 5800 megahertz, and the RTX 4090 about 2520, so the processor wins.",
+    "Round three, memory bandwidth. A typical dual channel setup gives the processor about 90 gigabytes per second, while the RTX 4090 reaches 1008.",
+    "Round four, power, lower wins. The Core i9 peaks around 253 watts, and the RTX 4090 is rated near 450, so the processor wins.",
+    "The processor is a few brilliant workers, while the graphics card is a huge crowd doing simple jobs together.",
+    "So neither is better overall. They are built for different kinds of work.",
+    "Team Core i9-13900K or team RTX 4090? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "e0ppeA4BJQI",
+   "slug": "100-ghz-cpu",
+   "title": "What If a CPU Ran at 100 GHz?",
+   "series": "",
+   "date": "2026-11-14",
+   "public": true,
+   "topics": [
+    "cpu",
+    "cooling"
+   ],
+   "answer": "It would burn, and it would trip over itself. At 100 GHz light travels only 3 millimeters per tick, so a signal could not cross the chip in time, and heat would soar. That is why speed now comes from more cores, more cache and better design.",
+   "sources": [],
+   "said": [
+    "What if your processor ran at one hundred gigahertz?",
+    "Each clock tick would last only ten trillionths of a second.",
+    "In that time, light travels only about 3 millimeters. It gets worse.",
+    "A processor is over ten millimeters wide, so a signal could not cross it in one tick.",
+    "The chip would need many changes, and every one adds heat, delay, or design complexity.",
+    "Power grows with frequency and with voltage squared, so heat would skyrocket.",
+    "Past a few gigahertz, every extra bit of speed costs far more power than the last.",
+    "A chip like that would burn itself out without extreme cooling.",
+    "So designers use many cores at moderate speed, and spread the work and the heat.",
+    "Modern speed comes from clever design, cache, and parallel work, not from raw gigahertz.",
+    "Would you notice, or never know? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "_K9uut25S8s",
+   "slug": "what-does-core-i7-14700kf-mean",
+   "title": "What Does Core i7-14700KF Actually Mean?",
+   "series": "Decoded #3",
+   "date": "2026-11-14",
+   "public": true,
+   "topics": [
+    "cpu",
+    "decode"
+   ],
+   "answer": "i7 is the tier, 14 the generation and 700 the model. K means unlocked for overclocking and F means no integrated graphics, so a KF chip needs a graphics card to show anything on screen. Always read the suffix before you buy.",
+   "sources": [
+    {
+     "claim": "K means unlocked, and F needs a graphics card",
+     "url": "https://www.intel.com/content/www/us/en/processors/processor-numbers.html",
+     "quote": "F Requires discrete graphics"
+    }
+   ],
+   "said": [
+    "Core i7 14700 KF is a mouthful, but it reads like a sentence.",
+    "Each piece is a clue about the tier, the age, and the features.",
+    "I seven is the tier, fourteen the generation, seven hundred the model, K and F features.",
+    "The i number is the tier, and a higher tier usually means more cores.",
+    "Fourteen means the fourteenth generation, which arrived in twenty twenty-three. Stay for the last part.",
+    "Inside a generation, a bigger model number generally means a faster chip.",
+    "K means unlocked for overclocking, F means no built-in graphics, and T means low power.",
+    "If you don't have a graphics card, avoid the F.",
+    "Without built-in graphics, an F chip needs a graphics card to show anything.",
+    "That's the whole name.",
+    "Any Intel Core name is now readable.",
+    "So always check the suffix before you buy.",
+    "Did you know that, or is it news? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "shhnke_fWL4",
+   "slug": "why-usb-never-fits-first-time",
+   "title": "Why USB Plugs Never Fit On The First Try",
+   "series": "Everyday Tech #6",
+   "date": "2026-11-12",
+   "public": true,
+   "topics": [
+    "peripherals",
+    "history"
+   ],
+   "answer": "The classic USB-A plug works only one way round, because its contacts sit on one side, but the outside looks almost the same both ways. So you guess, and often guess wrong. USB-C mirrors its contacts, so either way up works.",
+   "sources": [
+    {
+     "claim": "USB-C is reversible",
+     "url": "https://en.wikipedia.org/wiki/USB-C",
+     "quote": "24-pin reversible connector"
+    }
+   ],
+   "said": [
+    "You plugged it in wrong. Again. Why does a USB plug never fit first try?",
+    "It's not bad luck. The classic USB-A plug only works one way around.",
+    "Inside the port, there's a thin plastic tongue with contacts on just one side.",
+    "Flip the plug the wrong way, and the contacts simply don't meet.",
+    "The problem is that the plug looks almost perfectly symmetrical. Stay for the catch.",
+    "You can't tell which side is up behind a desk in the dark. So you guess. Fail.",
+    "Flip it. Fail again. Flip it back, and it slides in. That third try isn't magic.",
+    "It's just the cost of a connector designed to be cheap and simple, decades ago.",
+    "The newer USB-C connector is different. Its contacts are mirrored, so either way up works.",
+    "Wild, right? Engineers finally gave up on teaching humans which side is up.",
+    "Did that surprise you, or did you know it? Tell me below, and follow for more."
+   ]
+  },
+  {
+   "id": "OVBLv47vUWw",
+   "slug": "gps-without-atomic-clocks",
+   "title": "What If GPS Had No Atomic Clocks?",
+   "series": "",
+   "date": "2026-11-12",
+   "public": true,
+   "topics": [
+    "internet",
+    "history"
+   ],
+   "answer": "Your map would drift away within hours. GPS finds you by timing signals that travel at the speed of light, so a millionth of a second is an error of about 300 meters. Even the atomic clocks need a daily correction of 38 microseconds because of relativity.",
+   "sources": [
+    {
+     "claim": "GPS clocks run 38 microseconds a day fast",
+     "url": "https://en.wikipedia.org/wiki/Global_Positioning_System",
+     "quote": "run 38 microseconds faster per day"
+    }
+   ],
+   "said": [
+    "What if GPS satellites used ordinary clocks instead of atomic ones?",
+    "GPS finds you by timing signals, and light travels about 300000 kilometers every second.",
+    "A single microsecond of timing error is roughly 300 meters of position error. It gets worse.",
+    "Normal clocks drift by far more than that, and drift keeps growing as hours pass.",
+    "Even with perfect clocks, satellite clocks run slightly fast compared with clocks on the ground.",
+    "That gap is about 38 microseconds per day, which engineers must correct for.",
+    "Left uncorrected, the position error would grow steadily, by roughly eleven kilometers each day.",
+    "Your map would drift away from reality within hours.",
+    "That is why every GPS satellite carries extremely stable atomic clocks, and checks them from the ground.",
+    "So your phone map quietly depends on both atomic clocks and relativity.",
+    "Would you notice, or never know? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "2p46w3Ulm6E",
+   "slug": "ram-sticks-in-the-wrong-slots",
+   "title": "Why Your Two RAM Sticks May Be in the Wrong Slots",
+   "series": "Fix It Now #3",
+   "date": "2026-11-12",
+   "public": true,
+   "topics": [
+    "ram",
+    "fixes",
+    "build"
+   ],
+   "answer": "With two sticks, most boards want the second and fourth slots, counting from the processor. That turns on dual channel, which roughly doubles the memory bandwidth. Your manual has the final word, and CPU-Z shows whether both channels are active.",
+   "sources": [
+    {
+     "claim": "Dual channel doubles memory bandwidth, in theory",
+     "url": "https://en.wikipedia.org/wiki/Multi-channel_memory_architecture",
+     "quote": "dual-channel configurations double the memory bandwidth"
+    }
+   ],
+   "said": [
+    "You have two sticks of RAM, but they might be sitting in the wrong slots.",
+    "Because on most boards, dual channel only turns on when sticks use the right slots.",
+    "Done right, the processor talks to both sticks at once, using two channels instead of one.",
+    "Which can roughly double the memory bandwidth. Stay for it.",
+    "Check the labels. With two sticks, many manuals say use the second and fourth slots.",
+    "Layouts vary, so the manual is the final answer, and it takes a minute.",
+    "Task Manager shows the slots used, and a free tool like CPU-Z shows the channel mode.",
+    "With one stick you get roughly fifty percent of what a matched pair delivers.",
+    "Integrated graphics benefit most, because they borrow system memory and need the bandwidth.",
+    "When you upgrade, buy a matched kit with the same speed and timings.",
+    "Same memory, same money, just plugged in the right places.",
+    "So open your case once and check where the pair sits.",
+    "Did that fix it, or still no luck? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "0LYpvOikBZA",
+   "slug": "history-of-smartphones",
+   "title": "15 Years of Smartphones in 60 Seconds",
+   "series": "Evolution #6",
+   "date": "2026-11-12",
+   "public": true,
+   "topics": [
+    "history",
+    "phones"
+   ],
+   "answer": "The modern smartphone began with the iPhone in 2007, and Android followed. In a few years phones replaced cameras, maps, music players and wallets. The first iPhone had 128 MB of memory; many phones now carry 8 GB, more than sixty times as much.",
+   "sources": [],
+   "said": [
+    "In just fifteen years, the phone became the most powerful gadget in your life.",
+    "The modern smartphone began with the iPhone, then Android followed, then the screens got sharper.",
+    "The original iPhone had only 128 megabytes of memory. Stay for the last one.",
+    "They replaced cameras, maps, music players, and eventually our wallets.",
+    "Newer phones added faces as passwords, bendable screens, and emergency messaging by satellite.",
+    "A modern flagship carries 8 gigabytes, around sixty times more than the first one.",
+    "Processor power and camera quality improved dramatically with every generation.",
+    "Phones swallowed many devices, because one screen and one chip could do all of those jobs.",
+    "Today's phones outperform the desktop computers of not so long ago.",
+    "So the smartphone is the most successful computer ever built, with billions in use.",
+    "Did you see that coming, or not? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "kyO7gkJ8nv0",
+   "slug": "hdd-vs-ssd",
+   "title": "HDD vs SSD: Four Rounds",
+   "series": "Spec Duel #5",
+   "date": "2026-11-11",
+   "public": true,
+   "topics": [
+    "storage"
+   ],
+   "answer": "Put Windows and your games on an SSD, and use a hard drive for bulk storage. The SSD finds data about a hundred times sooner, which is what makes a PC feel fast. The hard drive still stores more for less money, so many people use both.",
+   "sources": [],
+   "said": [
+    "Hard drives and SSDs both store your files. Let us see who wins four rounds.",
+    "Round one, access delay, lower wins. A hard drive needs about 10 milliseconds to find data, an SSD about 0.1, so the SSD wins.",
+    "Round two, sequential speed. A hard drive reads roughly 150 megabytes per second, while a SATA SSD reaches around 550, so the SSD wins.",
+    "Round three, the largest drive you can buy. A hard drive reaches about 24 terabytes, SSDs around 8, so the hard drive wins.",
+    "The last round, price per terabyte, lower wins. A hard drive costs about 20 dollars, an SSD 70, so the hard drive wins.",
+    "So the SSD wins on speed, and the hard drive on bulk storage. Many people use both in one computer.",
+    "The SSD feels faster, and the hard drive stores more for less, so each has a job.",
+    "Team HDD or team SSD? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "S9QT9pIujYE",
+   "slug": "internet-without-dns",
+   "title": "What If the Internet Had No DNS?",
+   "series": "",
+   "date": "2026-11-11",
+   "public": true,
+   "topics": [
+    "internet"
+   ],
+   "answer": "You would have to type a number for every site, because computers find each other by address and not by name. Those numbers change, so even your bookmarks would break. DNS translates each name for you in a few milliseconds, every time you click.",
+   "sources": [
+    {
+     "claim": "IPv4 allows 4,294,967,296 addresses",
+     "url": "https://en.wikipedia.org/wiki/IPv4",
+     "quote": "provides 4,294,967,296"
+    }
+   ],
+   "said": [
+    "What if the internet forgot how to turn names into numbers?",
+    "Typing a website name would do nothing, because computers only route by number. It gets worse.",
+    "Instead of a name, you would have to type a numeric address for every site.",
+    "The older address format allows about 4.3 billion addresses, far too many to remember.",
+    "Bookmarks, search results, and email would all depend on memorizing addresses that can change.",
+    "Servers move and change addresses often, so yesterday's number could be wrong today.",
+    "The more sites you visit, the faster the whole idea becomes impossible.",
+    "Without names, most of the web would feel lost to ordinary people.",
+    "The Domain Name System quietly translates names into numbers in a few milliseconds.",
+    "So every click starts with a lookup you never notice, billions of times a day.",
+    "Would you notice, or never know? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "rmJoVIoInDA",
+   "slug": "warm-phone-charger",
+   "title": "Why Your Phone Charger Feels Warm",
+   "series": "Silicon Files #4",
+   "date": "2026-11-10",
+   "public": true,
+   "topics": [
+    "phones"
+   ],
+   "answer": "It is physics, not a defect. The charger turns the high voltage of the wall into the few volts your phone wants, and a part of the energy always escapes as heat. Warm is normal. Too hot to hold can mean a bad cable or a poor charger, so replace it.",
+   "sources": [],
+   "said": [
+    "Your phone charger feels warm, and that is not a defect. It is physics.",
+    "The outlet sends alternating current, but your battery needs low voltage direct current. Stay for the catch.",
+    "In much of the world that is about 230 volts, while your phone wants roughly 5.",
+    "Inside, a circuit converts it to direct current, switches it fast, and steps the voltage down.",
+    "But no conversion is perfect, and the leftover energy has to go somewhere.",
+    "A good charger wastes around 10 percent, so about 90 percent reaches your phone.",
+    "And that wasted slice warms the plastic case and the air around it.",
+    "Feed it twenty watts, eighteen reach the battery, and the missing two warm your hand.",
+    "Faster charging pushes more power through, so more gets wasted as heat.",
+    "Warm is normal. But too hot to hold can mean a bad cable or cheap unit.",
+    "So use a certified charger, give it air, and replace frayed cables.",
+    "In the end, heat is simply energy that took the wrong exit.",
+    "Did that surprise you, or did you know it? Tell me below, and follow for more."
+   ]
+  },
+  {
+   "id": "Hz61_Sk0Vl0",
+   "slug": "ram-slower-than-you-paid-for",
+   "title": "Your RAM Might Be Slower Than You Paid For",
+   "series": "Fix It Now #2",
+   "date": "2026-11-10",
+   "public": true,
+   "topics": [
+    "ram",
+    "fixes"
+   ],
+   "answer": "New memory starts at a safe, slower speed until you turn on its rated profile. Enter the BIOS, find XMP (EXPO on AMD boards) and pick the first profile. Then check the speed in Task Manager, under Performance and Memory. Most games gain a few percent.",
+   "sources": [],
+   "said": [
+    "You bought fast memory, but your PC may be running it at a much lower speed.",
+    "Here's why: new memory boots at a safe default until you enable its rated profile.",
+    "A kit sold as six thousand can quietly run at forty-eight hundred.",
+    "And the fix is a single switch in your BIOS. Stay for it.",
+    "Restart into your BIOS, find XMP, or EXPO on AMD boards, and pick the first profile.",
+    "And since it's a BIOS change, note the old value so you can undo it.",
+    "Back in Windows, open Task Manager, then Performance, then Memory, and read the speed.",
+    "From forty-eight hundred to six thousand is about twenty-five percent more bandwidth.",
+    "Most games gain only a few percent, mostly when the processor is the limit.",
+    "If it won't boot, clear the CMOS with the jumper or battery and start with defaults.",
+    "That's speed you already paid for, just sitting behind a setting.",
+    "So take a minute today and check what your memory is really doing.",
+    "Did that fix it, or still no luck? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "0caR-qUSxAU",
+   "slug": "history-of-game-consoles",
+   "title": "45 Years of Game Consoles in 60 Seconds",
+   "series": "Evolution #5",
+   "date": "2026-11-10",
+   "public": true,
+   "topics": [
+    "games",
+    "history"
+   ],
+   "answer": "Consoles went from the 128 bytes of memory in the Atari 2600 to 16 GB in the PlayStation 5. Discs and 3D chips turned flat screens into worlds, high definition arrived with the Xbox 360, and fast SSDs changed how those worlds load.",
+   "sources": [
+    {
+     "claim": "The Atari 2600 had 128 bytes of memory",
+     "url": "https://en.wikipedia.org/wiki/Atari_2600",
+     "quote": "The console has 128 bytes of RAM"
+    }
+   ],
+   "said": [
+    "Consoles went from blocky pixels to cinematic worlds in under half a century.",
+    "Three machines defined the early years: Atari, the NES, and the first PlayStation.",
+    "The Atari 2600 had just 128 bytes of RAM, less than a short text message.",
+    "Discs and 3D chips let developers build worlds instead of flat screens. Stay for the last one.",
+    "High definition arrived with Xbox 360, then consoles grew into powerful PCs.",
+    "The PlayStation 5 packs 16 gigabytes of memory, over a hundred million times more than the Atari.",
+    "Each generation roughly multiplied graphics power, and detail rose with it.",
+    "Beyond power, new tech reshaped how we play, from storage to online services.",
+    "Today's games can take over a hundred gigabytes, a number that was unimaginable in 1977.",
+    "So each generation did not just look better, it changed what games could be.",
+    "Did you see that coming, or not? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "zydoFjBdeo0",
+   "slug": "what-3nm-really-means",
+   "title": "The 3nm Chip Trap Nobody Explains",
+   "series": "",
+   "date": "2026-11-09",
+   "public": true,
+   "topics": [
+    "cpu",
+    "decode"
+   ],
+   "answer": "It is the name of a manufacturing generation, not a measurement. In a 3 nm chip the gates of the transistors are about 48 nanometers apart, and each company names its own processes. Judge a chip by its measured speed and power use, not by the number.",
+   "sources": [
+    {
+     "claim": "\"3 nm\" is a marketing term, and the gates are 48 nm apart",
+     "url": "https://en.wikipedia.org/wiki/3_nm_process",
+     "quote": "is used primarily as a marketing term by individual microchip manufacturers"
+    }
+   ],
+   "said": []
+  },
+  {
+   "id": "qfpcfrCZqEM",
+   "slug": "web-without-encryption",
+   "title": "What If Every Website Had No Encryption?",
+   "series": "",
+   "date": "2026-11-09",
+   "public": true,
+   "topics": [
+    "internet"
+   ],
+   "answer": "Anyone on the same Wi-Fi could read your passwords and the pages you visit, and anyone along the way could change them. HTTPS scrambles the traffic, so others see only noise and any change is noticed. Your browser warns you when a page does not use it.",
+   "sources": [
+    {
+     "claim": "HTTPS protects against eavesdropping and tampering",
+     "url": "https://en.wikipedia.org/wiki/HTTPS",
+     "quote": "protects the communications against eavesdropping and tampering"
+    }
+   ],
+   "said": [
+    "What if every website sent everything as plain readable text?",
+    "Anyone on the same coffee shop Wi-Fi could read what you send and receive.",
+    "Your username, your password, and the pages you visit would all be visible. It gets worse.",
+    "The risk would not stop at the cafe, because data crosses many networks on its way.",
+    "Worse, someone along the way could alter a page, inject ads, or swap a download.",
+    "The farther your data travels, the more hands it passes through, and the more chances to tamper.",
+    "You could not trust that a page was private or unchanged.",
+    "HTTPS scrambles the traffic, so outsiders see only noise and cannot alter it unnoticed.",
+    "Today, most web traffic is encrypted, and browsers warn you when a page is not.",
+    "Would you notice, or never know? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "lMLLG7N0OAU",
+   "slug": "144hz-monitor-running-at-60hz",
+   "title": "Your 144Hz Monitor Might Be Running at 60Hz",
+   "series": "Fix It Now #1",
+   "date": "2026-11-09",
+   "public": true,
+   "topics": [
+    "fixes",
+    "screens"
+   ],
+   "answer": "Windows often keeps 60 Hz until you change it. Open Settings, System, Display, Advanced display, and choose the highest refresh rate in the list. If the one on the box is missing, try a DisplayPort cable and update the graphics driver.",
+   "sources": [
+    {
+     "claim": "Where Windows keeps the refresh rate setting",
+     "url": "https://support.microsoft.com/en-us/windows/change-the-refresh-rate-on-your-monitor-in-windows-c8ea729e-0678-015c-c415-f806f04aae5a",
+     "quote": "Select Start > Settings > System > Display > Advanced display"
+    }
+   ],
+   "said": [
+    "You paid for a hundred forty-four hertz, but your screen might still run at sixty.",
+    "Here's the thing: Windows often keeps a default refresh rate until you change it yourself.",
+    "So you may be using only sixty of your hundred forty-four hertz.",
+    "And it takes about a minute to check. The last step matters.",
+    "Open Settings, go to System, then Display, then Advanced display, and find the refresh rate.",
+    "Then pick the highest refresh rate your monitor offers, usually the one on the box.",
+    "If it's missing, check the cable, try DisplayPort, and update your graphics driver.",
+    "At a hundred forty-four hertz, frames last about seven milliseconds instead of seventeen.",
+    "Shooters and racing games show the difference most, while slow games change much less.",
+    "To prove it worked, drag a window around and feel the smoothness.",
+    "That's a free upgrade hiding inside a menu you already own.",
+    "So before you blame the hardware, check the refresh rate first.",
+    "Did that fix it, or still no luck? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "j3omAP-1mLQ",
+   "slug": "why-big-gpu-chips-cost-more",
+   "title": "Why Giant GPU Chips Cost So Much More",
+   "series": "",
+   "date": "2026-11-09",
+   "public": true,
+   "topics": [
+    "gpu"
+   ],
+   "answer": "Fewer big chips fit on a silicon wafer, and each one is more likely to catch a defect. The wafer costs about the same either way, so the few good giants share the whole bill. A chip four times larger can cost many times more.",
+   "sources": [],
+   "said": []
+  },
+  {
+   "id": "ULAsdC-2W2w",
+   "slug": "what-does-rtx-5070-ti-mean",
+   "title": "What Does RTX 5070 Ti Actually Mean?",
+   "series": "Decoded #1",
+   "date": "2026-11-09",
+   "public": true,
+   "topics": [
+    "gpu",
+    "decode"
+   ],
+   "answer": "RTX is the brand, 50 the generation, 70 the tier, and Ti a faster version of that tier. Compare both numbers: a high tier from an older generation can still beat a low tier from a new one.",
+   "sources": [],
+   "said": [
+    "RTX 5070 Ti sounds like a secret code, but you can read it in seconds.",
+    "Every piece of that name tells you something, once you know the pattern. Stay for it.",
+    "RTX is the brand, fifty is the generation, seventy the tier, and Ti a faster variant.",
+    "The first two digits name the generation, so a fifty series is newer than a forty.",
+    "Most generations climb in steps from fifty up to ninety, about five tiers.",
+    "Within one generation, a higher tier number means a faster card.",
+    "A Ti or Super suffix marks a faster version of the same tier.",
+    "So compare both numbers, the series and the tier, before you compare cards.",
+    "A bigger tier from an older series can still beat a smaller tier from a newer one.",
+    "Tier and generation tell you most of the story.",
+    "Now any NVIDIA name is a puzzle you can solve.",
+    "So next time, break the name into its parts.",
+    "Did you know that, or is it news? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "2WsJe5oTBPU",
+   "slug": "history-of-storage",
+   "title": "70 Years of Storage in 60 Seconds",
+   "series": "Evolution #4",
+   "date": "2026-11-09",
+   "public": true,
+   "topics": [
+    "history",
+    "storage"
+   ],
+   "answer": "In 1956 IBM's RAMAC stored about 5 MB on fifty large disks, in a machine that weighed over a ton. Floppies, compact discs, flash drives and SSDs each fitted more into less space for less money. The largest hard drives now hold about 30 TB.",
+   "sources": [
+    {
+     "claim": "The RAMAC stored 5 million characters on fifty disks",
+     "url": "https://en.wikipedia.org/wiki/IBM_305_RAMAC",
+     "quote": "stored 5 million alphanumeric characters"
+    }
+   ],
+   "said": [
+    "Seventy years ago, five megabytes filled a machine the size of two refrigerators.",
+    "Three early steps shaped storage: the first hard drive, the floppy disk, and the compact disc.",
+    "IBM's RAMAC stored roughly 5 megabytes on fifty large spinning platters. Stay for the last one.",
+    "Over the decades, each new format held more data in less space, and cost far less.",
+    "Then storage became portable, with flash drives, terabyte hard drives, and denser flash chips.",
+    "Today's biggest hard drives hold about 30 terabytes, millions of times more than RAMAC.",
+    "Capacity per drive has grown exponentially for decades, though the pace is slowing a little.",
+    "Cheap, dense storage made possible things that were science fiction in the fifties.",
+    "Every year, the world creates far more data than the year before.",
+    "So the story of storage is the story of making bits smaller, cheaper, and faster.",
+    "Did you see that coming, or not? Tell me below, and follow for more tech."
+   ]
+  },
+  {
+   "id": "uhHVtOb1aXU",
+   "slug": "why-ram-costs-more",
+   "title": "Why AI Is Making Your RAM Cost More",
+   "series": "",
+   "date": "2026-11-08",
+   "public": true,
+   "topics": [
+    "ram",
+    "prices"
+   ],
+   "answer": "AI servers need a special stacked memory called HBM, and it comes out of the same factories as yours. Three companies make almost all the memory in the world, and a new factory takes years to build. Buy only the capacity you need, and compare prices for a few weeks.",
+   "sources": [],
+   "said": []
+  },
+  {
+   "id": "kDs8Z0wuno8",
+   "slug": "gta-6-on-consoles-first",
+   "title": "Why GTA 6 Launches on Console First",
+   "series": "",
+   "date": "2026-11-08",
+   "public": true,
+   "topics": [
+    "games"
+   ],
+   "answer": "Mostly it is engineering. A console is one fixed machine, so the team can tune the game for a single target, while a PC version has to run on thousands of combinations of parts and drivers. A later PC version can also start from problems already solved.",
+   "sources": [],
+   "said": []
+  },
+  {
+   "id": "wAl-WzVwFfI",
+   "slug": "history-of-cpus",
+   "title": "50 Years of CPUs in 60 Seconds",
+   "series": "",
+   "date": "2026-11-07",
+   "public": true,
+   "topics": [
+    "cpu",
+    "history"
+   ],
+   "answer": "The Intel 4004 of 1971 had 2,300 transistors, and Apple's M1 has 16 billion. When heat stopped clock speeds from climbing, makers put several cores on one chip instead. Today the gains come from better design and efficiency.",
+   "sources": [
+    {
+     "claim": "The Intel 4004 had 2,300 transistors",
+     "url": "https://en.wikipedia.org/wiki/Intel_4004",
+     "quote": "allowing a single chip to contain 2,300 transistors"
+    },
+    {
+     "claim": "Apple's M1 has 16 billion transistors",
+     "url": "https://en.wikipedia.org/wiki/Apple_M1",
+     "quote": "the original M1 has about 16 billion transistors"
+    }
+   ],
+   "said": [
+    "From a calculator chip to a processor with billions of transistors, in just fifty years.",
+    "Four early chips set the stage, from the first microprocessor to the one that put speed on every desk.",
+    "The 4004 had only about 2300 transistors, and ran at under one megahertz.",
+    "Heat limited clock speeds, so makers started putting several cores on one chip.",
+    "Multicore reached the mainstream, AMD returned with Ryzen, and Apple shipped its own chip for Macs.",
+    "Apple's M1 packs about 16 billion transistors, millions of times more than the 4004.",
+    "Transistor counts have doubled about every two years, a trend known as Moore's law.",
+    "More transistors meant more features, from graphics on the chip to artificial intelligence engines.",
+    "Today's gains come from design and efficiency, not just higher clock speeds.",
+    "So the processor in your pocket outclasses the room sized machines of the sixties.",
+    "What was your first processor? Tell me below, and follow for more tech history."
+   ]
+  },
+  {
+   "id": "u305j9r30wU",
+   "slug": "ryzen-7-7800x3d-vs-7700x",
+   "title": "Ryzen 7800X3D vs 7700X: Is Cache King?",
+   "series": "",
+   "date": "2026-11-07",
+   "public": true,
+   "topics": [
+    "cpu"
+   ],
+   "answer": "For games, take the 7800X3D. The 7700X has a higher clock, uses less power and cost less at launch, but the other has three times the L3 cache, and games reuse the same data all the time. For everyday work the 7700X is enough.",
+   "sources": [],
+   "said": [
+    "Two Ryzen chips with eight cores each. Let us compare four numbers.",
+    "Round one, L3 cache. The 7800X3D has 96 megabytes thanks to stacked cache, and the 7700X has 32, so the X3D wins easily.",
+    "Round two, boost clock. The 7800X3D reaches about 5 gigahertz, and the 7700X about 5.4, so the plain chip wins this one.",
+    "Round three, rated power, where lower wins. The 7800X3D is listed at 120 watts, and the 7700X at 105, so the 7700X wins.",
+    "Round four, launch price, where lower wins. The 7800X3D launched at 449 dollars, and the 7700X at 399, so the 7700X wins again.",
+    "Games reuse lots of small data, so a big cache keeps it close and reduces waiting on slower memory.",
+    "The cheaper chip takes three rounds, yet the extra cache often wins in actual games.",
+    "Do you care about cache? Tell me below, and follow for more tech truths."
+   ]
+  },
+  {
+   "id": "Yv97sQ0IAvo",
+   "slug": "ram-as-slow-as-a-hard-drive",
+   "title": "What If Your RAM Was as Slow as a Hard Drive?",
+   "series": "",
+   "date": "2026-11-07",
+   "public": true,
+   "topics": [
+    "ram"
+   ],
+   "answer": "The computer would work, but nobody could use it. Memory answers in about 80 nanoseconds and a hard drive in about 10 milliseconds, more than a hundred thousand times slower. Programs ask memory for something billions of times a second, so everything would freeze.",
+   "sources": [],
+   "said": [
+    "What if your memory was as slow as a hard drive?",
+    "Every program would constantly stop and wait, because memory is where your active work lives.",
+    "Today, RAM answers in about 80 nanoseconds, a few billionths of a second.",
+    "A hard drive needs about 10 milliseconds, roughly 125000 times longer than that.",
+    "So a read that takes 80 nanoseconds would stretch into ten million nanoseconds.",
+    "Games would stutter, browsers would freeze, and even moving the mouse could feel sticky.",
+    "Add up billions of reads every second, and the waiting time simply explodes.",
+    "The computer would technically work, but in practice it would be unusable.",
+    "That is why chips keep small, very fast caches that hold the data you use most.",
+    "Layers of fast memory hide the slow parts, so storage speed rarely blocks you.",
+    "What would you slow down to see what happens? Tell me below, and follow for more tech truths."
+   ]
+  },
+  {
+   "id": "YriCrI71FWM",
+   "slug": "history-of-game-graphics",
+   "title": "50 Years of Game Graphics in 60 Seconds",
+   "series": "",
+   "date": "2026-11-07",
+   "public": true,
+   "topics": [
+    "games",
+    "history",
+    "gpu"
+   ],
+   "answer": "Games went from the two bars and a dot of Pong to pictures that look almost real. DOOM made fast 3D popular, Quake used true polygons, dedicated chips took over the drawing, and then came ray tracing and frames made by AI. Good art still beats raw realism.",
+   "sources": [],
+   "said": [
+    "Game graphics went from two bars and a dot to near photorealism.",
+    "Pong began it, DOOM brought fast pseudo 3D, and Quake brought true polygons.",
+    "DOOM ran on a computer with just 4 megabytes of RAM.",
+    "Dedicated 3D chips took over drawing, and games grew richer every year.",
+    "Physics arrived with Half-Life 2, then ray tracing and AI generated frames came later.",
+    "Many modern games recommend about 16 gigabytes of RAM, four thousand times more.",
+    "Each step added detail, from lighting and shadows to materials and reflections.",
+    "Modern games use clever shortcuts to look real while staying fast.",
+    "Great art direction can beat raw realism, which is why old games can still look good.",
+    "So graphics did not just get sharper, they became part of how stories are told.",
+    "What game blew your mind? Tell me below, and follow for more tech history."
+   ]
+  },
+  {
+   "id": "71uDk10ma0Q",
+   "slug": "cpu-without-branch-prediction",
+   "title": "What If CPUs Could Not Predict Branches?",
+   "series": "",
+   "date": "2026-11-07",
+   "public": true,
+   "topics": [
+    "cpu"
+   ],
+   "answer": "It would keep stopping. A processor works like an assembly line, and programs ask a question every few instructions. Instead of waiting for each answer it guesses, starts on the likely path, and throws the work away when it was wrong. The guesses are right more than nine times in ten.",
+   "sources": [],
+   "said": [
+    "What if your processor never tried to guess what comes next?",
+    "Programs constantly ask questions like, is this number bigger, and then choose a path.",
+    "A processor works like an assembly line, with many instructions in progress at the same time.",
+    "Without a guess, the line would stop until each decision was fully resolved.",
+    "Modern processors have a pipeline of around 15 to 20 stages, so waiting is costly.",
+    "The processor must pick a path before it knows whether the condition is true.",
+    "Branches appear every few instructions, so constant stalling would cut speed dramatically.",
+    "So processors predict the outcome and run ahead, and wrong guesses cost only a few cycles.",
+    "Modern predictors are right more than ninety percent of the time on typical code.",
+    "So a bit of educated guessing keeps the assembly line moving.",
+    "Did you know CPUs guess? Tell me below, and follow for more tech truths."
+   ]
+  },
+  {
+   "id": "5azedC7nvSk",
+   "slug": "60-fps-cap-feels-better",
+   "title": "Why A 60 FPS Cap Can Feel Better Than Uncapped",
+   "series": "",
+   "date": "2026-11-07",
+   "public": true,
+   "topics": [
+    "games",
+    "fixes"
+   ],
+   "answer": "Your eyes notice uneven frames more than a lower number. A steady 60 can feel better than a 90 that jumps up and down, because every frame arrives on time. A cap also cuts heat and noise. If a game stutters, try one before you change parts.",
+   "sources": [
+    {
+     "claim": "Elden Ring on PC is capped at 60 FPS",
+     "url": "https://www.pcgamingwiki.com/wiki/Elden_Ring",
+     "quote": "Capped at 60 FPS"
+    }
+   ],
+   "said": [
+    "More frames per second is always better. Right? Not always. Here's the problem.",
+    "The number you see in the corner of your screen is an average.",
+    "Underneath it, every single frame takes a slightly different amount of time to draw.",
+    "If those times stay nearly the same, the game feels smooth. If they jump around, one frame at ten milliseconds,",
+    "the next at thirty, you feel it as stutter, even when the average looks high.",
+    "That's why a steady sixty can feel better than an uneven ninety.",
+    "A frame cap helps because it gives the graphics card a target and keeps the work even.",
+    "It also lowers heat and noise, which can keep clocks stable. But there's more.",
+    "Some games, like Elden Ring on PC, ship with a sixty frame limit.",
+    "That's why even great hardware can't raise that cap by default. Wild, right? Consistency beats raw speed.",
+    "So, do you cap your frame rate, or let it run free?"
+   ]
+  },
+  {
+   "id": "wb8gINf_tRw",
+   "slug": "ssd-myths",
+   "title": "SSD Myths You Still Believe",
+   "series": "",
+   "date": "2026-11-06",
+   "public": true,
+   "topics": [
+    "storage"
+   ],
+   "answer": "A modern SSD should outlast the PC it sits in, and it does not need defragmenting. Two worries are partly true: writes can slow down when the drive is almost full, and an SSD left without power for years can lose data. Keep some space free, and keep a backup.",
+   "sources": [],
+   "said": [
+    "Four things you probably believe about your SSD. Let us check them one by one.",
+    "Your SSD is tougher than you think, but not in every way.",
+    "Myth. For normal use, a modern SSD should outlast the computer it sits in.",
+    "A typical one terabyte drive is rated for around 600 terabytes written: dozens of gigabytes daily for years.",
+    "Myth. Defragmenting an SSD adds writes and gains nothing, because flash has no moving head to reposition.",
+    "Windows uses TRIM instead, which tells the drive which blocks are free. You can check it is on.",
+    "Partly. Writes can slow when the drive is nearly full, because it has less spare room.",
+    "A common rule of thumb is to leave about twenty percent of the drive free.",
+    "Partly. Left powered off for a long time, flash can lose data. Think years, not days, and warmer is worse.",
+    "The boring habits are the ones that actually protect your files.",
+    "Verify before you believe.",
+    "Most PC advice is old. A myth that was true for hard drives may be false today.",
+    "Which one fooled you? Tell me below, and follow for more tech truths."
+   ]
+  },
+  {
+   "id": "ecMPaXrWuNs",
+   "slug": "cpu-without-cache",
+   "title": "What If Your CPU Had No Cache?",
+   "series": "",
+   "date": "2026-11-06",
+   "public": true,
+   "topics": [
+    "cpu"
+   ],
+   "answer": "A fast processor would spend most of its time waiting. Main memory takes about 80 nanoseconds to answer, which is some 400 steps lost at 5 GHz. Cache keeps the data you just used beside the core, and that is also why the X3D chips do so well in games.",
+   "sources": [],
+   "said": [
+    "What if your processor had no cache at all?",
+    "What if your CPU had to ask main memory for every single thing it touched?",
+    "Reaching main memory takes roughly 80 nanoseconds. That sounds tiny, until you count what a processor does in that time.",
+    "At five gigahertz, 80 nanoseconds is about 400 clock cycles. Four hundred chances to work, spent waiting for one number.",
+    "With caches, hot data sits close: L1 answers in about one nanosecond, L3 in about ten, RAM in about eighty.",
+    "Same line of code. Without cache, every read pays the RAM price. With cache, repeated reads cost almost nothing.",
+    "Stall. Again. And again.",
+    "Without caches, a fast processor would spend most of its time waiting on memory instead of computing.",
+    "Caches fix this by keeping the data you just used right next to the core.",
+    "AMD's Ryzen 7 7800X3D carries 96 megabytes of L3 cache, with extra cache stacked on top of the chip.",
+    "That stacked cache is why 3D V-Cache chips can keep frame times steadier in many games.",
+    "Cache is the quiet reason your computer feels fast, even though you never see it.",
+    "Which part of your PC would you remove to see what happens? Tell me below, and follow for more."
+   ]
+  },
+  {
+   "id": "bGV-L-hs5BU",
+   "slug": "history-of-gpus",
+   "title": "30 Years of GPUs in 60 Seconds",
+   "series": "",
+   "date": "2026-11-06",
+   "public": true,
+   "topics": [
+    "gpu",
+    "history"
+   ],
+   "answer": "It started with add-in cards for 3D games such as the 3dfx Voodoo in 1996. NVIDIA sold the GeForce 256 as the first GPU in 1999, the 8800 GTX let one pool of cores do every job, and ray tracing and AI frames came later. The RTX 4090 has 76 billion transistors.",
+   "sources": [
+    {
+     "claim": "The GeForce 256 was marketed as the first GPU",
+     "url": "https://en.wikipedia.org/wiki/GeForce_256",
+     "quote": "GeForce 256 was marketed as"
+    },
+    {
+     "claim": "The chip of the RTX 4090 has 76.3 billion transistors",
+     "url": "https://en.wikipedia.org/wiki/Ada_Lovelace_(microarchitecture)",
+     "quote": "AD102 die with its 76.3 billion transistors"
+    }
+   ],
+   "said": [
+    "From a single add-in card for 3D games to the chips that now generate whole frames with AI.",
+    "Three steps changed everything: 3dfx Voodoo in 1996, GeForce 256 in 1999, GeForce 8800 GTX in 2006.",
+    "The GeForce 256 had about 17 million transistors, and it was marketed as the first GPU.",
+    "In 2006, the GeForce 8800 GTX unified its shaders, so one pool of cores could do any graphics job.",
+    "That chip packed about 681 million transistors, forty times more than the GeForce 256.",
+    "And the growth never slowed. It kept bending upward.",
+    "Then came real-time ray tracing in 2018, the RTX 30 series in 2020, and frame generation in 2022.",
+    "The biggest chip of the RTX 20 generation had about 18.6 billion transistors.",
+    "By 2022, GPUs were not only drawing frames. They were generating extra ones with AI.",
+    "The RTX 4090 reaches about 76 billion transistors, thousands of times more than that first GeForce.",
+    "That relentless growth is what made these features possible in real time.",
+    "Nobody knows what the next thirty years hold, but the curve has not flattened yet.",
+    "Which GPU was your first? Tell me below, and follow for more tech history."
+   ]
+  },
+  {
+   "id": "TAOdKk-3Zus",
+   "slug": "pc-storage-ranked",
+   "title": "Ranking PC Storage By Everyday Speed",
+   "series": "",
+   "date": "2026-11-06",
+   "public": true,
+   "topics": [
+    "storage"
+   ],
+   "answer": "Any SSD feels fast, and a hard drive as the main drive feels slow. The step from a hard drive to an SSD is the one you notice, while a newer NVMe drive changes little in daily use. The time to find small files matters more than the big number on the box.",
+   "sources": [],
+   "said": [
+    "Let us rank six different PC storage types by how fast your computer actually feels.",
+    "NVMe Gen4 drives reach up to about 5500 MB/s read speeds.",
+    "NVMe Gen3 sits comfortably in A tier, offering real world application loading that feels nearly indistinguishable from newer drives.",
+    "SATA SSDs land in B tier because their five hundred megabyte per second limit is still plenty snappy for daily tasks.",
+    "A nearly full SSD still performs well but may see reduced write speeds.",
+    "Using a seventy two hundred RPM mechanical hard drive as your boot drive falls into D tier due to agonizing seek times.",
+    "A mechanical HDD with low RAM can cause system lag, but not due to the drive alone.",
+    "Raw sequential numbers matter far less for everyday feel than random read latency and IOPS performance.",
+    "Investing in a solid state drive remains the single best upgrade for any computer. Follow for more tech."
+   ]
+  },
+  {
+   "id": "SmLFR_kcOzw",
+   "slug": "gaming-pc-myths",
+   "title": "5 Gaming PC Hardware Myths Debunked",
+   "series": "",
+   "date": "2026-11-06",
+   "public": true,
+   "topics": [
+    "build",
+    "games"
+   ],
+   "answer": "Closing the browser barely helps unless your memory is full, a 16 core processor does not double your frames, and 64 GB adds no speed if you never use it. Running your memory at its rated speed does help. Find what limits your PC before you spend.",
+   "sources": [],
+   "said": []
+  },
+  {
+   "id": "mqdVm_8VEzw",
+   "slug": "why-cloud-files-feel-slow",
+   "title": "Why your cloud files feel slow",
+   "series": "",
+   "date": "2026-11-05",
+   "public": true,
+   "topics": [
+    "internet",
+    "storage"
+   ],
+   "answer": "A file in the cloud has to cross the internet and wait its turn on a busy server, while one on your own drive answers almost at once. Each request adds that delay, so many small files feel worst. Keep the folders you use every day available offline.",
+   "sources": [],
+   "said": []
+  },
+  {
+   "id": "ZyF-jYoUuj4",
+   "slug": "how-games-hide-loading",
+   "title": "How Games Hide Loading Behind Doors, Elevators, and Crawl Spaces",
+   "series": "",
+   "date": "2026-11-05",
+   "public": true,
+   "topics": [
+    "games"
+   ],
+   "answer": "While a door opens or a lift moves, the game is loading the next area. Narrow gaps and slow crawls do the same: they buy a few seconds without showing you a loading screen. When you step through, most of the new place is already there.",
+   "sources": [],
+   "said": []
+  },
+  {
+   "id": "FLyWcKe1AH0",
+   "slug": "how-a-cpu-runs-instructions",
+   "title": "How a CPU Executes Instructions – Fetch, Decode, Execute",
+   "series": "",
+   "date": "2026-11-05",
+   "public": true,
+   "topics": [
+    "cpu"
+   ],
+   "answer": "In three steps, over and over: it fetches an instruction from memory, decodes it into simple internal operations, and executes them. The steps overlap like an assembly line, so while one instruction runs, the next is already being decoded.",
+   "sources": [],
+   "said": []
+  },
+  {
+   "id": "5aAhDOVyhTI",
+   "slug": "skyrim-loading-doors",
+   "title": "Why Skyrim Hides Loading Behind Doors",
+   "series": "",
+   "date": "2026-11-05",
+   "public": true,
+   "topics": [
+    "games"
+   ],
+   "answer": "The outdoors and each building are separate spaces, and the game does not keep them all in memory. The door is the switch between them: it unloads one and loads the other. In exchange, designers can fill an interior with detail without slowing the world outside.",
+   "sources": [],
+   "said": [
+    "You walk up to a door in Skyrim, and the screen freezes on a loading image.",
+    "Why can't you just walk inside? Here's the thing.",
+    "The outdoor world and each building interior are separate spaces in the game. They don't exist at the same time.",
+    "Your computer can't keep every inside and outside space loaded at once. There's simply too much data in memory.",
+    "So the door acts as a switch.",
+    "When you open it, the game unloads what it doesn't need and loads the interior around you.",
+    "That load is also a clever trick.",
+    "It hides the moment where a huge amount of data is moved around, so the game can stay stable.",
+    "But there's more. Because interiors are separate, designers can fill them with detail without worrying about the open world.",
+    "The cost is that every door becomes a tiny pause. Wild, right? The door isn't a door.",
+    "It's a loading boundary. So, would you prefer seamless worlds, or short loads?"
+   ]
+  },
+  {
+   "id": "0vrKurbBfBg",
+   "slug": "cpu-overheats-and-slows-down",
+   "title": "When CPUs Overheat, They Slow Down – The Hidden Throttle",
+   "series": "",
+   "date": "2026-11-05",
+   "public": true,
+   "topics": [
+    "cooling",
+    "cpu",
+    "fixes"
+   ],
+   "answer": "Near its limit, often around 100 degrees, a processor lowers its own speed to protect itself, and you feel it as a sudden loss of performance. Watch the temperature with HWMonitor. If it stays near the limit, clean the dust, renew the thermal paste or fit a better cooler.",
+   "sources": [],
+   "said": []
+  },
+  {
+   "id": "--ioGH8fRy4",
+   "slug": "bluetooth-headphones-bad-in-calls",
+   "title": "Why Bluetooth Headphones Sound Terrible in Calls",
+   "series": "",
+   "date": "2026-11-05",
+   "public": true,
+   "topics": [
+    "peripherals",
+    "fixes"
+   ],
+   "answer": "When the microphone turns on, Bluetooth leaves its music mode for an old phone-call mode with far less quality. To keep good sound, choose another microphone in the call, such as the one in your laptop or a USB one, so the headphones only have to play.",
+   "sources": [
+    {
+     "claim": "Hands-free calls use 64 kbit/s audio",
+     "url": "https://en.wikipedia.org/wiki/List_of_Bluetooth_profiles",
+     "quote": "encoded in 64 kbit/s CVSD or PCM"
+    }
+   ],
+   "said": [
+    "Why does Bluetooth audio instantly sound terrible when you join a call? Here's the thing.",
+    "Your expensive wireless headphones aren't actually broken.",
+    "When listening to music, Bluetooth uses a high-quality profile called A2DP.",
+    "It streams rich stereo sound in one direction, like a wide one-way highway. Everything sounds crisp.",
+    "Then your mic activates. Bluetooth bandwidth is surprisingly tiny.",
+    "To transmit your voice back while receiving game sound or music,",
+    "the connection drops into an ancient telephone profile.",
+    "It literally slashes the audio bitrate and cuts high frequencies to fit two-way sound! Wild, right?",
+    "Instead of a smooth highway, your audio gets crushed through a narrow walkie-talkie channel.",
+    "But there's more. Even with newer HD voice protocols,",
+    "Bluetooth classic simply lacks the frequency space for high-res duplex sound.",
+    "So the moment Discord opens, your high-end headphones pretend it's 1998.",
+    "Does your Bluetooth headset ruin your audio during calls, or have you switched back to wired?"
+   ]
+  },
+  {
+   "id": "Q1uOBZCHOns",
+   "slug": "why-charging-slows-after-80-percent",
+   "title": "Why Your Phone Charges Slower After 80%",
+   "series": "",
+   "date": "2026-11-04",
+   "public": true,
+   "topics": [
+    "phones"
+   ],
+   "answer": "The phone is protecting its battery. It charges at full power until each cell reaches its highest safe voltage, a little over 4 volts, and then lets the current shrink. It is like filling a glass: fast at first, and a trickle near the top.",
+   "sources": [
+    {
+     "claim": "Common lithium-ion cells stop at 4.2 volts",
+     "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery",
+     "quote": "4.2 V maximum while charging"
+    }
+   ],
+   "said": []
+  },
+  {
+   "id": "AuQTiBj6mEc",
+   "slug": "what-3d-v-cache-does",
+   "title": "Why 3D V-Cache Crushes Frame Latency!",
+   "series": "",
+   "date": "2026-11-04",
+   "public": true,
+   "topics": [
+    "cpu"
+   ],
+   "answer": "AMD stacks an extra 64 MB of cache on top of the processor. More of the game's data stays next to the cores, so they wait less for main memory, and the slowest frames improve the most. The price is heat, which has a harder way out of the chip.",
+   "sources": [],
+   "said": []
+  },
+  {
+   "id": "1sbsiPlXRW4",
+   "slug": "skyrim-physics-high-fps",
+   "title": "Your 144Hz Monitor Breaks Skyrim's Physics",
+   "series": "",
+   "date": "2026-11-04",
+   "public": true,
+   "topics": [
+    "games",
+    "fixes"
+   ],
+   "answer": "Skyrim ties its physics to the frame rate, so objects jump and fly when the game runs far above 60 frames a second. Cap the game at 60, or use one of the known fixes, and it behaves again. Modern engines keep the two apart.",
+   "sources": [
+    {
+     "claim": "Skyrim's physics fail above 60 FPS without a fix",
+     "url": "https://www.pcgamingwiki.com/wiki/The_Elder_Scrolls_V:_Skyrim",
+     "quote": "physics do not function correctly past 60 FPS"
+    }
+   ],
+   "said": []
+  },
+  {
+   "id": "4WLj7BZ2pjY",
+   "slug": "microwave-kills-wifi",
+   "title": "Why Heating Milk Kills Your Wi-Fi Signal",
+   "series": "",
+   "date": "2026-11-03",
+   "public": true,
+   "topics": [
+    "internet",
+    "fixes"
+   ],
+   "answer": "A microwave oven works near 2.4 GHz, the same band as many Wi-Fi networks, and a little of its energy leaks out as noise. Move the router away from the kitchen, or use the 5 GHz band, which the oven does not disturb.",
+   "sources": [
+    {
+     "claim": "Microwave ovens work in the 2.4 GHz band",
+     "url": "https://en.wikipedia.org/wiki/Electromagnetic_interference_at_2.4_GHz",
+     "quote": "emitting a very high power signal in the 2.4 GHz band"
+    }
+   ],
+   "said": []
+  }
+ ],
+ "symptoms": [
+  {
+   "id": "stutter",
+   "label": "Games stutter",
+   "object": "monitor",
+   "act": "shake",
+   "head": "Make every frame arrive on time",
+   "steps": [
+    "Cap the frame rate just below your monitor's refresh rate.",
+    "Turn on variable refresh rate in Windows graphics settings.",
+    "Lower the textures if the graphics memory is full."
+   ],
+   "videos": [
+    "qUUtNFlxjwA",
+    "rjApn6HxlwA",
+    "5azedC7nvSk"
+   ]
+  },
+  {
+   "id": "fps",
+   "label": "Good parts, low FPS",
+   "object": "gpu",
+   "act": "idle",
+   "head": "Find what is holding the card back",
+   "steps": [
+    "Plug the monitor into the graphics card, not into the motherboard.",
+    "Turn on XMP or EXPO in the BIOS.",
+    "Try DLSS, FSR or XeSS in Quality mode."
+   ],
+   "videos": [
+    "37jArGV0fsg",
+    "VOUgcZtjIQ4",
+    "INFyvkQPitw"
+   ]
+  },
+  {
+   "id": "slow",
+   "label": "Windows feels slow",
+   "object": "ssd",
+   "act": "slow",
+   "head": "Free things first",
+   "steps": [
+    "Disable the startup apps you do not need.",
+    "Keep at least a tenth of the system drive empty.",
+    "Choose Restart now and then, not only Shut down."
+   ],
+   "videos": [
+    "rldNTM4Qof0",
+    "kyO7gkJ8nv0",
+    "TAOdKk-3Zus"
+   ]
+  },
+  {
+   "id": "hot",
+   "label": "Hot and loud",
+   "object": "dust",
+   "act": "heat",
+   "head": "Let the heat out",
+   "steps": [
+    "Unplug the PC, hold the fans still and blow the dust out.",
+    "Watch the temperature while you play.",
+    "If it stays near the limit, renew the thermal paste."
+   ],
+   "videos": [
+    "J5_lJCThwaE",
+    "0vrKurbBfBg",
+    "l4qJfyxGnH0"
+   ]
+  },
+  {
+   "id": "dead",
+   "label": "It won’t start",
+   "object": "power",
+   "act": "dead",
+   "head": "Before you return anything",
+   "steps": [
+    "Check both power cables, also the one at the top left of the board.",
+    "Take the memory out and push it back in until it clicks.",
+    "Make sure the plastic film is off the cooler."
+   ],
+   "videos": [
+    "495AQeLV6sI",
+    "2p46w3Ulm6E"
+   ]
+  },
+  {
+   "id": "hz",
+   "label": "144 Hz looks like 60",
+   "object": "monitor",
+   "act": "slow",
+   "head": "Windows may still be on 60",
+   "steps": [
+    "Open Settings, System, Display, Advanced display.",
+    "Choose the highest refresh rate in the list.",
+    "If it is missing, try a DisplayPort cable."
+   ],
+   "videos": [
+    "lMLLG7N0OAU",
+    "nfptPGS21rI",
+    "JOROPtrv3OY"
+   ]
+  },
+  {
+   "id": "aim",
+   "label": "My aim feels off",
+   "object": "mouse",
+   "act": "drift",
+   "head": "Turn off mouse acceleration",
+   "steps": [
+    "Untick Enhance pointer precision in the mouse settings.",
+    "Leave the pointer speed on the sixth of its eleven steps.",
+    "Then check the sensitivity inside the game."
+   ],
+   "videos": [
+    "WHOei6q2vAw"
+   ]
+  },
+  {
+   "id": "wifi",
+   "label": "Wi-Fi drops or lags",
+   "object": "router",
+   "act": "pulse",
+   "head": "Help the signal reach you",
+   "steps": [
+    "Put the router somewhere central and high, away from the microwave.",
+    "Use 5 GHz near it and 2.4 GHz in the far rooms.",
+    "For games, plug in a cable."
+   ],
+   "videos": [
+    "8D64QlXV0-I",
+    "88-GH2SyLWA",
+    "4WLj7BZ2pjY"
+   ]
+  },
+  {
+   "id": "ram",
+   "label": "Memory runs slow",
+   "object": "ram",
+   "act": "slow",
+   "head": "You may already own the speed",
+   "steps": [
+    "Turn on the XMP or EXPO profile in the BIOS.",
+    "With two sticks, try the second and fourth slots.",
+    "Check the speed in Task Manager, under Memory."
+   ],
+   "videos": [
+    "Hz61_Sk0Vl0",
+    "2p46w3Ulm6E",
+    "gHYdmF_KwVo"
+   ]
+  },
+  {
+   "id": "disk",
+   "label": "My new drive is smaller",
+   "object": "hdd",
+   "act": "slow",
+   "head": "Nothing is missing",
+   "steps": [
+    "A 1 TB drive shows about 931 GB in Windows. That is normal.",
+    "The maker counts in thousands and Windows in 1024s.",
+    "If far more is missing, look for a second partition."
+   ],
+   "videos": [
+    "34RkGC1taz8",
+    "sHlClWtv1fA"
+   ]
+  },
+  {
+   "id": "phone",
+   "label": "Phone hot or drained",
+   "object": "phone",
+   "act": "heat",
+   "head": "Protect the battery",
+   "steps": [
+    "Warm is normal. Too hot to hold means unplug it.",
+    "Do not play while it charges.",
+    "In the cold, keep it in an inside pocket."
+   ],
+   "videos": [
+    "jbQhvI1MSHw",
+    "6bx1Z4fFepI",
+    "Q1uOBZCHOns"
+   ]
+  },
+  {
+   "id": "calls",
+   "label": "Headphones awful in calls",
+   "object": "headset",
+   "act": "shake",
+   "head": "Use another microphone",
+   "steps": [
+    "Bluetooth drops to phone quality when its microphone turns on.",
+    "In the call settings, choose the laptop or a USB microphone.",
+    "Leave the headphones only for listening."
+   ],
+   "videos": [
+    "--ioGH8fRy4"
+   ]
+  }
+ ],
+ "skip": {
+  "P5cNvXNY8OI": "unlisted",
+  "apgidRQD97Q": "in Spanish",
+  "ny6EfUXBgLc": "in Spanish",
+  "wAdgLjCrvUU": "early video with measurements nobody can check",
+  "wIIz-me9NeQ": "early video with measurements nobody can check",
+  "ISYspCq0jT8": "early video with measurements nobody can check",
+  "VZYQJB46bCU": "early video with measurements nobody can check",
+  "m1zwfpcLAH8": "not on the channel's subject",
+  "UWuN6eZU5oE": "same video as 9TnCa1Tzxlo",
+  "tvEYE4Yo9Eo": "same video as PgRxyYVqS7w",
+  "3iE5sWLmkQM": "same video as jbQhvI1MSHw",
+  "6gt7MAoRWIY": "same video as -aXmKiG1zaI",
+  "W8xKtcDqlmk": "same subject as Q8Jgi6ZqQyE"
+ }
+}

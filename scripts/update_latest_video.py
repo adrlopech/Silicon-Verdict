@@ -55,10 +55,14 @@ def latest_public() -> dict:
 
 
 def save_cover(vid: str, out: Path = COVER, height: int = 0) -> None:
-    raw = subprocess.run(["curl", "-sfL", f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg"], capture_output=True, check=True).stdout  # curl: the system certificates
-    im = Image.open(BytesIO(raw)).convert("RGB")
+    for name in ("maxresdefault", "oar2", "hqdefault"):  # the oldest uploads have no big thumbnail; oar2 is the vertical one
+        got = subprocess.run(["curl", "-sfL", f"https://i.ytimg.com/vi/{vid}/{name}.jpg"], capture_output=True)  # curl: the system certificates
+        if got.returncode == 0:
+            break
+    got.check_returncode()
+    im = Image.open(BytesIO(got.stdout)).convert("RGB")
     w, h = im.size
-    cw = round(h * 9 / 16)  # Shorts thumbnails are 16:9 with the vertical frame in the middle
+    cw = min(w, round(h * 9 / 16))  # Shorts thumbnails are 16:9 with the vertical frame in the middle
     x = (w - cw) // 2
     im = im.crop((x, 0, x + cw, h))
     if height and im.height > height:

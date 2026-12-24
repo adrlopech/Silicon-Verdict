@@ -110,7 +110,7 @@ def main():
   <header class="pill-wrap">
     <nav class="navpill" aria-label="Main">
       <a href="index.html" class="brand"><img src="logo.svg" alt="" width="40" height="40"><span>Silicon<b>Verdict</b></span></a>
-      <ul class="pill-links" id="menu"><li><a href="index.html#videos">Videos</a></li><li><a href="index.html#schedule">Schedule</a></li><li><a href="index.html#pipeline">Pipeline</a></li><li><a href="index.html#looks">Looks</a></li><li><a href="how-it-works.html" aria-current="page" class="active">Under the hood</a></li></ul>
+      <ul class="pill-links" id="menu"><li><a href="index.html#videos">Videos</a></li><li><a href="library.html">Library</a></li><li><a href="index.html#fix">Fix my PC</a></li><li><a href="index.html#schedule">Schedule</a></li><li><a href="index.html#looks">Looks</a></li><li><a href="how-it-works.html" aria-current="page" class="active">Under the hood</a></li></ul>
       <a class="cta-pill" href="https://www.youtube.com/@SiliconVerdictHQ/shorts" target="_blank" rel="noopener">Watch</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><span></span><span></span></button>
     </nav>

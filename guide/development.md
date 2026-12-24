@@ -15,7 +15,7 @@ python3 docs/check_portal.py                    # every local link, script and #
 
 **CI** (`.github/workflows/ci.yml`) runs on every push to `main` and every pull request, in three jobs: *python* (installs ffmpeg and all of `requirements.txt` plus `requirements-dev.txt`, then `ruff check .` and `pytest`),
 *remotion* (`npm ci` and `tsc --noEmit`) and *portal* (`docs/check_portal.py`). A failing job sends an email: fix it rather than muting it.
-A second workflow, `latest-video.yml`, runs every 15 minutes, reads the channel's public feed and updates the "Latest video" card of the portal (`scripts/update_latest_video.py`); it commits only when a new public video appeared.
+A second workflow, `latest-video.yml`, runs every 15 minutes, reads the channel's public feed and updates the "Latest video" card of the portal (`scripts/update_latest_video.py`) and the video library (`scripts/build_library.py`); it commits only when a new public video appeared.
 To play a short loop in the hero card instead of the still cover, add `docs/assets/hero/loop.webm` and/or `docs/assets/hero/loop.mp4` (9:16, muted,
 a few seconds) and run `scripts/update_latest_video.py`: the cover stays as the poster and the fallback. The Under the hood timeline
 (`docs/how-it-works.html#changelog`) and `docs/changelog.html` are rebuilt from `git log` by `scripts/build_updates_page.py`.
@@ -98,3 +98,12 @@ Around the render: the cover and the frozen-stretch check run while the sound is
 Scripts: a rejected draft is repaired, first by the model that wrote it, instead of being written again (`_repair_turns` in `gemini_client.py`); a model that hangs rests 10 minutes.
 Small slips (an interface without its data, a figure nobody says, two cards in a row) are settled in code (`soften_broken_scenes`), and a figure follows the reviewer's correction (`_match_figure`).
 
+### The video library of the portal
+
+`data/library.json` is the source of `docs/library.html`, of one page per Short in `docs/v/`, of `docs/library-index.json` and of the "What's wrong with your PC?" panels of the home page; `scripts/build_library.py` writes them all, so never edit those files by hand.
+
+- `videos`: title, topics, the written `answer`, the `sources` of its figures (`claim`, `url` and a short `quote` that `--check-sources` looks for in the page) and the narration. A Short gets its page once it is public (the workflow reads that from the feed) and has an answer. `--add <manifest>` adds a `genera` batch and takes the sources from its scripts.
+- `symptoms`: the label, the drawing (`docs/assets/objects/`), how it moves (`act`), what to check first and the Shorts that explain it. A symptom appears when one of its Shorts is public.
+- `skip`: videos left out on purpose, with the reason (repeated, in Spanish, or with measurements nobody can check).
+
+The name decoder is `docs/decoder.js`, a pure function tested with Node in `tests/test_library.py`: add new series and their years there. `docs/extras.js` drives it, the symptoms and "Ask for a Short", whose examples of changes are real comments; nothing a visitor types leaves the page.
