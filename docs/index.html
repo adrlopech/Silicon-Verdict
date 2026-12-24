@@ -26,7 +26,7 @@
   <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/scrub/000.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="home.css?v=4">
+  <link rel="stylesheet" href="home.css?v=5">
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("fx")</script>
 </head>
 <body class="home">
@@ -144,7 +144,7 @@
   <section id="decode" class="dec">
     <div class="wrap">
       <h2 class="h2">Read any <mark>part name</mark></h2>
-      <form class="dec-form" action="#decode"><label for="dec-q">Type the name of a graphics card, processor, memory kit, drive or power supply</label>
+      <form class="dec-form" action="#decode"><label for="dec-q">Type the name of a graphics card, processor, memory, drive or power supply</label>
         <div class="dec-in"><input id="dec-q" type="text" value="RTX 5070 Ti" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn btn-ink" type="submit">Decode it</button></div></form>
       <div class="dec-try" role="group" aria-label="Examples"><button type="button">Ryzen 7 9800X3D</button><button type="button">Core i7-14700KF</button><button type="button">Core Ultra 7 265K</button><button type="button">RX 9070 XT</button><button type="button">DDR5-6000 CL30</button><button type="button">PCIe 4.0 x4 NVMe</button><button type="button">80 Plus Gold 750W</button></div>
       <div role="status"><p class="dec-fam">NVIDIA graphics card</p><ul class="dec-out"></ul><p class="dec-sum"></p></div>
@@ -298,7 +298,8 @@
   <script src="nav.js?v=2" defer></script>
   <script src="schedule.js?v=2" defer></script>
   <script src="decoder.js?v=1" defer></script>
-  <script src="extras.js?v=1" defer></script>
+  <script src="scroll.js?v=1" defer></script>
+  <script src="extras.js?v=2" defer></script>
   <script src="home.js?v=4" defer></script>
 </body>
 </html>

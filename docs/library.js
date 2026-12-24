@@ -23,4 +23,11 @@
   var more = document.querySelector('.pr-more');
   if (more) more.addEventListener('click', function () { var h = [].slice.call(document.querySelectorAll('.pr [data-more]')); h.forEach(function (li) { li.hidden = false; }); more.remove(); var a = h[0] && h[0].querySelector('a'); if (a) a.focus({ preventScroll: true }); });
   if (q.value || topic) run(true);
+  var S = window.SVScroll; if (!S || S.off) return;
+  S.add('.lib-top h1 span', function (el, p) { el.style.translate = (-p * 46) + '% 0'; }, { out: true });
+  S.add('.lib-top h1 mark', function (el, p) { el.style.translate = (p * 46) + '% 0'; el.style.rotate = (p * 9) + 'deg'; }, { out: true });
+  var FLY = [[60, -190, -80], [-70, -320, 130], [130, -90, 60], [-170, -260, -120]];
+  S.add('.lib-obs img', function (el, p, i) { var v = FLY[i % 4], k = p * 1.3; el.style.translate = v[0] * k + 'px ' + v[1] * k + 'px'; el.style.rotate = v[2] * k + 'deg'; }, { out: true });
+  S.add('.chips button', S.move.fan, { at: .25 }); S.add('.lib-list .grid > li', S.move.fan, { at: .42 });
+  S.add('.pr li', S.move.zig, { at: .34 }); S.add('.proof h2 mark', S.move.mark, { at: .55 }); S.measure();
 })();

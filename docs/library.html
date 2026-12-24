@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="base.css">
-  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="library.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -31,8 +31,9 @@
   </header>
   <main id="main">
   <section class="lib-top">
+    <div class="lib-obs" aria-hidden="true"><img src="assets/objects/gpu.svg" alt="" width="900" height="520"><img src="assets/objects/phone.svg" alt="" width="900" height="520"><img src="assets/objects/router.svg" alt="" width="900" height="520"><img src="assets/objects/ssd.svg" alt="" width="900" height="520"></div>
     <div class="wrap">
-      <h1>Every Short, <mark>answered</mark></h1>
+      <h1><span>Every Short,</span> <mark>answered</mark></h1>
       <p class="lead">100 questions about PCs, phones and games. Each one with its answer in writing.</p>
       <form class="find" role="search" action="library.html"><label for="q">Search the library</label><input id="q" name="q" type="search" placeholder="stutter, SSD, RTX 5070, Wi-Fi" autocomplete="off" spellcheck="false"></form>
     </div>
@@ -214,6 +215,7 @@
     </div>
   </footer>
   <script src="nav.js?v=2" defer></script>
-  <script src="library.js?v=1" defer></script>
+  <script src="scroll.js?v=1" defer></script>
+  <script src="library.js?v=2" defer></script>
 </body>
 </html>

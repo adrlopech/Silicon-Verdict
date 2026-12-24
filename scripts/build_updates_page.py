@@ -138,6 +138,8 @@ def main():
   <script src="site.js"></script>
   <script src="nav.js"></script>
   <script src="inner.js"></script>
+  <script src="scroll.js?v=1"></script>
+  <script>SVScroll.add(".up", SVScroll.move.zig, { at: .3 }); SVScroll.add(".up-day", SVScroll.move.left, { at: .4 }); SVScroll.measure();</script>
 </body>
 </html>
 '''

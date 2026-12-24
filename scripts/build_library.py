@@ -178,7 +178,7 @@ def page(title: str, desc: str, path: str, root: str, body: str, scripts: str, e
   <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
   <link rel="preload" href="{root}assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{root}base.css">
-  <link rel="stylesheet" href="{root}library.css">{extra}
+  <link rel="stylesheet" href="{root}library.css?v=2">{extra}
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
@@ -227,8 +227,9 @@ def library_page(vids: list) -> str:
     sourced = len({v["id"] for v, _ in proof})
     more = f'<button class="btn btn-y pr-more" type="button">Show all {len(proof)} sources</button>' if len(proof) > 10 else ""
     body = f'''  <section class="lib-top">
+    <div class="lib-obs" aria-hidden="true"><img src="assets/objects/gpu.svg" alt="" width="900" height="520"><img src="assets/objects/phone.svg" alt="" width="900" height="520"><img src="assets/objects/router.svg" alt="" width="900" height="520"><img src="assets/objects/ssd.svg" alt="" width="900" height="520"></div>
     <div class="wrap">
-      <h1>Every Short, <mark>answered</mark></h1>
+      <h1><span>Every Short,</span> <mark>answered</mark></h1>
       <p class="lead">{len(vids)} questions about PCs, phones and games. Each one with its answer in writing.</p>
       <form class="find" role="search" action="library.html"><label for="q">Search the library</label><input id="q" name="q" type="search" placeholder="stutter, SSD, RTX 5070, Wi-Fi" autocomplete="off" spellcheck="false"></form>
     </div>
@@ -254,7 +255,7 @@ def library_page(vids: list) -> str:
     </div>
   </section>'''
     return page("Video library: every Short with its answer in writing | Silicon Verdict", f"{len(vids)} short answers about PC hardware, games, phones and Wi-Fi, with their sources. Search by problem or by part.", "library.html", "", body,
-                '\n  <script src="library.js?v=1" defer></script>')
+                '\n  <script src="scroll.js?v=1" defer></script>\n  <script src="library.js?v=2" defer></script>')
 
 
 def related(v: dict, vids: list) -> list:
@@ -272,7 +273,7 @@ def video_page(v: dict, vids: list) -> str:
     said = f'<details class="said"><summary>Read the whole narration</summary><p>{e(" ".join(v["said"]))}</p></details>' if v["said"] else ""
     schema = json.dumps({"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"], "description": v["answer"], "thumbnailUrl": f"{SITE}assets/covers/{v['id']}.webp", "uploadDate": v["date"], "url": yt}, ensure_ascii=False).replace("<", "\\u003c")
     body = f'''  <article>
-  <section class="ans">
+  <section class="ans"><div class="ans-rays" aria-hidden="true"></div>
     <div class="wrap ans-in">
       <a class="ans-cover" href="{yt}" target="_blank" rel="noopener" aria-label="Watch it on YouTube"><img src="../assets/covers/{v["id"]}.webp" alt="Cover of the Short: {e(v["title"])}" width="360" height="640" fetchpriority="high"><span class="play">{icon("ui-play", "../")}</span></a>
       <div class="ans-copy">
@@ -286,7 +287,7 @@ def video_page(v: dict, vids: list) -> str:
   <section class="more-of"><div class="wrap">{src}{said}</div></section>
   </article>
   <section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Keep <mark>going</mark></h2><ul class="grid g4">{"".join(f"<li>{card(o, '../')}</li>" for o in related(v, vids))}</ul></div></section>'''
-    return page(f"{v['title']} | Silicon Verdict", v["answer"] if len(v["answer"]) < 158 else v["answer"][:155].rsplit(" ", 1)[0] + "…", path, "../", body, "", f'\n  <script type="application/ld+json">{schema}</script>', f"assets/covers/{v['id']}.webp")
+    return page(f"{v['title']} | Silicon Verdict", v["answer"] if len(v["answer"]) < 158 else v["answer"][:155].rsplit(" ", 1)[0] + "…", path, "../", body, '\n  <script src="../scroll.js?v=1" defer></script>\n  <script src="../short.js?v=1" defer></script>', f'\n  <script type="application/ld+json">{schema}</script>', f"assets/covers/{v['id']}.webp")
 
 
 def fix_block(symptoms: list, vids: list) -> str:

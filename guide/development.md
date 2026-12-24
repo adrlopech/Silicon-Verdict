@@ -106,4 +106,6 @@ Small slips (an interface without its data, a figure nobody says, two cards in a
 - `symptoms`: the label, the drawing (`docs/assets/objects/`), how it moves (`act`), what to check first and the Shorts that explain it. A symptom appears when one of its Shorts is public.
 - `skip`: videos left out on purpose, with the reason (repeated, in Spanish, or with measurements nobody can check).
 
+Everything on these pages moves with the scroll through `docs/scroll.js` (`SVScroll.add` for things that arrive or leave, `SVScroll.pin` for a section held on screen): the finder walks through its symptoms, the decoder types names and pulls them apart, covers fan out. It moves only `translate`, `rotate` and `scale`, registers nothing with reduced motion, and small screens get a shorter version. `docs/library.js` and `docs/short.js` say what moves on the library and on the page of a Short.
+
 The name decoder is `docs/decoder.js`, a pure function tested with Node in `tests/test_library.py`: add new series and their years there. `docs/extras.js` drives it, the symptoms and "Ask for a Short", whose examples of changes are real comments; nothing a visitor types leaves the page.
