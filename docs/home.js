@@ -1,20 +1,9 @@
 /* The scroll-driven parts of the home page and of the pages that hold one part each (pipeline, formats, looks): what a page does not have is skipped. No dependencies, nothing from a third party, nothing stored.
    One loop reads the scroll position, eases it and moves: the stage (the PC flies apart, then a Short plays frame by frame inside the phone),
-   the numbers band, the rail of Shorts, the seven steps, the deck of formats and the ring of looks. With reduced motion only the filters run. */
+   the numbers band, the rail of Shorts, the seven steps and the ring of looks. With reduced motion nothing here runs. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
-
-  // format filters
-  var chips = $$('.chips button[data-f]'), items = $$('.bento li[data-cat]');
-  chips.forEach(function (c) {
-    c.addEventListener('click', function () {
-      var f = c.getAttribute('data-f');
-      chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
-      items.forEach(function (li) { li.hidden = !(f === 'all' || li.getAttribute('data-cat') === f); });
-      remeasure();
-    });
-  });
 
   var root = document.documentElement;
   if (!root.classList.contains('fx')) return;
@@ -99,13 +88,10 @@
   /* 9 vote */
   var vote = $('.vote'), ab = $$('.vote-ab b');
 
-  /* 6 deck */
-  var deck = $('.deck'), cards = $$('.fmt', deck);
-
   /* 7 ring; palettes from remotion_studio/src/motion/looks.ts (accent, second accent, background) */
   var P = { obsidian: ['#00F0FF', '#007AFF', '#05070C'], ocean: ['#4DC3FF', '#0A4DFF', '#030B1F'], indigo: ['#8FA8FF', '#3B3FF0', '#060921'], cobalt: ['#9BE8FF', '#4C8DFF', '#061552'], glass: ['#7CC8FF', '#4A6BFF', '#040A1C'], paper: ['#0A5CFF', '#00B3FF', '#EAF2FF'], ice: ['#E4F1FF', '#7FA6D6', '#050B16'], blueprint: ['#A6DCFF', '#2F6BFF', '#0A2A66'], neon: ['#5CF2FF', '#1E6BFF', '#04060F'], midnight: ['#9CC4FF', '#2B5BFF', '#030617'], steel: ['#6FB7FF', '#3A5F8F', '#07101C'], electric: ['#2DA8FF', '#0B3BFF', '#02061E'], frost: ['#BFE3FF', '#5C8DE8', '#0A1426'], deepsea: ['#35D0FF', '#0A5AA8', '#021426'], studio: ['#1F5BFF', '#FFD43B', '#F5F5F2'] };
   var looks = $('.looks'), ring = $('.ring'), lks = $$('.lk'), go = $$('.looks-ctl button'), ctl = $('.looks-ctl'), lookOn = -1, R = 0;
-  go.forEach(function (b, i) { b.addEventListener('click', function () { scrollTo({ top: boxes.looks.top + (boxes.looks.h - vh) * (i / (lks.length - 1) * .94 + .03), behavior: 'smooth' }); }); });
+  go.forEach(function (b, i) { var c = P[lks[i].getAttribute('data-look-id')]; b.style.setProperty('--x', c[0]); b.style.setProperty('--y', c[2]); b.addEventListener('click', function () { scrollTo({ top: boxes.looks.top + (boxes.looks.h - vh) * (i / (lks.length - 1) * .94 + .03), behavior: 'smooth' }); }); });
   if (looks && 'IntersectionObserver' in window) { // the frames are fetched and decoded a little before the ring turns up, so its first turn does not stutter
     var early = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return; early.disconnect();
@@ -174,12 +160,11 @@
     else { railX = 0; track.style.transform = ''; }
     var w = looks ? lks[0].offsetWidth : 0; R = w / 2 / Math.tan(Math.PI / lks.length) * 1.12;
     lks.forEach(function (l, i) { l.style.transform = 'rotateY(' + (i * 360 / lks.length) + 'deg) translateZ(' + R + 'px)'; });
-    [['stage', stage], ['band', band], ['rail', rail], ['deck', deck], ['looks', looks], ['pipe', steps], ['vote', vote]].forEach(function (x) { if (!x[1]) return; var r = x[1].getBoundingClientRect(); boxes[x[0]] = { top: r.top + scrollY, h: r.height }; });
+    [['stage', stage], ['band', band], ['rail', rail], ['looks', looks], ['pipe', steps], ['vote', vote]].forEach(function (x) { if (!x[1]) return; var r = x[1].getBoundingClientRect(); boxes[x[0]] = { top: r.top + scrollY, h: r.height }; });
     mids = stps.map(function (s) { var r = s.getBoundingClientRect(); return r.top + scrollY + r.height / 2; });
     if (looks) { var rv = $('.ring-view').getBoundingClientRect(), pr = pin.getBoundingClientRect(); if (W.live) sizeWorld(); W.dirty = true; W.mid = pr.height ? (rv.top - pr.top + rv.height / 2) / pr.height : .5; }
     dirty = true; kick();
   }
-  function remeasure() { if (root.classList.contains('fx') && boxes) requestAnimationFrame(measure); }
 
   var y = scrollY, mx = 0, my = 0, tx = 0, ty = 0, dirty = true;
   addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { tx = e.clientX / vw - .5; ty = e.clientY / vh - .5; if (boxes.stage && near(boxes.stage)) kick(); } }, { passive: true });
@@ -200,10 +185,6 @@
     if (near(boxes.pipe)) wire.style.transform = 'scaleY(' + clamp((y + vh * .62 - mids[0]) / (mids[6] - mids[0]), 0, 1) + ')';
     var n = 0; mids.forEach(function (m, i) { if (m - y < vh * .82) n = i; });
     if (n !== stepOn) { stepOn = n; stps.forEach(function (s, i) { s.classList.toggle('on', i === n); ills[i].classList.toggle('on', i === n); ills[i].classList.toggle('past', i < n); }); }
-    if (near(boxes.deck)) {
-      var q = 1 - ease(clamp((y + vh * .95 - boxes.deck.top) / (vh * .7), 0, 1)), per = vw > 1100 ? 6 : vw > 560 ? 3 : 2, step = cards[0].offsetWidth * 1.1;
-      cards.forEach(function (c, i) { var o = i % per - (per - 1) / 2; c.style.transform = q > .001 ? 'translate3d(' + (-o * step * q) + 'px,' + (Math.abs(o) * 14 * q + 60 * q) + 'px,0) rotate(' + (o * 7 * q) + 'deg)' : ''; });
-    }
     if (near(boxes.vote)) { var v = 1 - ease(clamp((y + vh - boxes.vote.top - boxes.vote.h * .4) / (boxes.vote.h * .45), 0, 1)); ab.forEach(function (el, i) { el.style.translate = '0 ' + (v * (i ? 34 : 60)) + '%'; }); }
     if (near(boxes.looks)) paintLooks(prog(boxes.looks));
   }
