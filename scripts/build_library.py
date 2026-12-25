@@ -3,7 +3,7 @@
   docs/library.html        every Short with a search box and topic filters, and the list of sources behind the figures
   docs/v/<slug>.html       one page per Short: the answer in writing, its sources, the narration and related Shorts
   docs/library-index.json  the titles, for the "Ask for a Short" box of the home page
-  docs/index.html          the "What's wrong with your PC?" panels (between the FIX markers) and the counters
+  docs/fix.html            the "What's wrong with your PC?" panels (between the FIX markers); the counter of the home page and the link of questions.html to the newest Short
 and the covers in docs/assets/covers/ (local copies: the portal loads nothing from a third party).
 
   python scripts/build_library.py                                  # reads the channel's public feed, marks what is already public and rebuilds the pages (GitHub Actions runs this)
@@ -25,6 +25,7 @@ from urllib.parse import unquote, urlparse
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
 
+from scripts.site_nav import LINKS, menu  # noqa: E402
 from scripts.update_latest_video import _clean_title, recent_from_feed, save_cover, split_series  # noqa: E402
 
 DATA = BASE / "data" / "library.json"
@@ -158,7 +159,6 @@ def icon(name: str, root: str) -> str:
 
 
 def page(title: str, desc: str, path: str, root: str, body: str, scripts: str, extra: str = "", image: str = "og-image.png?v=3") -> str:
-    here = ' aria-current="page"' if path == "library.html" else ""
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -185,7 +185,7 @@ def page(title: str, desc: str, path: str, root: str, body: str, scripts: str, e
   <header class="pill-wrap">
     <nav class="navpill" aria-label="Main">
       <a href="{root}index.html" class="brand"><img src="{root}logo.svg" alt="" width="40" height="40"><span>Silicon<b>Verdict</b></span></a>
-      <ul class="pill-links" id="menu"><li><a href="{root}index.html#videos">Videos</a></li><li><a href="{root}library.html"{here}>Library</a></li><li><a href="{root}index.html#fix">Fix my PC</a></li><li><a href="{root}index.html#schedule">Schedule</a></li><li><a href="{root}index.html#looks">Looks</a></li><li><a href="{root}how-it-works.html">Under the hood</a></li></ul>
+      {menu(path, root)}
       <a class="cta-pill" href="https://www.youtube.com/@SiliconVerdictHQ/shorts" target="_blank" rel="noopener">Watch</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><span></span><span></span></button>
     </nav>
@@ -241,7 +241,7 @@ def library_page(vids: list) -> str:
       <ul class="grid">
         {items}
       </ul>
-      <div class="none" hidden><p>No Short about that yet.</p><a class="btn btn-ink" href="index.html#ask">Ask for it</a></div>
+      <div class="none" hidden><p>No Short about that yet.</p><a class="btn btn-ink" href="questions.html#ask">Ask for it</a></div>
     </div>
   </section>
   <section class="proof" id="sources" aria-labelledby="proof-h">
@@ -313,7 +313,7 @@ def write(path: Path, text: str) -> int:
 def between(s: str, name: str, inner: str) -> str:
     a, b = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
     if a not in s or b not in s:
-        sys.exit(f"{name} markers not found in docs/index.html")
+        sys.exit(f"{name} markers not found in the page")
     return s[:s.index(a) + len(a)] + inner + s[s.index(b):]
 
 
@@ -335,13 +335,16 @@ def build(lib: dict, offline: bool) -> int:
             f.unlink()
             n += 1
     n += write(DOCS / "library-index.json", json.dumps([{"s": v["slug"], "t": v["title"], "k": " ".join(TOPICS[t] for t in v["topics"])} for v in paged], ensure_ascii=False, separators=(",", ":")) + "\n")
+    s = (DOCS / "fix.html").read_text(encoding="utf-8")
+    n += write(DOCS / "fix.html", between(s, "FIX", "\n        " + fix_block(lib["symptoms"], vids) + "\n        "))
     s = (DOCS / "index.html").read_text(encoding="utf-8")
-    s = between(s, "FIX", "\n        " + fix_block(lib["symptoms"], vids) + "\n        ")
     s = re.sub(r"(<[a-z]+ data-lib-count>)[^<]*", lambda m: f"{m.group(1)}{len(vids)}", s)
-    s = re.sub(r'(data-ask-open href=")[^"]*', lambda m: f"{m.group(1)}https://www.youtube.com/shorts/{vids[0]['id']}", s)
     n += write(DOCS / "index.html", s)
+    s = (DOCS / "questions.html").read_text(encoding="utf-8")
+    s = re.sub(r'(data-ask-open href=")[^"]*', lambda m: f"{m.group(1)}https://www.youtube.com/shorts/{vids[0]['id']}", s)
+    n += write(DOCS / "questions.html", s)
     head, tail = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n', "</urlset>\n"
-    fixed = [("", "daily", "1.0"), ("library.html", "weekly", "0.9"), ("how-it-works.html", "weekly", "0.7"), ("changelog.html", "weekly", "0.3"), ("terms.html", "yearly", "0.4"), ("privacy.html", "yearly", "0.4")]
+    fixed = [("", "daily", "1.0"), *((p, "weekly", "0.9" if p == "library.html" else "0.7") for p, _ in LINKS), ("how-it-works.html", "weekly", "0.7"), ("changelog.html", "weekly", "0.3"), ("terms.html", "yearly", "0.4"), ("privacy.html", "yearly", "0.4")]
     n += write(DOCS / "sitemap.xml", head + "".join(f"  <url><loc>{SITE}{p}</loc><changefreq>{f}</changefreq><priority>{w}</priority></url>\n" for p, f, w in fixed)
                + "".join(f"  <url><loc>{SITE}v/{v['slug']}.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>\n" for v in paged) + tail)
     print(f"library: {len(vids)} Shorts, {len(paged)} with their page, {sum(len(v['sources']) for v in paged)} sources; {n} files changed")

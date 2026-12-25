@@ -83,9 +83,9 @@ Each has its own scenes, prompt rules and validator: [guide/formats.md](guide/fo
 
 ## Fifteen looks
 
-Every video happens in one of fifteen living worlds: volcanic glass, a sea by moonlight, a plasma globe, a city at night... Each has its own palette, type and camera, and it is never one of the last three used. On [the site](https://adrlopech.github.io/Silicon-Verdict/#looks) they follow your pointer.
+Every video happens in one of fifteen living worlds: volcanic glass, a sea by moonlight, a plasma globe, a city at night... Each has its own palette, type and camera, and it is never one of the last three used. On [the site](https://adrlopech.github.io/Silicon-Verdict/looks.html) they follow your pointer.
 
-<p align="center"><a href="https://adrlopech.github.io/Silicon-Verdict/#looks"><img src="docs/assets/readme/looks.webp" alt="A swatch book of fifteen chips: the same Short in each look, over its own living world, with its colours and its typeface" width="100%"></a></p>
+<p align="center"><a href="https://adrlopech.github.io/Silicon-Verdict/looks.html"><img src="docs/assets/readme/looks.webp" alt="A swatch book of fifteen chips: the same Short in each look, over its own living world, with its colours and its typeface" width="100%"></a></p>
 
 ## Quick start
 

@@ -1,11 +1,14 @@
-/* Home page, moved by the scroll through scroll.js: "What's wrong with your PC?", the name decoder (decoder.js) and "Ask for a Short". Nothing typed here leaves the page. */
+/* The small tools and the scroll of the home page, fix.html, decoder.html and questions.html, through scroll.js: "What's wrong with your PC?", the name decoder (decoder.js) and "Ask for a Short". Nothing typed here leaves the page. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var moved = function () { dispatchEvent(new Event('resize')); }; // home.js measures the sections again
 
-  /* symptoms */
-  var fix = $('.fix'), tabs = $$('[role=tab]', fix), panels = $$('[role=tabpanel]', fix);
-  var S = window.SVScroll, held = matchMedia('(min-width: 821px) and (min-height: 700px), (max-width: 820px) and (min-height: 620px)'), at = -1;
+  var S = window.SVScroll;
+
+  /* symptoms: fix.html */
+  var fix = $('.fix'); if (fix) (function () {
+  var tabs = $$('[role=tab]', fix), panels = $$('[role=tabpanel]', fix);
+  var held = matchMedia('(min-width: 821px) and (min-height: 700px), (max-width: 820px) and (min-height: 620px)'), at = -1;
   var parts = panels.map(function (p) { return { ob: $('.fx-ob', p), h: $('h3', p), li: $$('.fx-do li', p), v: $$('.fx-v li', p) }; });
   function go(i) { var t = fix.getBoundingClientRect().top + scrollY; scrollTo({ top: t + (i + .8) / tabs.length * (fix.offsetHeight - innerHeight), behavior: 'instant' }); }
   function pinned() { return !S.off && held.matches; }
@@ -34,8 +37,10 @@
     x.li.forEach(function (li, k) { var e = S.ease(S.clamp((q - .06 - k * .13) / .2)); li.style.opacity = e; li.style.translate = (1 - e) * 90 + 'px 0'; });
     x.v.forEach(function (li, k) { var e = S.ease(S.clamp((q - .12 - k * .08) / .24)); li.style.translate = '0 ' + (1 - e) * 170 + '%'; });
   });
+  })();
 
-  /* decoder */
+  /* decoder: decoder.html */
+  if ($('.dec')) (function () {
   var form = $('.dec-form'), box = $('input', form), out = $('.dec-out'), sum = $('.dec-sum'), fam = $('.dec-fam'), timer;
   var dec = $('.dec'), wideDec = matchMedia('(min-width: 900px) and (min-height: 700px)'), live = $('.dec [role=status]'), own = false, pieces = [], shown = 0;
   function show() {
@@ -54,7 +59,7 @@
   $$('.dec-try button').forEach(function (b) { b.addEventListener('click', function () { mine(); box.value = b.textContent; show(); }); });
   show();
   // the scroll types a name, letter by letter, and pulls it apart; then the next one
-  var NAMES = ['RTX 5070 Ti', 'Ryzen 7 9800X3D', 'DDR5-6000 CL30 2x16GB', 'Core i7-14700KF'];
+  var NAMES = ['RTX 5070 Ti', 'Ryzen 7 9800X3D', 'DDR5-6000 CL30 2x16GB'];
   if (!S.off) { live.setAttribute('aria-live', 'off'); dec.classList.add('by-scroll'); }
   S.pin('.dec', function (p, near, here) {
     if (!here) { own = false; return; }
@@ -74,8 +79,10 @@
     sum.style.opacity = open;
   });
   if (!S.off) S.add('.dec-out li', function (el, e, i) { if (!wideDec.matches) { el.style.translate = ((i % 2 ? 1 : -1) * 70 * (1 - e)) + '% 0'; el.style.rotate = ((i % 2 ? 1 : -1) * 8 * (1 - e)) + 'deg'; } }, { at: .3 });
+  })();
 
-  /* ask for a Short */
+  /* ask for a Short: questions.html */
+  if ($('.req')) (function () {
   var req = $('.req'), what = $('#ask-what'), shapes = $$('.req-kind button'), l1 = $('.req-card b'), l2 = $('.req-card mark'), text = $('.req-text'), copy = $('.req-copy'), same = $('.req-same'), ok = $('.req-ok'), index = null, asked = false;
   var K = { whatif: ['What if', 'your PC had no GPU', '?'], versus: ['Which is better:', 'OLED or IPS', '?'], fix: ['How do I fix', 'a PC that turns itself off', '?'], decode: ['What does', 'X870E', ' mean?'] }, kind = 'whatif';
   function load() { if (asked) return; asked = true; fetch('library-index.json').then(function (r) { return r.json(); }).then(function (j) { index = j; draw(); }, function () { asked = false; }); }
@@ -98,11 +105,14 @@
   });
   req.classList.add('js'); draw();
 
-  /* the rest of the page */
   var M = S.move, plate = $('.req-card img');
   S.add('.req-card', function (el, p) { var q = S.clamp(p / .5); q = 1 - S.ease(q); el.style.translate = (q * 60) + '% ' + (q * 30) + '%'; el.style.rotate = (q * 32 - (p - .5) * 14) + 'deg'; plate.style.translate = '0 ' + (30 - p * 60) + '%'; plate.style.rotate = ((p - .5) * -26) + 'deg'; }, { full: true });
   S.add('.req-side > *', M.left, { at: .38 }); S.add('.req-done li', M.fan);
-  S.add('.wk-card', M.fan, { at: .42 }); S.add('.wk-d', M.fan, { at: .3 }); S.add('.wk-next', M.right, { at: .4 });
   S.add('.faq > details', M.right, { at: .32 }); S.add('.trust', M.rise, { at: .3 }); S.add('.ask-side img', M.drift, { full: true });
+  })();
+
+  /* home */
+  if ($('.doors')) { S.add('.wk-card', S.move.fan, { at: .42 }); S.add('.wk-d', S.move.fan, { at: .3 }); S.add('.wk-next', S.move.right, { at: .4 }); S.add('.dr li', S.move.fan, { at: .45 }); }
+  S.add('.next b', S.move.left, { at: .5 }); S.add('.next img', S.move.drift, { full: true });
   S.measure();
 })();

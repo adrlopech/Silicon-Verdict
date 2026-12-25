@@ -60,7 +60,7 @@ await Promise.all(Object.entries(LOOPS).filter(([name]) => !(process.env.LOOP in
 if (process.env.ONLY || process.env.LOOP) { ws.close(); chrome.kill(); process.exit(0); }
 
 // 2. stills
-const still = await open(1440, 810, 1.25);
+const still = await open(1440, 810, 1.25, URL_HOME.replace('index.html', 'formats.html'));
 await still.run(`${HIDE_NAV}${at('.deck', 0.5)}`); await still.shot('formats');
 await still.close();
 const share = await open(1200, 630, 1);

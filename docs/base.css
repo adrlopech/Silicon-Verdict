@@ -61,3 +61,4 @@ footer ul { display: flex; flex-wrap: wrap; gap: 0 22px; list-style: none; margi
 footer li a, footer .foot li a { display: inline-block; padding: 11px 0; color: #fff; text-decoration: none; } footer li a:hover { color: var(--yellow); }
 @media (max-width: 400px) { .navpill .brand { font-size: 1.12rem; gap: 7px; } header.pill-wrap nav.navpill { padding-left: 12px; } .navpill .cta-pill { padding: 0 15px; } }
 @media (max-width: 345px) { .navpill .brand { font-size: .92rem; gap: 5px; } .navpill .brand img { width: 26px; height: 26px; } }
+@media (min-width: 901px) and (max-width: 1160px) { .navpill .pill-links { gap: 0; } .navpill .pill-links a { padding: 10px 8px; font-size: .9rem; } }

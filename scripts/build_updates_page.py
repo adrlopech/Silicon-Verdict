@@ -6,11 +6,16 @@ Run it after a push (python scripts/build_updates_page.py) and commit both pages
 import html
 import re
 import subprocess
+import sys
 from collections import OrderedDict
 from datetime import datetime
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE))
+
+from scripts.site_nav import menu  # noqa: E402
+
 REPO = "https://github.com/adrlopech/Silicon-Verdict/commit/"
 SEP = "\x1e"
 
@@ -110,7 +115,7 @@ def main():
   <header class="pill-wrap">
     <nav class="navpill" aria-label="Main">
       <a href="index.html" class="brand"><img src="logo.svg" alt="" width="40" height="40"><span>Silicon<b>Verdict</b></span></a>
-      <ul class="pill-links" id="menu"><li><a href="index.html#videos">Videos</a></li><li><a href="library.html">Library</a></li><li><a href="index.html#fix">Fix my PC</a></li><li><a href="index.html#schedule">Schedule</a></li><li><a href="index.html#looks">Looks</a></li><li><a href="how-it-works.html" aria-current="page" class="active">Under the hood</a></li></ul>
+      {menu("changelog.html")}
       <a class="cta-pill" href="https://www.youtube.com/@SiliconVerdictHQ/shorts" target="_blank" rel="noopener">Watch</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><span></span><span></span></button>
     </nav>

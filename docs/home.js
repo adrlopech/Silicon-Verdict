@@ -1,4 +1,4 @@
-/* The scroll-driven parts of the home page. No dependencies, nothing from a third party, nothing stored.
+/* The scroll-driven parts of the home page and of the pages that hold one part each (pipeline, formats, looks): what a page does not have is skipped. No dependencies, nothing from a third party, nothing stored.
    One loop reads the scroll position, eases it and moves: the stage (the PC flies apart, then a Short plays frame by frame inside the phone),
    the numbers band, the rail of Shorts, the seven steps, the deck of formats and the ring of looks. With reduced motion only the filters run. */
 (function () {
@@ -25,7 +25,7 @@
 
   /* 1 the stage */
   var stage = $('.stage'), copy = $('.hero-copy'), phone = $('.phone'), rays = $('.rays'), anat = $('.anat'), hint = $('.hint'), sbar = $('.scrubbar'), sfill = $('.scrubbar i'), duo = $$('.duo span'), moods = $$('.mood');
-  var beats = $$('.beat'), obs = $$('.ob'), ctx = $('canvas', phone).getContext('2d', { alpha: false });
+  var beats = $$('.beat'), obs = $$('.ob'), ctx = stage && $('canvas', phone).getContext('2d', { alpha: false });
   var FLY = { 'ob-gpu': [-60, 10, -50], 'ob-tower': [60, 20, 40], 'ob-cpu': [40, 60, 160], 'ob-ram': [-30, 60, -120], 'ob-fan': [-40, -40, -220], 'ob-ssd': [40, -50, 140] };
   var fly = obs.map(function (o) { return FLY[o.classList[1]]; });
   var N = 120, PER = 20, INTRO = .18, OUT = .97, drawn = -1, dir = 1;
@@ -86,7 +86,7 @@
 
   /* 3 rail */
   var rail = $('.rail'), track = $('.rail-track'), railX = 0;
-  track.addEventListener('focusin', function (e) { // tabbing to a card brings it on screen through the scroll
+  if (track) track.addEventListener('focusin', function (e) { // tabbing to a card brings it on screen through the scroll
     if (!wide.matches) return;
     var card = e.target.closest('.latest, .vw-card, .rail-end'); if (!card || !e.target.matches(':focus-visible')) return;
     var x = card.getBoundingClientRect().left - track.getBoundingClientRect().left;
@@ -106,7 +106,7 @@
   var P = { obsidian: ['#00F0FF', '#007AFF', '#05070C'], ocean: ['#4DC3FF', '#0A4DFF', '#030B1F'], indigo: ['#8FA8FF', '#3B3FF0', '#060921'], cobalt: ['#9BE8FF', '#4C8DFF', '#061552'], glass: ['#7CC8FF', '#4A6BFF', '#040A1C'], paper: ['#0A5CFF', '#00B3FF', '#EAF2FF'], ice: ['#E4F1FF', '#7FA6D6', '#050B16'], blueprint: ['#A6DCFF', '#2F6BFF', '#0A2A66'], neon: ['#5CF2FF', '#1E6BFF', '#04060F'], midnight: ['#9CC4FF', '#2B5BFF', '#030617'], steel: ['#6FB7FF', '#3A5F8F', '#07101C'], electric: ['#2DA8FF', '#0B3BFF', '#02061E'], frost: ['#BFE3FF', '#5C8DE8', '#0A1426'], deepsea: ['#35D0FF', '#0A5AA8', '#021426'], studio: ['#1F5BFF', '#FFD43B', '#F5F5F2'] };
   var looks = $('.looks'), ring = $('.ring'), lks = $$('.lk'), go = $$('.looks-ctl button'), ctl = $('.looks-ctl'), lookOn = -1, R = 0;
   go.forEach(function (b, i) { b.addEventListener('click', function () { scrollTo({ top: boxes.looks.top + (boxes.looks.h - vh) * (i / (lks.length - 1) * .94 + .03), behavior: 'smooth' }); }); });
-  if ('IntersectionObserver' in window) { // the frames are fetched and decoded a little before the ring turns up, so its first turn does not stutter
+  if (looks && 'IntersectionObserver' in window) { // the frames are fetched and decoded a little before the ring turns up, so its first turn does not stutter
     var early = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return; early.disconnect();
       var js = document.createElement('script'); js.src = 'worlds.js?v=1'; js.onload = function () { looks.classList.add('living'); wakeWorld(); }; document.head.appendChild(js);
@@ -115,7 +115,7 @@
     early.observe(looks);
   }
   /* the living world behind the ring: worlds.js paints any instant of it; here it gets a clock, the pointer and the clicks. It runs only while the section is on screen */
-  var world = $('.world'), pen = world.getContext('2d', { alpha: false }), say = $('.looks-say p'), pause = $('.looks-pause'), W = { on: false, live: false, id: '', old: '', since: 9, t: 6, hit: 99, n: 0, last: 0, q: 1, slow: 0 };
+  var world = $('.world'), pen = world && world.getContext('2d', { alpha: false }), say = $('.looks-say p'), pause = $('.looks-pause'), W = { on: false, live: false, id: '', old: '', since: 9, t: 6, hit: 99, n: 0, last: 0, q: 1, slow: 0 };
   var touch = matchMedia('(hover: none)').matches;
   function fgOf(i) { // the type and the object of a look without its background, fetched only for the looks about to reach the front
     var l = lks[(i + lks.length) % lks.length]; if (l.querySelector('.fg')) return;
@@ -146,11 +146,13 @@
   function wakeWorld() { if (W.on && !W.live && window.SVWorlds) { W.live = true; W.last = performance.now(); sizeWorld(); requestAnimationFrame(runWorld); } }
   function toWorld(e) { var r = world.getBoundingClientRect(), u = 1920 / r.height; return [(e.clientX - r.left) * u, (e.clientY - r.top) * u]; }
   var pin = $('.looks-pin');
+  if (looks) {
   pin.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var q = toWorld(e); W.tx = q[0]; W.ty = q[1]; if (W.px == null) { W.px = q[0]; W.py = q[1]; } W.dirty = true; }, { passive: true });
   pin.addEventListener('pointerleave', function () { W.tx = W.px = undefined; });
   pin.addEventListener('click', function (e) { if (e.target.closest('button')) return; var q = toWorld(e); W.hx = q[0]; W.hy = q[1]; W.hit = 0; W.n++; W.dirty = true; if (touch) { W.tx = q[0]; W.ty = q[1]; if (W.px == null) { W.px = q[0]; W.py = q[1]; } } });
   pause.addEventListener('click', function () { var on = pause.getAttribute('aria-pressed') !== 'true'; pause.setAttribute('aria-pressed', String(on)); pause.textContent = on ? 'Play the motion' : 'Pause the motion'; });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { W.on = es[0].isIntersecting; wakeWorld(); }).observe(pin);
+  }
 
   function paintLooks(p) {
     var t = clamp((p - .03) / .94, 0, 1) * (lks.length - 1), n = Math.round(t);
@@ -167,20 +169,20 @@
 
   function measure() {
     vh = innerHeight; vw = innerWidth;
-    if (wide.matches) { railX = Math.max(0, track.scrollWidth + 2 * parseFloat(getComputedStyle($('.rail-view')).paddingLeft) - root.clientWidth); rail.style.setProperty('--rail-h', (vh + railX) + 'px'); }
+    if (!rail) railX = 0; else if (wide.matches) { railX = Math.max(0, track.scrollWidth + 2 * parseFloat(getComputedStyle($('.rail-view')).paddingLeft) - root.clientWidth); rail.style.setProperty('--rail-h', (vh + railX) + 'px'); }
     else { railX = 0; track.style.transform = ''; }
-    var w = lks[0].offsetWidth; R = w / 2 / Math.tan(Math.PI / lks.length) * 1.12;
+    var w = looks ? lks[0].offsetWidth : 0; R = w / 2 / Math.tan(Math.PI / lks.length) * 1.12;
     lks.forEach(function (l, i) { l.style.transform = 'rotateY(' + (i * 360 / lks.length) + 'deg) translateZ(' + R + 'px)'; });
-    [['stage', stage], ['band', band], ['rail', rail], ['deck', deck], ['looks', looks], ['pipe', steps], ['vote', vote]].forEach(function (x) { var r = x[1].getBoundingClientRect(); boxes[x[0]] = { top: r.top + scrollY, h: r.height }; });
+    [['stage', stage], ['band', band], ['rail', rail], ['deck', deck], ['looks', looks], ['pipe', steps], ['vote', vote]].forEach(function (x) { if (!x[1]) return; var r = x[1].getBoundingClientRect(); boxes[x[0]] = { top: r.top + scrollY, h: r.height }; });
     mids = stps.map(function (s) { var r = s.getBoundingClientRect(); return r.top + scrollY + r.height / 2; });
-    var rv = $('.ring-view').getBoundingClientRect(), pr = pin.getBoundingClientRect(); if (W.live) sizeWorld(); W.dirty = true; W.mid = pr.height ? (rv.top - pr.top + rv.height / 2) / pr.height : .5;
+    if (looks) { var rv = $('.ring-view').getBoundingClientRect(), pr = pin.getBoundingClientRect(); if (W.live) sizeWorld(); W.dirty = true; W.mid = pr.height ? (rv.top - pr.top + rv.height / 2) / pr.height : .5; }
     dirty = true; kick();
   }
   function remeasure() { if (root.classList.contains('fx') && boxes) requestAnimationFrame(measure); }
 
   var y = scrollY, mx = 0, my = 0, tx = 0, ty = 0, dirty = true;
   addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { tx = e.clientX / vw - .5; ty = e.clientY / vh - .5; if (boxes.stage && near(boxes.stage)) kick(); } }, { passive: true });
-  var near = function (b) { return y + vh > b.top - 200 && y < b.top + b.h + 200; };
+  var near = function (b) { return !!b && y + vh > b.top - 200 && y < b.top + b.h + 200; };
   var prog = function (b) { return clamp((y - b.top) / Math.max(1, b.h - vh), 0, 1); };
   var running = false;
   function kick() { if (!running) { running = true; requestAnimationFrame(frame); } } // the loop sleeps as soon as everything has settled
