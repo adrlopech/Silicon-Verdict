@@ -3,7 +3,7 @@
   docs/library.html        every Short with a search box and topic filters, and the list of sources behind the figures
   docs/v/<slug>.html       one page per Short: the answer in writing, its sources, the narration and related Shorts
   docs/library-index.json  the titles, for the "Ask for a Short" box of the home page
-  docs/fix.html            the "What's wrong with your PC?" panels (between the FIX markers); the counter of the home page and the link of questions.html to the newest Short
+  docs/fix.html            the "What's wrong with your PC?" panels (between the FIX markers); the counter and the link to the newest Short of the home page
 and the covers in docs/assets/covers/ (local copies: the portal loads nothing from a third party).
 
   python scripts/build_library.py                                  # reads the channel's public feed, marks what is already public and rebuilds the pages (GitHub Actions runs this)
@@ -241,7 +241,7 @@ def library_page(vids: list) -> str:
       <ul class="grid">
         {items}
       </ul>
-      <div class="none" hidden><p>No Short about that yet.</p><a class="btn btn-ink" href="questions.html#ask">Ask for it</a></div>
+      <div class="none" hidden><p>No Short about that yet.</p><a class="btn btn-ink" href="index.html#ask">Ask for it</a></div>
     </div>
   </section>
   <section class="proof" id="sources" aria-labelledby="proof-h">
@@ -291,16 +291,16 @@ def video_page(v: dict, vids: list) -> str:
 
 
 def fix_block(symptoms: list, vids: list) -> str:
-    """The panels of "What's wrong with your PC?"; a symptom shows up once one of its Shorts is public."""
+    """The workbench of "Where does it hurt?": for each symptom its part, the tag that names it and its repair ticket. A symptom shows up once one of its Shorts is public."""
     by = {v["id"]: v for v in vids if v["answer"]}
     live = [(s, [by[i] for i in s["videos"] if i in by][:3]) for s in symptoms]
     live = [(s, vs) for s, vs in live if vs]
-    tabs = "".join(f'<button type="button" role="tab" id="fx-t-{s["id"]}" aria-controls="fx-{s["id"]}" aria-selected="{"false" if i else "true"}"{" tabindex=-1" if i else ""}>{e(s["label"])}</button>' for i, (s, _) in enumerate(live))
-    panels = "\n        ".join(
-        f'<div class="fx-p" role="tabpanel" id="fx-{s["id"]}" aria-labelledby="fx-t-{s["id"]}" data-act="{s["act"]}"><img class="fx-ob" src="assets/objects/{s["object"]}.svg" alt="" width="900" height="520" loading="lazy" decoding="async">'
-        f'<div class="fx-do"><h3>{e(s["head"])}</h3><ol>{"".join(f"<li>{e(x)}</li>" for x in s["steps"])}</ol></div>'
-        f'<ul class="fx-v">{"".join(f"<li>{card(v, str())}</li>" for v in vs)}</ul></div>' for s, vs in live)
-    return f'<div class="fx-tabs" role="tablist" aria-label="Symptoms" aria-orientation="vertical">{tabs}</div>\n        <div class="fx-stage">\n        {panels}\n        </div>'
+    out = "\n      ".join(
+        f'<article class="tk" id="fx-{s["id"]}" data-id="{s["id"]}" data-act="{s["act"]}"><div class="part"><img src="assets/objects/{s["object"]}.svg" alt="" width="900" height="520"></div><button class="tag" type="button">{e(s["label"])}</button>'
+        f'<div class="ticket"><h2>{e(s["label"])}</h2><p class="tk-head">{e(s["head"])}</p><ul class="tk-do">{"".join(f"<li><label><input type=checkbox><span>{e(x)}</span></label></li>" for x in s["steps"])}</ul>'
+        f'<p class="stamp" aria-live="polite"></p><ul class="tk-v">{"".join(f"<li>{card(v, str())}</li>" for v in vs)}</ul></div></article>' for s, vs in live)
+    dock = "".join(f'<button type="button" data-to="{s["id"]}" aria-label="{e(s["label"])}"><img src="assets/objects/{s["object"]}.svg" alt="" width="900" height="520"></button>' for s, _ in live)
+    return f'{out}\n      <div class="dock" role="group" aria-label="Go to a part"><button type="button" data-to="">Whole bench</button>{dock}</div>'
 
 
 def write(path: Path, text: str) -> int:
@@ -339,10 +339,8 @@ def build(lib: dict, offline: bool) -> int:
     n += write(DOCS / "fix.html", between(s, "FIX", "\n        " + fix_block(lib["symptoms"], vids) + "\n        "))
     s = (DOCS / "index.html").read_text(encoding="utf-8")
     s = re.sub(r"(<[a-z]+ data-lib-count>)[^<]*", lambda m: f"{m.group(1)}{len(vids)}", s)
-    n += write(DOCS / "index.html", s)
-    s = (DOCS / "questions.html").read_text(encoding="utf-8")
     s = re.sub(r'(data-ask-open href=")[^"]*', lambda m: f"{m.group(1)}https://www.youtube.com/shorts/{vids[0]['id']}", s)
-    n += write(DOCS / "questions.html", s)
+    n += write(DOCS / "index.html", s)
     head, tail = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n', "</urlset>\n"
     fixed = [("", "daily", "1.0"), *((p, "weekly", "0.9" if p == "library.html" else "0.7") for p, _ in LINKS), ("how-it-works.html", "weekly", "0.7"), ("changelog.html", "weekly", "0.3"), ("terms.html", "yearly", "0.4"), ("privacy.html", "yearly", "0.4")]
     n += write(DOCS / "sitemap.xml", head + "".join(f"  <url><loc>{SITE}{p}</loc><changefreq>{f}</changefreq><priority>{w}</priority></url>\n" for p, f, w in fixed)

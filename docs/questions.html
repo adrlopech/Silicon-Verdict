@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Questions, and ask for a Short | Silicon Verdict</title>
-  <meta name="description" content="When videos come out, who writes them, how facts are checked, what happens with your data, and how to ask for a Short.">
+  <title>Questions, and what part names mean | Silicon Verdict</title>
+  <meta name="description" content="When videos come out, who writes them, how facts are checked, what happens with your data, and a decoder for the names of PC parts.">
   <meta name="theme-color" content="#0A2FB0">
-  <meta property="og:title" content="Questions, and ask for a Short">
-  <meta property="og:description" content="When videos come out, who writes them, how facts are checked, what happens with your data, and how to ask for a Short.">
+  <meta property="og:title" content="Questions, and what part names mean">
+  <meta property="og:description" content="When videos come out, who writes them, how facts are checked, what happens with your data, and a decoder for the names of PC parts.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://adrlopech.github.io/Silicon-Verdict/questions.html">
   <meta property="og:image" content="https://adrlopech.github.io/Silicon-Verdict/og-image.png?v=3">
@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="home.css?v=6">
+  <link rel="stylesheet" href="home.css?v=7">
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("fx")</script>
 </head>
 <body>
@@ -26,7 +26,7 @@
   <header class="pill-wrap">
     <nav class="navpill" aria-label="Main">
       <a href="index.html" class="brand"><img src="logo.svg" alt="" width="40" height="40"><span>Silicon<b>Verdict</b></span></a>
-      <ul class="pill-links" id="menu"><li><a href="library.html">Library</a></li><li><a href="fix.html">Fix my PC</a></li><li><a href="decoder.html">Decoder</a></li><li><a href="formats.html">Formats</a></li><li><a href="looks.html">Looks</a></li><li><a href="pipeline.html">How it’s made</a></li><li><a href="questions.html" aria-current="page">Questions</a></li></ul>
+      <ul class="pill-links" id="menu"><li><a href="library.html">Library</a></li><li><a href="fix.html">Fix my PC</a></li><li><a href="formats.html">Formats and looks</a></li><li><a href="pipeline.html">How it’s made</a></li><li><a href="questions.html" aria-current="page">Questions</a></li></ul>
       <a class="cta-pill" href="https://www.youtube.com/@SiliconVerdictHQ/shorts" target="_blank" rel="noopener">Watch</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><span></span><span></span></button>
     </nav>
@@ -56,27 +56,14 @@
     </div>
   </section>
 
-  <section id="ask" class="req" aria-labelledby="ask-h">
-    <div class="wrap req-in">
-      <div class="req-side">
-        <h2 class="h2" id="ask-h">Ask for <mark>a Short</mark></h2>
-        <p class="sub">Write your question, copy it and leave it as a comment. We read them all.</p>
-        <div class="req-kind" role="group" aria-label="Kind of question"><button type="button" data-k="whatif" aria-pressed="true">What if</button><button type="button" data-k="versus" aria-pressed="false">Which is better</button><button type="button" data-k="fix" aria-pressed="false">How do I fix</button><button type="button" data-k="decode" aria-pressed="false">What does it mean</button></div>
-        <label for="ask-what">Your idea</label><input id="ask-what" type="text" maxlength="70" placeholder="your PC had no GPU" autocomplete="off">
-        <p class="req-same" role="status"></p>
-        <p class="req-text" aria-label="Your comment">What if your PC had no GPU?</p>
-        <div class="btns"><button class="btn btn-y req-copy" type="button">Copy the question</button><a class="btn btn-line" data-ask-open href="https://www.youtube.com/shorts/sHlClWtv1fA" target="_blank" rel="noopener">Open the newest Short</a></div>
-        <p class="req-ok" role="status"></p>
-      </div>
-      <div class="req-card" aria-hidden="true"><b>What if</b><mark>your PC had no GPU?</mark><img src="assets/objects/tower.svg" alt="" width="900" height="520" loading="lazy" decoding="async"></div>
-      <div class="req-done">
-        <h3>You said it, we changed it</h3>
-        <ul>
-          <li><p>“Hold the video still.”</p><span>The text stopped shaking the next day. Since then the camera only moves what is behind it.</span></li>
-          <li><p>“Why does every video use this voice?”</p><span>Ten days later we retired it and brought in others.</span></li>
-          <li><p>“How do I fix this?”, about headphones in calls</p><span>The steps are now in <a href="v/bluetooth-headphones-bad-in-calls.html">its page</a>.</span></li>
-        </ul>
-      </div>
+  <section id="decode" class="dec">
+    <div class="wrap">
+      <h2 class="h2">Read any <mark>part name</mark></h2>
+      <form class="dec-form" action="#decode"><label for="dec-q">Type the name of a graphics card, processor, memory, drive or power supply</label>
+        <div class="dec-in"><input id="dec-q" type="text" value="RTX 5070 Ti" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn btn-ink" type="submit">Decode it</button></div></form>
+      <div class="dec-try" role="group" aria-label="Examples"><button type="button">Ryzen 7 9800X3D</button><button type="button">Core i7-14700KF</button><button type="button">Core Ultra 7 265K</button><button type="button">RX 9070 XT</button><button type="button">DDR5-6000 CL30</button><button type="button">PCIe 4.0 x4 NVMe</button><button type="button">80 Plus Gold 750W</button></div>
+      <div role="status"><p class="dec-fam">NVIDIA graphics card</p><ul class="dec-out"></ul><p class="dec-sum"></p></div>
+      <noscript><p>The decoder needs JavaScript. The <a href="library.html?t=decode">Shorts that decode names</a> do not.</p></noscript>
     </div>
   </section>
 
@@ -99,7 +86,8 @@
   </footer>
   <script src="nav.js?v=2" defer></script>
   <script src="scroll.js?v=1" defer></script>
-  <script src="extras.js?v=3" defer></script>
+  <script src="decoder.js?v=1" defer></script>
+  <script src="extras.js?v=4" defer></script>
   <script src="home.js?v=5" defer></script>
 </body>
 </html>

@@ -1,45 +1,11 @@
-/* The small tools and the scroll of the home page, fix.html, decoder.html and questions.html, through scroll.js: "What's wrong with your PC?", the name decoder (decoder.js) and "Ask for a Short". Nothing typed here leaves the page. */
+/* The small tools and the scroll of the home page and questions.html, through scroll.js: the name decoder (decoder.js) and "Ask for a Short". Nothing typed here leaves the page. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var moved = function () { dispatchEvent(new Event('resize')); }; // home.js measures the sections again
 
   var S = window.SVScroll;
 
-  /* symptoms: fix.html */
-  var fix = $('.fix'); if (fix) (function () {
-  var tabs = $$('[role=tab]', fix), panels = $$('[role=tabpanel]', fix);
-  var held = matchMedia('(min-width: 821px) and (min-height: 700px), (max-width: 820px) and (min-height: 620px)'), at = -1;
-  var parts = panels.map(function (p) { return { ob: $('.fx-ob', p), h: $('h3', p), li: $$('.fx-do li', p), v: $$('.fx-v li', p) }; });
-  function go(i) { var t = fix.getBoundingClientRect().top + scrollY; scrollTo({ top: t + (i + .8) / tabs.length * (fix.offsetHeight - innerHeight), behavior: 'instant' }); }
-  function pinned() { return !S.off && held.matches; }
-  function choose(i, focus) { if (pinned()) { go(i); if (focus) tabs[i].focus({ preventScroll: true }); } else pick(i, focus); }
-  function pick(i, focus) {
-    at = i;
-    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; panels[k].classList.toggle('on', k === i); });
-    if (focus) tabs[i].focus(); else if (tabs[i].parentNode.scrollWidth > tabs[i].parentNode.clientWidth) tabs[i].parentNode.scrollTo({ left: tabs[i].offsetLeft - 20, behavior: 'smooth' });
-  }
-  fix.classList.add('js');
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { choose(i); });
-    t.addEventListener('keydown', function (e) { var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key], to = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : d ? (i + d + tabs.length) % tabs.length : -1; if (to > -1) { e.preventDefault(); choose(to, true); } });
-  });
-  pick(0);
-  // held on screen, the scroll walks through the symptoms: the part flies in, the checks arrive one by one and the part flies out
-  S.pin('.fix', function (p, near) {
-    if (!pinned()) { if (fix.dataset.moved) { fix.dataset.moved = ''; parts.forEach(function (x) { [x.ob, x.h].concat(x.li, x.v).forEach(function (el) { el.style.translate = el.style.rotate = el.style.opacity = ''; }); }); } return; }
-    fix.dataset.moved = '1';
-    var n = tabs.length, pos = Math.min(p * n, n - .001), i = Math.floor(pos), q = pos - i, x = parts[i];
-    if (i !== at) pick(i);
-    if (!i) q = Math.max(q, near * .56); if (i === n - 1) q = Math.min(q, .84); // the first is already there on arrival, the last one stays
-    var a = S.ease(S.clamp(q / .3)), z = S.clamp((q - .84) / .16); z = z * z;
-    x.ob.style.translate = ((1 - a) * 70 - z * 80) + '% ' + ((1 - a) * -26 - z * 20) + '%'; x.ob.style.rotate = ((1 - a) * 38 - z * 26) + 'deg';
-    x.h.style.translate = (1 - S.ease(S.clamp(q / .22))) * 60 + 'px 0';
-    x.li.forEach(function (li, k) { var e = S.ease(S.clamp((q - .06 - k * .13) / .2)); li.style.opacity = e; li.style.translate = (1 - e) * 90 + 'px 0'; });
-    x.v.forEach(function (li, k) { var e = S.ease(S.clamp((q - .12 - k * .08) / .24)); li.style.translate = '0 ' + (1 - e) * 170 + '%'; });
-  });
-  })();
-
-  /* decoder: decoder.html */
+  /* decoder: questions.html */
   if ($('.dec')) (function () {
   var form = $('.dec-form'), box = $('input', form), out = $('.dec-out'), sum = $('.dec-sum'), fam = $('.dec-fam'), timer;
   var dec = $('.dec'), wideDec = matchMedia('(min-width: 900px) and (min-height: 700px)'), live = $('.dec [role=status]'), own = false, pieces = [], shown = 0;
@@ -81,7 +47,7 @@
   if (!S.off) S.add('.dec-out li', function (el, e, i) { if (!wideDec.matches) { el.style.translate = ((i % 2 ? 1 : -1) * 70 * (1 - e)) + '% 0'; el.style.rotate = ((i % 2 ? 1 : -1) * 8 * (1 - e)) + 'deg'; } }, { at: .3 });
   })();
 
-  /* ask for a Short: questions.html */
+  /* ask for a Short: index.html */
   if ($('.req')) (function () {
   var req = $('.req'), what = $('#ask-what'), shapes = $$('.req-kind button'), l1 = $('.req-card b'), l2 = $('.req-card mark'), text = $('.req-text'), copy = $('.req-copy'), same = $('.req-same'), ok = $('.req-ok'), index = null, asked = false;
   var K = { whatif: ['What if', 'your PC had no GPU', '?'], versus: ['Which is better:', 'OLED or IPS', '?'], fix: ['How do I fix', 'a PC that turns itself off', '?'], decode: ['What does', 'X870E', ' mean?'] }, kind = 'whatif';

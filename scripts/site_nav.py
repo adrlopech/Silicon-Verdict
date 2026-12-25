@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-LINKS = [("library.html", "Library"), ("fix.html", "Fix my PC"), ("decoder.html", "Decoder"), ("formats.html", "Formats"), ("looks.html", "Looks"), ("pipeline.html", "How it’s made"), ("questions.html", "Questions")]
+LINKS = [("library.html", "Library"), ("fix.html", "Fix my PC"), ("formats.html", "Formats and looks"), ("pipeline.html", "How it’s made"), ("questions.html", "Questions")]
 PARENT = {"how-it-works.html": "pipeline.html", "changelog.html": "pipeline.html"}  # pages without a link of their own light up the one they hang from
 
 

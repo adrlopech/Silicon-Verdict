@@ -26,8 +26,8 @@
   <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/scrub/000.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="home.css?v=6">
-  <script>(function(){var p={"#fix":"fix.html","#decode":"decoder.html","#pipeline":"pipeline.html","#formats":"formats.html","#looks":"looks.html","#faq":"questions.html","#ask":"questions.html#ask","#compliance":"questions.html#compliance"}[location.hash];if(p)location.replace(p)})()</script>
+  <link rel="stylesheet" href="home.css?v=7">
+  <script>(function(){var p={"#fix":"fix.html","#decode":"questions.html#decode","#pipeline":"pipeline.html","#formats":"formats.html","#looks":"formats.html#looks","#faq":"questions.html","#compliance":"questions.html#compliance"}[location.hash];if(p)location.replace(p)})()</script>
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("fx")</script>
 </head>
 <body class="home">
@@ -36,7 +36,7 @@
   <header class="pill-wrap">
     <nav class="navpill" aria-label="Main">
       <a href="#top" class="brand"><img src="logo.svg" alt="" width="40" height="40"><span>Silicon<b>Verdict</b></span></a>
-      <ul class="pill-links" id="menu"><li><a href="library.html">Library</a></li><li><a href="fix.html">Fix my PC</a></li><li><a href="decoder.html">Decoder</a></li><li><a href="formats.html">Formats</a></li><li><a href="looks.html">Looks</a></li><li><a href="pipeline.html">How it’s made</a></li><li><a href="questions.html">Questions</a></li></ul>
+      <ul class="pill-links" id="menu"><li><a href="library.html">Library</a></li><li><a href="fix.html">Fix my PC</a></li><li><a href="formats.html">Formats and looks</a></li><li><a href="pipeline.html">How it’s made</a></li><li><a href="questions.html">Questions</a></li></ul>
       <a class="cta-pill" href="https://www.youtube.com/@SiliconVerdictHQ/shorts" target="_blank" rel="noopener">Watch</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><span></span><span></span></button>
     </nav>
@@ -141,14 +141,38 @@
     <div class="wrap">
       <h2 class="h2" id="doors-h">Pick <mark>a door</mark></h2>
       <ul class="dr">
-        <li class="dr-lib"><a href="library.html"><b>Every Short, answered</b><span class="dr-fan"><img src="assets/covers/J5_lJCThwaE.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><img src="assets/covers/sHlClWtv1fA.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><img src="assets/covers/oeulo3kq3Sc.webp" alt="" width="360" height="640" loading="lazy" decoding="async"></span></a></li>
+        <li class="dr-lib dr-wide"><a href="library.html"><b>Every Short, answered</b><span class="dr-fan"><img src="assets/covers/J5_lJCThwaE.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><img src="assets/covers/sHlClWtv1fA.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><img src="assets/covers/oeulo3kq3Sc.webp" alt="" width="360" height="640" loading="lazy" decoding="async"></span></a></li>
         <li class="dr-fix"><a href="fix.html"><b>What’s wrong with your PC?</b><img src="assets/objects/dust.svg" alt="" width="900" height="520" loading="lazy" decoding="async"></a></li>
-        <li class="dr-dec"><a href="decoder.html"><b>Read any part name</b><span class="dr-name" aria-hidden="true"><i>RTX</i><i>50</i><i>70</i><i>Ti</i></span></a></li>
-        <li class="dr-form"><a href="formats.html"><b>Twenty formats</b><span class="dr-fan"><img src="assets/formats/tier.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><img src="assets/formats/versus.webp" alt="" width="540" height="960" loading="lazy" decoding="async"></span></a></li>
-        <li class="dr-look"><a href="looks.html"><b>Fifteen looks</b><span class="dr-fan"><img src="assets/looks/neon.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><img src="assets/looks/ocean.webp" alt="" width="360" height="640" loading="lazy" decoding="async"></span></a></li>
+        <li class="dr-dec"><a href="questions.html#decode"><b>Read any part name</b><span class="dr-name" aria-hidden="true"><i>RTX</i><i>50</i><i>70</i><i>Ti</i></span></a></li>
+        <li class="dr-form dr-wide"><a href="formats.html"><b>Formats and looks</b><span class="dr-fan"><img src="assets/formats/tier.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><img src="assets/looks/neon.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><img src="assets/formats/versus.webp" alt="" width="540" height="960" loading="lazy" decoding="async"></span></a></li>
         <li class="dr-how"><a href="pipeline.html"><b>How it’s made</b><img src="assets/objects/tower.svg" alt="" width="900" height="520" loading="lazy" decoding="async"></a></li>
-        <li class="dr-ask"><a href="questions.html"><b>Ask us</b><img src="assets/objects/bsod.svg" alt="" width="900" height="520" loading="lazy" decoding="async"></a></li>
+        <li class="dr-ask"><a href="questions.html"><b>Fair questions</b><img src="assets/objects/bsod.svg" alt="" width="900" height="520" loading="lazy" decoding="async"></a></li>
       </ul>
+    </div>
+  </section>
+
+  <!-- ASK: builds the comment to paste on YouTube; nothing is sent from here. The answers below are real comments and the change they led to -->
+  <section id="ask" class="req" aria-labelledby="ask-h">
+    <div class="wrap req-in">
+      <div class="req-side">
+        <h2 class="h2" id="ask-h">Ask for <mark>a Short</mark></h2>
+        <p class="sub">Write your question, copy it and leave it as a comment. We read them all.</p>
+        <div class="req-kind" role="group" aria-label="Kind of question"><button type="button" data-k="whatif" aria-pressed="true">What if</button><button type="button" data-k="versus" aria-pressed="false">Which is better</button><button type="button" data-k="fix" aria-pressed="false">How do I fix</button><button type="button" data-k="decode" aria-pressed="false">What does it mean</button></div>
+        <label for="ask-what">Your idea</label><input id="ask-what" type="text" maxlength="70" placeholder="your PC had no GPU" autocomplete="off">
+        <p class="req-same" role="status"></p>
+        <p class="req-text" aria-label="Your comment">What if your PC had no GPU?</p>
+        <div class="btns"><button class="btn btn-y req-copy" type="button">Copy the question</button><a class="btn btn-line" data-ask-open href="https://www.youtube.com/shorts/sHlClWtv1fA" target="_blank" rel="noopener">Open the newest Short</a></div>
+        <p class="req-ok" role="status"></p>
+      </div>
+      <div class="req-card" aria-hidden="true"><b>What if</b><mark>your PC had no GPU?</mark><img src="assets/objects/tower.svg" alt="" width="900" height="520" loading="lazy" decoding="async"></div>
+      <div class="req-done">
+        <h3>You said it, we changed it</h3>
+        <ul>
+          <li><p>“Hold the video still.”</p><span>The text stopped shaking the next day. Since then the camera only moves what is behind it.</span></li>
+          <li><p>“Why does every video use this voice?”</p><span>Ten days later we retired it and brought in others.</span></li>
+          <li><p>“How do I fix this?”, about headphones in calls</p><span>The steps are now in <a href="v/bluetooth-headphones-bad-in-calls.html">its page</a>.</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -179,7 +203,7 @@
   <script src="nav.js?v=2" defer></script>
   <script src="schedule.js?v=2" defer></script>
   <script src="scroll.js?v=1" defer></script>
-  <script src="extras.js?v=3" defer></script>
+  <script src="extras.js?v=4" defer></script>
   <script src="home.js?v=5" defer></script>
 </body>
 </html>
