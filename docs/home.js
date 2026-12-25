@@ -26,7 +26,7 @@
   /* 1 the stage */
   var stage = $('.stage'), copy = $('.hero-copy'), phone = $('.phone'), rays = $('.rays'), anat = $('.anat'), hint = $('.hint'), sbar = $('.scrubbar'), sfill = $('.scrubbar i'), duo = $$('.duo span'), moods = $$('.mood');
   var beats = $$('.beat'), obs = $$('.ob'), ctx = stage && $('canvas', phone).getContext('2d', { alpha: false });
-  var FLY = { 'ob-gpu': [-60, 10, -50], 'ob-tower': [60, 20, 40], 'ob-cpu': [40, 60, 160], 'ob-ram': [-30, 60, -120], 'ob-fan': [-40, -40, -220], 'ob-ssd': [40, -50, 140] };
+  var FLY = { 'ob-gpu': [-60, 10, -50], 'ob-tower': [60, 20, 40], 'ob-cpu': [40, 60, 160], 'ob-ram': [-30, 60, -120], 'ob-fan': [-40, -40, -220], 'ob-ssd': [40, -50, 140], 'ob-far1': [-24, -36, 80], 'ob-far2': [26, -40, -90], 'ob-far3': [22, 30, 120] };
   var fly = obs.map(function (o) { return FLY[o.classList[1]]; });
   var N = 120, PER = 20, INTRO = .18, OUT = .97, drawn = -1, dir = 1;
   /* the Short: one pack of 20 stills per beat (scripts/pack_scrub.py), fetched when the scroll gets near it. Only the stills around the current one are kept
@@ -65,7 +65,7 @@
     var from = small ? .07 : .24, rest = small ? -.40 * vh : -phone.offsetHeight / 2, y = from * vh * (1 - a) + rest * a;
     phone.style.transform = 'translate(-50%,' + y + 'px) rotate(' + ((1 - a) * -5) + 'deg)';
     obs.forEach(function (o, i) {
-      var f = fly[i], q = Math.pow(a, 1.7) * 1.35, par = (i % 3 + 1) * 7 * (1 - a);
+      var f = fly[i], q = Math.pow(a, 1.7) * 1.35, par = (i > 5 ? 3 : (i % 3 + 1) * 8) * (1 - a);
       o.style.transform = 'translate(-50%,-50%) translate3d(' + (f[0] * q * vw / 100 + mx * par) + 'px,' + (f[1] * q * vh / 100 + my * par) + 'px,0) rotate(calc(var(--r) + ' + (f[2] * q) + 'deg))';
       o.style.visibility = a >= .99 ? 'hidden' : '';
     });
@@ -170,7 +170,7 @@
 
   function measure() {
     vh = innerHeight; vw = innerWidth;
-    if (!rail) railX = 0; else if (wide.matches) { railX = Math.max(0, track.scrollWidth + 2 * parseFloat(getComputedStyle($('.rail-view')).paddingLeft) - root.clientWidth); rail.style.setProperty('--rail-h', (vh + railX) + 'px'); }
+    if (!rail) railX = 0; else if (wide.matches) { railX = Math.max(0, track.offsetWidth + 2 * parseFloat(getComputedStyle($('.rail-view')).paddingLeft) - root.clientWidth); rail.style.setProperty('--rail-h', (vh + railX) + 'px'); }
     else { railX = 0; track.style.transform = ''; }
     var w = looks ? lks[0].offsetWidth : 0; R = w / 2 / Math.tan(Math.PI / lks.length) * 1.12;
     lks.forEach(function (l, i) { l.style.transform = 'rotateY(' + (i * 360 / lks.length) + 'deg) translateZ(' + R + 'px)'; });

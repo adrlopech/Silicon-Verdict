@@ -59,7 +59,7 @@
   }
   function draw() {
     var k = K[kind], own = what.value.trim().replace(/[?.!\s]+$/, ''), t = own || k[1];
-    what.placeholder = k[1]; l1.textContent = k[0]; l2.textContent = t + k[2]; text.textContent = k[0] + ' ' + t + k[2]; $('.req-card').classList.toggle('long', t.length > 26);
+    what.placeholder = k[1]; l1.textContent = k[0]; l2.textContent = t + k[2]; text.textContent = k[0] + ' ' + t + k[2]; $('.req-card').classList.toggle('long', t.length > 26); $$('.req-obs img').forEach(function (im) { im.classList.toggle('on', im.dataset.k === kind); });
     same.textContent = ''; var hit = own ? find(own) : [];
     if (hit.length) { same.append(document.createTextNode('Maybe already answered: ')); hit.forEach(function (h, i) { var a = document.createElement('a'); a.href = 'v/' + h[1].s + '.html'; a.textContent = h[1].t; if (i) same.append(document.createTextNode(' · ')); same.append(a); }); }
   }
@@ -71,14 +71,14 @@
   });
   req.classList.add('js'); draw();
 
-  var M = S.move, plate = $('.req-card img');
-  S.add('.req-card', function (el, p) { var q = S.clamp(p / .5); q = 1 - S.ease(q); el.style.translate = (q * 60) + '% ' + (q * 30) + '%'; el.style.rotate = (q * 32 - (p - .5) * 14) + 'deg'; plate.style.translate = '0 ' + (30 - p * 60) + '%'; plate.style.rotate = ((p - .5) * -26) + 'deg'; }, { full: true });
+  var M = S.move, plate = $('.req-obs');
+  S.add('.req-card', function (el, p) { var q = S.clamp(p / .5); q = 1 - S.ease(q); el.style.translate = (q * 60) + '% ' + (q * 30) + '%'; el.style.rotate = (q * 32 - (p - .5) * 14) + 'deg'; plate.style.translate = '0 ' + (18 - p * 36) + '%'; plate.style.rotate = ((p - .5) * -20) + 'deg'; }, { full: true });
   S.add('.req-side > *', M.left, { at: .38 }); S.add('.req-done li', M.fan);
   S.add('.faq > details', M.right, { at: .32 }); S.add('.trust', M.rise, { at: .3 }); S.add('.ask-side img', M.drift, { full: true });
   })();
 
   /* home */
-  if ($('.doors')) { S.add('.wk-card', S.move.fan, { at: .42 }); S.add('.wk-d', S.move.fan, { at: .3 }); S.add('.wk-next', S.move.right, { at: .4 }); S.add('.dr li', S.move.fan, { at: .45 }); }
+  if ($('.doors')) { S.add('.wk-card', S.move.right, { at: .3 }); S.add('.wk-next', S.move.left, { at: .4 }); S.add('.wk-d', S.move.fan, { at: .3 }); S.add('.dr li', S.move.fan, { at: .45 }); }
   S.add('.next b', S.move.left, { at: .5 }); S.add('.next img', S.move.drift, { full: true });
   S.measure();
 })();

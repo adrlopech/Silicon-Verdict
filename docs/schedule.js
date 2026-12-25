@@ -8,7 +8,7 @@
   var cards = [].slice.call(document.querySelectorAll('.wk-card[data-at]'));
   if (!cards.length) return;
   var $ = function (s) { return document.querySelector(s); };
-  var clock = $('[data-next-clock]'), title = $('[data-next-title]'), units = $('[data-next-units]'), pill = $('[data-next-pill]');
+  var clock = $('[data-next-clock]'), title = $('[data-next-title]'), units = $('[data-next-units]'), pill = $('[data-next-pill]'), cover = $('[data-next-cover]');
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var LOCAL = 'local', tz = LOCAL;
   var localZone = (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
@@ -90,10 +90,12 @@
       if (clock) clock.textContent = 'All six are out';
       if (title) title.textContent = 'The next week is being made. Watch this week’s six on YouTube or TikTok.';
       if (units) units.hidden = true;
+      var last = cards[cards.length - 1].querySelector('.wk-thumb img'); if (cover && last && cover.hidden) { cover.src = last.getAttribute('src'); cover.hidden = false; }
       if (pill) pill.textContent = 'Two new Shorts every Tue · Thu · Sat';
       return;
     }
     next.card.classList.add('is-next');
+    var im = next.card.querySelector('.wk-thumb img'); if (cover && im && cover.getAttribute('src') !== im.getAttribute('src')) { cover.src = im.getAttribute('src'); cover.hidden = false; }
     var st = next.card.querySelector('.wk-state'); if (st) st.textContent = 'Next';
     var left = Math.max(0, Math.floor((next.at - now) / 1000));
     var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
