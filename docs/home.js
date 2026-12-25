@@ -109,7 +109,7 @@
   if (looks && 'IntersectionObserver' in window) { // the frames are fetched and decoded a little before the ring turns up, so its first turn does not stutter
     var early = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return; early.disconnect();
-      var js = document.createElement('script'); js.src = 'worlds.js?v=1'; js.onload = function () { looks.classList.add('living'); wakeWorld(); }; document.head.appendChild(js);
+      var js = document.createElement('script'); js.src = 'worlds.js?v=4f85badc'; js.onload = function () { looks.classList.add('living'); wakeWorld(); }; document.head.appendChild(js);
       lks.reduce(function (q, l) { return q.then(function () { var im = $('img', l); im.loading = 'eager'; return im.decode().catch(function () {}); }); }, Promise.resolve());
     }, { rootMargin: '200% 0px' });
     early.observe(looks);
@@ -134,7 +134,8 @@
   function runWorld(now) {
     if (!W.on || !window.SVWorlds) { W.live = false; return; }
     requestAnimationFrame(runWorld);
-    var dt = Math.min(.05, (now - W.last) / 1000 || .016); W.slow = W.slow * .95 + (now - W.last > 26 ? .05 : 0); W.last = now;
+    var calm = touch && W.since > .8 && W.hit > 1; if (calm && now - W.last < 30) return; // a phone paints the world 30 times a second: the ring keeps its 60
+    var dt = Math.min(.05, (now - W.last) / 1000 || .016); W.slow = W.slow * .95 + (now - W.last > (calm ? 48 : 26) ? .05 : 0); W.last = now;
     if (W.slow > .6 && W.q > .5) { W.q *= .75; W.slow = 0; sizeWorld(); } // a slow machine gets fewer pixels, not fewer frames
     var still = pause.getAttribute('aria-pressed') === 'true';
     if (!still) W.t += dt;

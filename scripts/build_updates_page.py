@@ -14,6 +14,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
 
+from scripts.site_assets import finish  # noqa: E402
 from scripts.site_nav import menu  # noqa: E402
 
 REPO = "https://github.com/adrlopech/Silicon-Verdict/commit/"
@@ -140,15 +141,15 @@ def main():
       </ul>
     </div>
   </footer>
-  <script src="site.js"></script>
-  <script src="nav.js"></script>
-  <script src="inner.js"></script>
+  <script src="site.js" defer></script>
+  <script src="nav.js" defer></script>
+  <script src="inner.js" defer></script>
   <script src="scroll.js?v=1"></script>
   <script>SVScroll.add(".up", SVScroll.move.zig, {{ at: .3 }}); SVScroll.add(".up-day", SVScroll.move.left, {{ at: .4 }}); SVScroll.measure();</script>
 </body>
 </html>
 '''
-    (BASE / "docs" / "changelog.html").write_text(page, encoding="utf-8")
+    (BASE / "docs" / "changelog.html").write_text(finish(page), encoding="utf-8")
     print(f"docs/changelog.html: {n} updates in {len(days)} days")
     hood = HOOD.read_text(encoding="utf-8")
     if U_START in hood and U_END in hood:

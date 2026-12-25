@@ -2,7 +2,6 @@
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-export { T };
 
 export const C = { ink: 0x0a0e18, steel: 0x2a3348, cyan: 0x4dc3ff, blue: 0x1f5bff, yellow: 0xffd60a, red: 0xff2d3d };
 const std = (color, roughness, metalness, o = {}) => new T.MeshStandardMaterial({ color, roughness, metalness, ...o });

@@ -25,6 +25,7 @@ from urllib.parse import unquote, urlparse
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
 
+from scripts.site_assets import finish  # noqa: E402
 from scripts.site_nav import LINKS, menu  # noqa: E402
 from scripts.update_latest_video import _clean_title, recent_from_feed, save_cover, split_series  # noqa: E402
 
@@ -304,6 +305,8 @@ def fix_block(symptoms: list, vids: list) -> str:
 
 
 def write(path: Path, text: str) -> int:
+    if path.suffix == ".html":
+        text = finish(text)
     if path.is_file() and path.read_text(encoding="utf-8") == text:
         return 0
     path.write_text(text, encoding="utf-8")

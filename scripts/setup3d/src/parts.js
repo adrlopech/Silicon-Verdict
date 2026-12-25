@@ -1,5 +1,6 @@
 // Every part a ticket talks about, modelled from simple solids. Each maker returns {o, w, h, tick(t, near)}: the group, centred on its own origin and facing +z, its size and how it misbehaves.
-import { T, C, M, FONT, box, cyl, put, tube, group, bake, live, label, screen, plane, halo, glow, rand, paint } from './kit.js';
+import * as T from 'three';
+import { C, M, FONT, box, cyl, put, tube, group, bake, live, label, screen, plane, halo, glow, rand, paint } from './kit.js';
 
 function blades(r0, r1, n, twist = .3) { // swept blades with a real pitch
   const pos = [], idx = [], R = 7, A = 5;

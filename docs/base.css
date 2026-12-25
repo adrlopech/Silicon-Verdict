@@ -9,6 +9,8 @@
 }
 .skip { position: fixed; left: 16px; top: -80px; z-index: 100; background: var(--yellow); color: var(--ink); padding: 12px 18px; font: 700 1rem var(--body); border-radius: 8px; }
 .skip:focus { top: 16px; }
+/* going from one page to another is a short cross-fade with the menu held in place, where the browser can */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } ::view-transition-group(*) { animation-duration: .22s; } header.pill-wrap { view-transition-name: menu; } }
 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 6px; }
 
 /* navigation */

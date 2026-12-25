@@ -1,15 +1,18 @@
 /*! The 3D desk of fix.html. Built from scripts/setup3d with three.js (MIT licence, https://threejs.org). window.SVSetup(canvas, ids, options) draws it; docs/bench.js drives it. */
-import { T, quality } from './kit.js';
+import * as T from 'three';
+import { quality } from './kit.js';
 import * as P from './parts.js';
 import { tower, room, lights } from './room.js';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), ease = (t) => t * t * (3 - 2 * t), clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
+const rest = () => (window.scheduler && scheduler.yield ? scheduler.yield() : new Promise((ok) => setTimeout(ok))); // hands the page back to the browser between two pieces of work, so a slow phone keeps scrolling while the desk is built
+
 window.SVSetup = async function (canvas, ids, { narrow, still }) {
   if (document.fonts) await document.fonts.load('40px Anton', 'SV09').catch(() => {});
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 1.25; renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   const scene = new T.Scene(); scene.background = new T.Color(0x060a1a); scene.fog = new T.Fog(0x060a1a, 26, 60); const cam = new T.PerspectiveCamera(28, 1, .1, 90);
-  quality(narrow ? 2 : 3); lights(scene, renderer, narrow, narrow); room(scene, null, narrow); const pc = tower(), tx = narrow ? 1.25 : 3.85; pc.o.position.set(tx, 0, -.35); scene.add(pc.o);
+  quality(narrow ? 2 : 3); await rest(); lights(scene, renderer, narrow, narrow); await rest(); await room(scene, narrow, rest); await rest(); const pc = await tower(rest), tx = narrow ? 1.25 : 3.85; pc.o.position.set(tx, 0, -.35); scene.add(pc.o);
 
   // where every part lives, how it is turned there and where it goes when it is picked. `out` is added to its place; `dir` is where the camera looks from
   const inT = (x, y, z) => V(tx + x, y, z - .35), n = narrow, all = {
@@ -19,12 +22,13 @@ window.SVSetup = async function (canvas, ids, { narrow, still }) {
     wifi: [P.router, n ? V(2.35, 5.42, -.4) : V(-.35, 4.14, -2.3), [0, 0, 0], V(0, .1, 1.1), V(-.2, .42, 1), [0, .25, 0]], aim: [P.mouse, n ? V(-1.75, .03, 2.2) : V(-.45, .03, 2.25), [0, 0, 0], V(0, .7, .4), V(.35, 1.0, .75), [.25, .35, 0], 1.12], phone: [P.phone, n ? V(-3.5, .86, 2.0) : V(-6.5, .89, 1.5), [0, n ? .2 : .3, 0], V(0, .3, .7), V(.2, .12, 1), [0, -.2, 0]],
     calls: [P.headset, n ? V(-.25, 5.68, -.3) : V(7.1, 1.03, .9), [0, -.45, 0], V(0, .35, .6), V(-.3, .2, 1), [0, .5, 0], n ? .72 : 1],
   };
-  const items = ids.map((id) => {
-    const d = all[id]; if (!d) return null; const p = d[0](), o = p.o, k = d[6] || 1; if (id === 'stutter' && !n || id === 'hz') d[1].y = p.foot;
+  const items = []; for (const id of ids) {
+    await rest(); const d = all[id]; if (!d) { items.push(null); continue; } const p = d[0](), o = p.o, k = d[6] || 1; if (id === 'stutter' && !n || id === 'hz') d[1].y = p.foot;
     o.position.copy(d[1]); o.rotation.set(...d[2]); o.scale.setScalar(k); scene.add(o); const inside = ['fps', 'ram', 'slow', 'hot', 'disk', 'dead'].includes(id);
-    return { id, o, tick: p.tick, w: p.w * k, h: p.h * k, home: d[1].clone(), hq: o.quaternion.clone(), out: d[1].clone().add(d[3]), oq: new T.Quaternion().setFromEuler(new T.Euler(...d[5])), dir: d[4].clone().normalize(), inside, pull: 0, hot: 0, k, zone: new T.Box3().setFromObject(o), low: id === 'stutter' || id === 'hz' ? p.h * k / 2 - .62 : p.h * k / 2 };
-  });
-  let W = 1, H = 1, off = [0, 0], base, cur = null, last = 0, shadow = 2;
+    items.push({ id, o, tick: p.tick, w: p.w * k, h: p.h * k, home: d[1].clone(), hq: o.quaternion.clone(), out: d[1].clone().add(d[3]), oq: new T.Quaternion().setFromEuler(new T.Euler(...d[5])), dir: d[4].clone().normalize(), inside, pull: 0, hot: 0, k, zone: new T.Box3().setFromObject(o), low: id === 'stutter' || id === 'hz' ? p.h * k / 2 - .62 : p.h * k / 2 });
+  }
+  await rest();
+  let W = 1, H = 1, off = [0, 0], base, cur = null, last = 0, shadow = 2, turn = 0, seen = V(9, 9, 9);
   /* Close to a part the room goes out of focus: it is drawn into a texture, blurred and darkened, and the part is drawn sharp on top under its own two studio lights. */
   const half = (o = {}) => new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, ...o }), sharp = half({ samples: n ? 2 : 4 }), b1 = half(), b2 = half(), quadCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new T.Mesh(new T.PlaneGeometry(2, 2)), qs = new T.Scene(); quad.frustumCulled = false; qs.add(quad);
   const vs = 'varying vec2 v; void main() { v = uv; gl_Position = vec4(position.xy, 0., 1.); }';
@@ -44,7 +48,7 @@ window.SVSetup = async function (canvas, ids, { narrow, still }) {
       if (n) { const top = 150, bottom = 62, room = (h - top - bottom) / h, wide = 8.5, tall = 8.3, d = Math.max(wide / (2 * tan * cam.aspect), tall / (2 * tan * room)); base = { p: V(-.35, 5.2 + d * .04, d + .6), t: V(-.35, 2.72, 0), s: [0, -((top - bottom) / 2) / h] }; }
       else { const d = Math.max(16.6 / (2 * tan * cam.aspect), 7.7 / (2 * tan * (h - 150) / h)); base = { p: V(.3, 4.3, d), t: V(.36, 2.42, 0), s: [0, 0] }; }
       scene.fog.near = base.p.z + 6; scene.fog.far = base.p.z + 40;
-      cur = null; shadow = 2; items.forEach((it) => { if (it) it.pull = 0; });
+      cur = null; shadow = 2; seen.x = 999; items.forEach((it) => { if (it) it.pull = 0; });
     },
     /** pos: -1 the whole desk, 0 the first part... Returns how much of the whole desk is in view (0-1) and where each part is on screen. */
     frame(pos, now, mx, my, hover) {
@@ -63,8 +67,10 @@ window.SVSetup = async function (canvas, ids, { narrow, still }) {
       if (moving || shadow > 0) { renderer.shadowMap.needsUpdate = true; shadow--; }
       if (near < .004) { renderer.setRenderTarget(null); renderer.render(scene, cam); }
       else {
-        const only = (l) => top.o.traverse((m) => m.layers.set(l)); only(1); renderer.setRenderTarget(sharp); renderer.render(scene, cam);
-        [[sharp, .55], [b2, 1], [b2, 1.25]].forEach(([from, r]) => { r *= near; blur.uniforms.t.value = from.texture; blur.uniforms.d.value.set(r / b1.width, 0); pass(blur, b1); blur.uniforms.t.value = b1.texture; blur.uniforms.d.value.set(0, r / b1.height); pass(blur, b2); });
+        // with the camera at rest the blurred room changes too little to see: it is drawn once every four frames and the part on top always
+        const only = (l) => top.o.traverse((m) => m.layers.set(l)), quiet = near > .995 && !moving && shadow <= 0 && seen.distanceToSquared(cam.position) < 4e-6 && ++turn % 4; only(1);
+        if (!quiet) { turn = 0; seen.copy(cam.position); renderer.setRenderTarget(sharp); renderer.render(scene, cam);
+        [[sharp, .55], [b2, 1], [b2, 1.25]].forEach(([from, r]) => { r *= near; blur.uniforms.t.value = from.texture; blur.uniforms.d.value.set(r / b1.width, 0); pass(blur, b1); blur.uniforms.t.value = b1.texture; blur.uniforms.d.value.set(0, r / b1.height); pass(blur, b2); }); }
         join.uniforms.k.value = near; pass(join, null);
         studio.forEach((l) => { l.intensity = l.userData.k * near; l.position.copy(l.userData.at).applyQuaternion(cam.quaternion).add(top.o.position); l.target.position.copy(top.o.position); l.target.updateMatrixWorld(); });
         cam.layers.set(1); renderer.autoClear = false; renderer.clearDepth(); const bg = scene.background; scene.background = null; renderer.render(scene, cam); scene.background = bg; renderer.autoClear = true; cam.layers.set(0); only(0); studio.forEach((l) => { l.intensity = 0; });
@@ -74,8 +80,12 @@ window.SVSetup = async function (canvas, ids, { narrow, still }) {
     },
     pick(x, y) { ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), cam); let hit = -1, far = 1e9; items.forEach((it, i) => { if (!it) return; const p = ray.ray.intersectBox(it.zone, tmp); if (p) { const d = p.distanceTo(ray.ray.origin); if (d < far) { far = d; hit = i; } } }); return hit; },
     info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles }),
-    dispose() { renderer.dispose(); },
+    /** Compiles everything a close-up needs before the first one, off the main thread where the browser can. */
+    async warm() { renderer.setRenderTarget(sharp); const done = renderer.compileAsync(scene, cam); renderer.setRenderTarget(null); await done; },
+    dispose() { [sharp, b1, b2].forEach((x) => x.dispose()); renderer.dispose(); renderer.forceContextLoss(); },
   };
-  return api;
+  cam.position.set(0, 4, 24); cam.updateMatrixWorld(); await rest(); await renderer.compileAsync(scene, cam);
+  const maps = new Set(); scene.traverse((o) => { if (o.material) ['map', 'emissiveMap', 'alphaMap'].forEach((k) => { if (o.material[k]) maps.add(o.material[k]); }); }); for (const m of maps) { await rest(); renderer.initTexture(m); }
+  await rest(); return api;
 };
 window.dispatchEvent(new Event('svsetup'));

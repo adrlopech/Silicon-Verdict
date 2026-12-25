@@ -45,4 +45,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check internal links and anchors of the web portal
-        run: python3 docs/check_portal.py
+        run: python3 docs/check_portal.py && python3 scripts/site_assets.py --check
