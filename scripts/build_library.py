@@ -291,7 +291,7 @@ def video_page(v: dict, vids: list) -> str:
 
 
 def fix_block(symptoms: list, vids: list) -> str:
-    """The workbench of "Where does it hurt?": for each symptom its part, the tag that names it and its repair ticket. A symptom shows up once one of its Shorts is public."""
+    """The desk of "Where does it hurt?": for each symptom its part, the tag that names it and its repair ticket. A symptom shows up once one of its Shorts is public."""
     by = {v["id"]: v for v in vids if v["answer"]}
     live = [(s, [by[i] for i in s["videos"] if i in by][:3]) for s in symptoms]
     live = [(s, vs) for s, vs in live if vs]
@@ -299,8 +299,8 @@ def fix_block(symptoms: list, vids: list) -> str:
         f'<article class="tk" id="fx-{s["id"]}" data-id="{s["id"]}" data-act="{s["act"]}"><div class="part"><img src="assets/objects/{s["object"]}.svg" alt="" width="900" height="520"></div><button class="tag" type="button">{e(s["label"])}</button>'
         f'<div class="ticket"><h2>{e(s["label"])}</h2><p class="tk-head">{e(s["head"])}</p><ul class="tk-do">{"".join(f"<li><label><input type=checkbox><span>{e(x)}</span></label></li>" for x in s["steps"])}</ul>'
         f'<p class="stamp" aria-live="polite"></p><ul class="tk-v">{"".join(f"<li>{card(v, str())}</li>" for v in vs)}</ul></div></article>' for s, vs in live)
-    dock = "".join(f'<button type="button" data-to="{s["id"]}" aria-label="{e(s["label"])}"><img src="assets/objects/{s["object"]}.svg" alt="" width="900" height="520"></button>' for s, _ in live)
-    return f'{out}\n      <div class="dock" role="group" aria-label="Go to a part"><button type="button" data-to="">Whole bench</button>{dock}</div>'
+    dock = "".join(f'<button type="button" data-to="{s["id"]}" aria-label="{e(s["label"])}"><img src="assets/objects/{s["object"]}.svg" alt="" width="900" height="520"><span>{e(s["label"])}</span></button>' for s, _ in live)
+    return f'{out}\n      <div class="dock" role="group" aria-label="Go to a part"><button type="button" data-to="">Whole desk</button>{dock}</div>'
 
 
 def write(path: Path, text: str) -> int:
