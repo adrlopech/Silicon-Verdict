@@ -47,3 +47,11 @@
   .fx .dock img { display: none; } .fx .dock span { display: inline; } .fx .dock button { width: auto; padding: 0 14px; white-space: nowrap; }
 }
 @media (max-width: 820px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) { .fx .tag::before { animation: pin 2.2s ease-in-out infinite; } @keyframes pin { 50% { scale: 1.16; } } }
+
+/* the 3D desk (docs/setup3d.js): a room at night. Until it is ready the same picture stands still; without WebGL the flat drawing above is used */
+.scene, .wires { display: none; }
+@media (min-height: 600px) {
+  .fx .deep { color: #fff; } .fx .deep .bench { background: #060A1A url(assets/setup/wide.webp) center / cover no-repeat; } .fx .deep :is(.wall, .set, .veil, .part) { display: none; } .fx .deep .scene { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; } .fx .deep.ready .scene { opacity: 1; } .fx .deep .wires { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; } .wires path { fill: none; stroke: #fff; stroke-width: 2; opacity: .85; }
+  .fx .deep .bench h1 { text-shadow: 0 4px 26px rgba(4, 8, 23, .55); } .fx .deep .bench h1 mark { text-shadow: none; } .fx .deep .ticket { color: var(--ink); filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .55)); } .fx .deep .tag { visibility: hidden; box-shadow: 0 10px 24px rgba(0, 0, 0, .45); } .fx .deep .tag:hover, .fx .deep .tag:focus-visible, .fx .deep .tag.hot { background: var(--yellow); color: var(--ink); } .fx .deep .dock { background: rgba(5, 7, 12, .86); box-shadow: 0 0 0 1px rgba(160, 190, 255, .18); }
+}
+@media (max-width: 820px) and (min-height: 600px) { .fx .deep .bench { background-image: url(assets/setup/tall.webp); } .fx .deep .wires { display: none; } .fx .deep .tag, .fx .deep .tag:hover, .fx .deep .tag:focus-visible, .fx .deep .tag.hot { background: none; box-shadow: none; } .fx .deep .ticket { filter: none; } }

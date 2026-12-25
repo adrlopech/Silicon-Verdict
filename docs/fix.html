@@ -19,7 +19,7 @@
   <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="base.css?v=4">
   <link rel="stylesheet" href="home.css?v=7">
-  <link rel="stylesheet" href="bench.css?v=3">
+  <link rel="stylesheet" href="bench.css?v=4">
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("fx")</script>
 </head>
 <body>
@@ -34,7 +34,7 @@
   </header>
 
   <main id="main">
-  <!-- THE BENCH: a desk with its monitors and an open tower that holds the parts of the PC (drawn here, in the SVG); the scroll (or a click) flies to the one that hurts and brings its repair ticket. docs/bench.js, docs/bench.css.
+  <!-- THE BENCH: a desk with its monitors and an open tower that holds the parts of the PC (docs/setup3d.js, built from scripts/setup3d; the SVG here is the flat version for browsers without WebGL); the scroll (or a click) flies to the one that hurts and brings its repair ticket. docs/bench.js, docs/bench.css.
        Without JavaScript or with reduced motion it is a plain list of tickets. The FIX block is written by scripts/build_library.py from data/library.json -->
   <section id="fix" class="fix">
     <div class="bench">
@@ -68,6 +68,7 @@
           <ellipse cx="92" cy="279" rx="46" ry="5" fill="#7A5C00" opacity=".28"/><ellipse cx="296" cy="262" rx="108" ry="6" fill="#7A5C00" opacity=".28"/><use href="#pc-case" transform="translate(194 2) scale(.505)"/>
           <use href="#kb" transform="translate(6 328) scale(.46)"/><rect x="162" y="296" width="70" height="98" rx="8" fill="#0A3FD1"/><ellipse cx="268" cy="392" rx="28" ry="5" fill="#7A5C00" opacity=".28"/><use href="#hs" transform="translate(350 350) scale(.72)"/></g></g></svg>
       <div class="veil" aria-hidden="true"></div>
+      <canvas class="scene" aria-hidden="true"></canvas><svg class="wires" aria-hidden="true"><path/></svg>
       <h1>Where does <mark>it hurt?</mark></h1>
       <p class="bench-say">Pick the part that is giving you trouble.</p>
       <!-- FIX:start -->
@@ -108,7 +109,7 @@
   <script src="nav.js?v=2" defer></script>
   <script src="scroll.js?v=1" defer></script>
   <script src="extras.js?v=4" defer></script>
-  <script src="bench.js?v=3" defer></script>
+  <script src="bench.js?v=5" defer></script>
   <script src="home.js?v=5" defer></script>
 </body>
 </html>

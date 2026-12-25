@@ -1,4 +1,4 @@
-/* The desk of fix.html, with the parts of the PC inside its tower. The scroll is a tour: first the whole desk, then a stop at every part, where the camera comes close and its ticket drops in.
+/* The desk of fix.html, with the parts of the PC inside its tower: in 3D (setup3d.js) or, where that cannot run, as a flat drawing. The scroll is a tour: first the whole desk, then a stop at every part, where the camera comes close and its ticket drops in.
    A tag or a button of the dock jumps to its stop. Every part is laid out at its close-up size and scaled down, so it is always sharp. Ticks are not stored anywhere. */
 (function () {
   var S = window.SVScroll, fix = document.querySelector('.fix'), bench = fix.querySelector('.bench'), $$ = function (s) { return [].slice.call(fix.querySelectorAll(s)); };
@@ -16,7 +16,7 @@
   var ART = { monitor: [68, 12, 830, 498], gpu: [22, 82, 872, 430], ram: [28, 68, 876, 432], ssd: [34, 166, 836, 352], hdd: [128, 18, 770, 500], dust: [208, 8, 690, 510], power: [212, 22, 688, 498], mouse: [292, 2, 606, 506], router: [62, 40, 836, 486], phone: [306, 2, 592, 516], headset: [194, 24, 706, 508] };
   var tks = $$('.tk').map(function (el, i) { var k = el.dataset.id, a = ART[el.querySelector('img').getAttribute('src').match(/(\w+)\.svg/)[1]] || [0, 0, 900, 520]; return { el: el, id: k, art: a, bx: (a[0] + a[2]) / 1800, by: (a[1] + a[3]) / 1040, spot: SPOT[k] || [[880, 700, 90, 0, 880, 778, 'c'], [130, 390, 50, 0]], part: el.querySelector('.part'), tag: el.querySelector('.tag'), ticket: el.querySelector('.ticket') }; });
   var dock = $$('.dock button'), lens = fix.querySelector('.cam'), lead = fix.querySelector('.lead'), veil = fix.querySelector('.veil'), wall = fix.querySelector('.wall'), title = fix.querySelector('h1'), say = fix.querySelector('.bench-say');
-  var n = tks.length, LEAD = .9, W, H, U, mid, FW, tx, ty, cam = { x: 0, y: 0, s: 1, pos: 0 }, goal = null, on = -2, run = false, here = false;
+  var n = tks.length, LEAD = .9, W, H, U, mid, FW, tx, ty, cam = { x: 0, y: 0, s: 1, pos: 0 }, goal = null, on = -2, run = false, here = false, deep = false, view = null, live = false, scene3 = null, mouse = [0, 0], over = -1;
   function size() {
     W = bench.clientWidth; H = bench.clientHeight; var m = narrow.matches;
     var sky = m ? 156 : 78, room = H - sky - (m ? 66 : 74), dw = m ? 400 : 1600, dh = m ? 420 : 724; // the whole desk fits between the menu (on phones, the title) and the dock
@@ -35,16 +35,24 @@
   }
   function paint() {
     var c = cam, near = Math.round(c.pos), wide = S.clamp(1 - (c.s - 1) / .55), m = narrow.matches;
+    if (deep) { hud(c.pos, view ? view.wide : S.clamp(-c.pos * 1.6)); return; }
     var z = c.s * U; lens.setAttribute('transform', 'translate(' + (c.tx - c.x * z) + ' ' + (c.ty - c.y * z) + ') scale(' + z + ')'); lead.style.opacity = wide; veil.style.opacity = 1 - wide;
     wall.style.setProperty('--cx', (c.tx - c.x * z) + 'px'); wall.style.setProperty('--cy', (c.ty - c.y * z) + 'px');
-    title.style.translate = (-(1 - wide) * 110) + 'vw 0'; title.style.opacity = wide; say.style.opacity = wide; title.style.visibility = say.style.visibility = wide > .06 ? '' : 'hidden';
     tks.forEach(function (t, i) {
       var close = S.clamp((.5 - Math.abs(c.pos - i)) / .24); close = close * close * (3 - 2 * close);
       var k = mix(t.k * c.s, 1, close), x = (t.x - c.x) * z + c.tx, y = (t.y - c.y) * z + c.ty, w = FW * k, seen = x > -w && x < W + w && y > -w && y < H + w;
       t.part.style.visibility = seen ? '' : 'hidden'; if (seen) t.part.style.transform = 'translate3d(' + (x - FW * t.bx) + 'px,' + (y - FW * .5778 * t.by) + 'px,0) rotate(' + t.turn * (1 - close) + 'deg) scale(' + k + ')';
       t.tag.style.visibility = wide > .3 ? '' : 'hidden'; t.tag.style.opacity = wide;
       if (wide > .3) { var gx = (t.lx - c.x) * z + c.tx, gy = (t.ly - c.y) * z + c.ty - t.tt / 2; gx -= t.side === 'r' ? t.tw : t.side === 'c' ? t.tw / 2 : 0; t.tag.style.transform = 'translate3d(' + Math.max(6, Math.min(W - t.tw - 6, gx)) + 'px,' + gy + 'px,0)'; }
-      var r = c.pos - i, v = S.clamp(1 - Math.abs(r) / .46); t.ticket.classList.toggle('on', v > 0);
+    });
+    hud(c.pos, wide);
+  }
+  /* what lies over the picture in both versions: the title, the tickets and the dock */
+  function hud(pos, wide) {
+    var near = Math.round(pos), m = narrow.matches;
+    title.style.translate = (-(1 - wide) * 110) + 'vw 0'; title.style.opacity = wide; say.style.opacity = wide; title.style.visibility = say.style.visibility = wide > .06 ? '' : 'hidden';
+    tks.forEach(function (t, i) {
+      var r = pos - i, v = S.clamp(1 - Math.abs(r) / .46); t.ticket.classList.toggle('on', v > 0);
       if (v > 0) { var e = 1 - S.ease(Math.min(1, v * 1.7)), dir = r < 0 ? -1 : 1; t.ticket.style.transform = m ? 'translate3d(' + (e * -dir * 115) + '%,0,0) rotate(' + (e * -dir * 9) + 'deg)' : 'translate3d(0,' + (Math.max(-H / 2 + 88, Math.min(H / 2 - 84 - t.th, -t.th / 2)) + e * dir * -H * 1.05) + 'px,0) rotate(' + (1.2 + e * dir * 11) + 'deg)'; }
     });
     if (near !== on) {
@@ -57,7 +65,7 @@
     var far = 0; ['x', 'y', 'tx', 'ty', 'pos'].forEach(function (k) { var d = goal[k] - cam[k]; far = Math.max(far, Math.abs(d) * (k === 'pos' ? 400 : 1)); cam[k] += d * .16; });
     var r = Math.log(goal.s / cam.s); cam.s *= Math.exp(r * .16); far = Math.max(far, Math.abs(r) * 400);
     if (far < .3) { cam = Object.assign({}, goal); run = false; paint(); return; }
-    paint(); if (here) requestAnimationFrame(tick); else run = false;
+    paint(); if (here && !view) requestAnimationFrame(tick); else run = false;
   }
   function go(i) { var top = fix.getBoundingClientRect().top + scrollY, room = fix.offsetHeight - H; scrollTo({ top: i < 0 ? top : top + room * (LEAD + i) / (LEAD + n - 1), behavior: 'instant' }); }
   tks.forEach(function (t, i) {
@@ -67,12 +75,50 @@
   });
   dock.forEach(function (b, i) { b.addEventListener('click', function () { go(i - 1); }); });
   var last = '';
+  /* The 3D desk. It is asked for only where it can run, and drawn only while it is on screen; a slow machine gets fewer pixels, not fewer frames. */
+  var canvas = fix.querySelector('.scene'), wires = fix.querySelector('.wires path'), dpr = 1, slow = 0, before = 0, built = '';
+  var SIDE = { ram: 'r', hot: 'r', fps: 'r', slow: 'l', disk: 'b', dead: 'b' }; // where the tag of a part inside the tower goes: right, left or below
+  function fit() { var m = narrow.matches; dpr = Math.min(devicePixelRatio || 1, m ? 2 : 1.5) * (1 - .25 * slow); scene3.size(W, H, dpr); }
+  function build() {
+    var m = narrow.matches; built = String(m); fix.classList.remove('ready'); view = null; if (scene3) { scene3.dispose(); var c = canvas.cloneNode(); canvas.replaceWith(c); canvas = c; scene3 = null; }
+    window.SVSetup(canvas, tks.map(function (t) { return t.id; }), { narrow: m }).then(function (s) { if (built !== String(m)) return; scene3 = s; fit(); s.frame(0, performance.now(), 0, 0, -1); fit(); S.kick(); /* the first close-up is prepared now, so the first flight does not stumble */ if (here && !live) { live = true; requestAnimationFrame(play); } }).catch(flat);
+  }
+  function flat() { deep = false; view = null; scene3 = null; fix.classList.remove('deep', 'ready'); last = ''; S.kick(); }
+  function play(now) {
+    if (!here || !deep) { live = false; return; }
+    requestAnimationFrame(play); if (!goal) return;
+    var d = goal.pos - cam.pos; if (Math.abs(d) > 1.6) cam.pos = goal.pos - Math.sign(d) * 1.2; // a jump does not leaf through every ticket on the way
+    cam.pos += (goal.pos - cam.pos) * .16; if (Math.abs(goal.pos - cam.pos) < .0005) cam.pos = goal.pos;
+    if (scene3) {
+      var gap = now - before; before = now; if (gap < 250) { slowness = slowness * .96 + (gap > 24 ? .04 : 0); if (slowness > .55 && slow < 2) { slow++; slowness = 0; fit(); } }
+      view = scene3.frame(goal.pos, now, mouse[0], mouse[1], over); if (!fix.classList.contains('ready')) fix.classList.add('ready'); tags();
+    }
+    paint();
+  }
+  var slowness = 0;
+  function tags() {
+    var v = view, m = narrow.matches, path = '';
+    tks.forEach(function (t, i) {
+      var p = v.pts[i], show = p && v.wide > .3; t.tag.style.visibility = show ? 'visible' : 'hidden'; if (!show) return;
+      var side = m ? '' : SIDE[t.id] || 'c', u = v.under[i], x = p[0], y = p[1]; t.tag.classList.toggle('c', side === 'c' || side === 'b'); t.tag.classList.toggle('hot', over === i);
+      if (side === 'r') { x = v.right + 26; path += 'M' + p[0] + ' ' + p[1] + 'H' + x; } else if (side === 'l') { x = v.left - 26 - t.tw; path += 'M' + p[0] + ' ' + p[1] + 'H' + (v.left - 26); } else if (side === 'b') { x -= t.tw / 2 + (t.id === 'disk' ? 44 : 0); y = v.foot + 30; } else if (side === 'c') { x = u[0] - t.tw / 2 - (t.id === 'wifi' ? 46 : 0); y = u[1] + (t.id === 'wifi' ? -14 : 24); } else x -= t.tw / 2;
+      t.tag.style.opacity = v.wide; t.tag.style.transform = 'translate3d(' + Math.max(6, Math.min(W - t.tw - 6, x)) + 'px,' + (y - t.tt / 2) + 'px,0)';
+    });
+    wires.setAttribute('d', path || 'M0 0'); wires.style.opacity = v.wide * .85;
+  }
+  bench.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' || !scene3) return; mouse = [e.clientX / W * 2 - 1, e.clientY / H * 2 - 1]; over = e.target === canvas && on < 0 ? scene3.pick(e.clientX, e.clientY - bench.getBoundingClientRect().top) : tks.findIndex(function (t) { return t.tag === e.target; }); canvas.style.cursor = over > -1 ? 'pointer' : ''; });
+  bench.addEventListener('click', function (e) { if (e.target !== canvas || !scene3 || on > -1) return; var i = scene3.pick(e.clientX, e.clientY - bench.getBoundingClientRect().top); if (i > -1) go(i); });
+  (function () {
+    if (!tall.matches || (navigator.connection && navigator.connection.saveData) || /[?&]flat\b/.test(location.search)) return;
+    var ok = false; try { ok = !!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); } catch (e) { /* the flat desk stays */ } if (!ok) return;
+    deep = true; fix.classList.add('deep'); var js = document.createElement('script'); js.src = 'setup3d.js?v=1'; js.onload = build; js.onerror = flat; document.head.appendChild(js);
+  })();
   S.pin('.fix', function (p, a, now) {
     here = now; if (!tall.matches) { if (last) { last = ''; lens.removeAttribute('transform'); $$('[style]').forEach(function (el) { el.removeAttribute('style'); }); } return; }
-    var sig = innerWidth + 'x' + innerHeight, fresh = sig !== last; if (fresh) { last = sig; size(); }
+    var sig = innerWidth + 'x' + innerHeight, fresh = sig !== last; if (fresh) { last = sig; size(); if (deep && window.SVSetup && built && built !== String(narrow.matches)) build(); else if (scene3) fit(); }
     var pos = p * (LEAD + n - 1); pos = pos < LEAD ? -1 + pos / LEAD : pos - LEAD;
     goal = aim(pos); if (fresh) { cam = Object.assign({}, goal); on = -2; paint(); }
-    if (!run && now) { run = true; requestAnimationFrame(tick); }
+    if (view || deep) { if (now && !live) { live = true; requestAnimationFrame(play); } } else if (!run && now) { run = true; requestAnimationFrame(tick); }
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { last = last && ' '; S.kick(); });
   var want = tks.findIndex(function (t) { return '#fx-' + t.id === location.hash; }); // fix.html#fx-wifi opens on that part

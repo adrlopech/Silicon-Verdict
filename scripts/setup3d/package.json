@@ -1,0 +1,12 @@
+{
+  "name": "setup3d",
+  "private": true,
+  "description": "The 3D desk of docs/fix.html. `npm install && npm run build` writes docs/setup3d.js.",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --legal-comments=inline --outfile=../../docs/setup3d.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

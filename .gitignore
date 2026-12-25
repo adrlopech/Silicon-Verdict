@@ -72,3 +72,4 @@ data/analytics_report.json
 
 # Batch manifests and slot log (local state)
 data/batches/
+scripts/setup3d/node_modules/
