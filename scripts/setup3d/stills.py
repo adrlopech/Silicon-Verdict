@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image, ImageFilter
 
 SRC, OUT = Path(sys.argv[1]), Path(__file__).resolve().parents[2] / "docs/assets/parts"
-SIZES = {"gpu": (1000, 520), "case": (940, 480), "cpu": (460, 230), "ram": (640, 320), "fan": (480, 240), "ssd": (560, 280), "psu": (560, 0), "router": (440, 0), "headset": (360, 0)}
+SIZES = {"gpu": (1000, 520), "case": (940, 480), "cpu": (460, 230), "ram": (640, 320), "fan": (480, 240), "ssd": (560, 280), "psu": (560, 0), "router": (440, 0), "headset": (360, 0), "phone": (250, 0), "mouse": (260, 0), "hdd": (460, 0), "monitor": (560, 0)}
 OUT.mkdir(parents=True, exist_ok=True)
 
 

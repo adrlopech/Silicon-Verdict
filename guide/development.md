@@ -102,7 +102,7 @@ Small slips (an interface without its data, a figure nobody says, two cards in a
 
 ### The video library of the portal
 
-`data/library.json` is the source of `docs/library.html`, of one page per Short in `docs/v/`, of `docs/library-index.json` and of the "What's wrong with your PC?" panels of `docs/fix.html`; `scripts/build_library.py` writes them all, so never edit those files by hand.
+`data/library.json` is the source of `docs/library.html`, of one page per Short in `docs/v/`, of `docs/library-index.json` and of the "What's wrong with your PC?" panels of `docs/fix.html`; `scripts/build_library.py` writes them all, so never edit those files by hand. In the library each Short stands on one shelf, the one of its first topic (`SHELVES` in the script; the six newest share the first shelf); a search or a topic opens the shelves into one wall of results, and a click opens the answer on the spot.
 
 - `videos`: title, topics, the written `answer`, the `sources` of its figures (`claim`, `url` and a short `quote` that `--check-sources` looks for in the page) and the narration. A Short gets its page once it is public (the workflow reads that from the feed) and has an answer. `--add <manifest>` adds a `genera` batch and takes the sources from its scripts.
 - `symptoms`: the label, the drawing (`docs/assets/objects/`), how it moves (`act`), what to check first (its place on the desk or inside the tower is in `SPOT`, `docs/bench.js`; without one it takes a free spot) and the Shorts that explain it. A symptom appears when one of its Shorts is public.

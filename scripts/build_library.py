@@ -38,6 +38,13 @@ TOPICS = {"fixes": "Fixes", "gpu": "Graphics cards", "cpu": "Processors", "ram":
 WORDS = [("fixes", r"\bfix|slow|stutter|wrong|mistake|crash"), ("gpu", r"\bgpu|graphics|rtx|radeon|geforce"), ("cpu", r"\bcpu|processor|ryzen|core (i\d|ultra)"), ("ram", r"\bram\b|ddr|memory"),
          ("storage", r"\bssd|hard drive|storage|nvme"), ("screens", r"monitor|screen|\bhz\b|1440p|hdmi"), ("internet", r"wi-?fi|internet|router|ping|\bdns"), ("phones", r"phone|battery|charg"),
          ("decode", r"\bmean\b"), ("history", r"\byears of\b|history|crashed"), ("prices", r"price"), ("games", r"\bfps\b|\bgam|gta|ps5|xbox"), ("cooling", r"heat|hot|fans?\b|clean")]
+# the shelves of library.html: name, the topics that go there and the part that stands at its end (docs/assets/parts, with its size). A Short stands on one shelf only, the one of its first topic
+SHELVES = [("Fix it", ("fixes",), "psu"), ("Graphics cards", ("gpu",), "gpu"), ("Processors", ("cpu",), "cpu"), ("Memory and storage", ("ram", "storage"), "ram"), ("Games", ("games",), "mouse"),
+           ("Internet and Wi-Fi", ("internet",), "router"), ("Phones and screens", ("phones", "screens"), "monitor"), ("Buy and build", ("build", "prices", "cooling", "peripherals", "decode"), "case"), ("Tech history", ("history",), "hdd")]
+JUST_OUT = 6  # the newest ones have a shelf of their own, the first
+PART_OF = {"fixes": "psu", "gpu": "gpu", "cpu": "cpu", "ram": "ram", "storage": "ssd", "screens": "monitor", "build": "case", "decode": "cpu", "games": "mouse", "internet": "router", "phones": "phone", "cooling": "fan", "peripherals": "headset", "history": "hdd", "prices": "gpu"}
+SIZE = {"psu": (560, 383), "gpu": (1000, 539), "cpu": (460, 481), "ram": (640, 337), "mouse": (260, 435), "router": (440, 343), "monitor": (560, 465), "case": (940, 943), "hdd": (460, 368), "ssd": (560, 220), "phone": (250, 451), "fan": (480, 519), "headset": (360, 401)}
+SMALL = {"gpu": 520, "case": 480, "cpu": 230, "ram": 320, "fan": 240, "ssd": 280}
 e = html.escape
 
 
@@ -212,6 +219,21 @@ def page(title: str, desc: str, path: str, root: str, body: str, scripts: str, e
 '''
 
 
+def part(name: str, root: str, cls: str, eager: bool = False) -> str:
+    w, h = SIZE[name]
+    small = f' srcset="{root}assets/parts/{name}-s.webp {SMALL[name]}w, {root}assets/parts/{name}.webp {w}w" sizes="240px"' if name in SMALL else ""
+    return f'<img class="{cls} p-{name}" src="{root}assets/parts/{name}.webp"{small} alt="" width="{w}" height="{h}"{"" if eager else " loading=lazy"} decoding="async">'
+
+
+def shelves(vids: list) -> list:
+    """The Shorts of each shelf: (name, part, videos). Nobody is left out: what matches no topic goes to the last one."""
+    out = [("Just out", "headset", vids[:JUST_OUT])] + [(n, p, []) for n, _, p in SHELVES]
+    for v in vids[JUST_OUT:]:
+        k = next((i for t in v["topics"] for i, (_, ts, _) in enumerate(SHELVES) if t in ts), len(SHELVES) - 1)
+        out[k + 1][2].append(v)
+    return [x for x in out if x[2]]
+
+
 def card(v: dict, root: str, eager: bool = False) -> str:
     """A cover with its title; a Short without a written answer yet opens on YouTube."""
     href, out = (f"{root}v/{v['slug']}.html", "") if v["answer"] else (f"https://www.youtube.com/shorts/{v['id']}", ' target="_blank" rel="noopener"')
@@ -222,29 +244,47 @@ def card(v: dict, root: str, eager: bool = False) -> str:
 def library_page(vids: list) -> str:
     count = {t: sum(t in v["topics"] for v in vids) for t in TOPICS}
     chips = f'<button type="button" data-t="" aria-pressed="true">Everything <i>{len(vids)}</i></button>' + "".join(f'<button type="button" data-t="{t}" aria-pressed="false">{e(n)} <i>{count[t]}</i></button>' for t, n in TOPICS.items() if count[t])
-    items = "\n        ".join(f'<li data-t="{" ".join(v["topics"])}" data-q="{e(" ".join([v["title"], v["series"], v["answer"], *(TOPICS[t] for t in v["topics"])]).lower())}">{card(v, "", i < 6)}</li>' for i, v in enumerate(vids))
+    order = {v["id"]: i for i, v in enumerate(vids)}
+
+    def book(v: dict) -> str:
+        more = f'<p class="cd-a">{e(v["answer"])}</p>' if v["answer"] else ""
+        return (f'<li data-t="{" ".join(v["topics"])}" data-q="{e(" ".join([v["series"], *(TOPICS[t] for t in v["topics"])]))}" data-v="{v["id"]}" style="--i:{order[v["id"]]}">{card(v, "", order[v["id"]] < JUST_OUT)}{more}</li>')
+
+    rows_of = "\n      ".join(
+        f'''<section class="shelf" aria-labelledby="sh-{i}">
+        <div class="wrap shelf-h"><h2 id="sh-{i}">{e(name)}</h2><i>{len(vs)}</i><span class="shelf-go"><button type="button" data-d="-1" aria-label="{e(name)}: back">{icon("ui-arrow-right", "")}</button><button type="button" data-d="1" aria-label="{e(name)}: more">{icon("ui-arrow-right", "")}</button></span></div>
+        <div class="row"><div class="row-x"><ul>{"".join(book(v) for v in vs)}</ul>{part(p, "", "end")}</div></div>
+      </section>''' for i, (name, p, vs) in enumerate(shelves(vids)))
     proof = [(v, s) for v in vids if v["answer"] for s in v["sources"]]
-    rows = "\n        ".join(f'<li{" hidden data-more" if i >= 10 else ""}><p>{e(s["claim"])}</p><a href="{e(s["url"])}" target="_blank" rel="noopener">{e(site_name(s["url"]))}<span aria-hidden="true"> ↗</span></a><a class="pr-v" href="v/{v["slug"]}.html">{e(v["title"])}</a></li>' for i, (v, s) in enumerate(proof))
+    rows = "\n        ".join(f'<li{" hidden data-more" if i >= 9 else ""}><p>{e(s["claim"])}</p><a class="pr-s" href="{e(s["url"])}" target="_blank" rel="noopener">{e(site_name(s["url"]))}<span aria-hidden="true"> ↗</span></a><a class="pr-v" href="v/{v["slug"]}.html"><img src="assets/covers/{v["id"]}.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><span>{e(v["title"])}</span></a></li>' for i, (v, s) in enumerate(proof))
     sourced = len({v["id"] for v, _ in proof})
-    more = f'<button class="btn btn-y pr-more" type="button">Show all {len(proof)} sources</button>' if len(proof) > 10 else ""
-    body = f'''  <section class="lib-top">
-    <div class="lib-obs" aria-hidden="true"><img src="assets/objects/gpu.svg" alt="" width="900" height="520"><img src="assets/objects/phone.svg" alt="" width="900" height="520"><img src="assets/objects/router.svg" alt="" width="900" height="520"><img src="assets/objects/ssd.svg" alt="" width="900" height="520"></div>
+    more = f'<button class="btn btn-y pr-more" type="button">Show all {len(proof)} sources</button>' if len(proof) > 9 else ""
+    body = f'''  <div class="room">
+  <section class="lib-top">
     <div class="wrap">
       <h1><span>Every Short,</span> <mark>answered</mark></h1>
-      <p class="lead">{len(vids)} questions about PCs, phones and games. Each one with its answer in writing.</p>
+      <p class="lead">{len(vids)} questions about PCs, phones and games. Take one off the shelf and read its answer.</p>
       <form class="find" role="search" action="library.html"><label for="q">Search the library</label><input id="q" name="q" type="search" placeholder="stutter, SSD, RTX 5070, Wi-Fi" autocomplete="off" spellcheck="false"></form>
     </div>
+    <div class="top-parts" aria-hidden="true">{"".join(part(p, "", "tp", True) for p in ("case", "gpu", "headset", "phone"))}</div>
   </section>
-  <section class="lib-list" aria-label="All the Shorts">
-    <div class="wrap">
+  <div class="lib-list" id="shelves">
+    <div class="wrap lib-bar">
       <div class="chips" role="group" aria-label="Filter by topic">{chips}</div>
-      <p class="lib-n" role="status" data-n>{len(vids)} Shorts, newest first</p>
-      <ul class="grid">
-        {items}
-      </ul>
-      <div class="none" hidden><p>No Short about that yet.</p><a class="btn btn-ink" href="index.html#ask">Ask for it</a></div>
+      <p class="lib-n" role="status" data-n>{len(vids)} Shorts, sorted by topic</p>
     </div>
-  </section>
+    <div class="books">
+      {rows_of}
+    </div>
+    <div class="wrap none" hidden><p>No Short about that yet.</p><a class="btn btn-y" href="index.html#ask">Ask for it</a></div>
+  </div>
+  </div>
+  <dialog class="book" aria-labelledby="bk-t">
+    <div class="bk-l"><a class="bk-cover" target="_blank" rel="noopener" aria-label="Watch it on YouTube"><img alt="" width="360" height="640"></a></div>
+    <div class="bk-r"><p class="bk-s"></p><h2 id="bk-t" tabindex="-1"></h2><p class="bk-a"></p><div class="btns"><a class="btn btn-ink bk-yt" target="_blank" rel="noopener">{icon("m/youtube", "")}Watch the Short</a><a class="btn btn-line bk-more">Narration and sources</a></div>
+      <div class="bk-nav"><button type="button" data-d="-1">Previous</button><button type="button" data-d="1">Next</button></div></div>
+    <button class="bk-x" type="button" aria-label="Close">{icon("ui-x", "")}</button>
+  </dialog>
   <section class="proof" id="sources" aria-labelledby="proof-h">
     <div class="wrap">
       <h2 id="proof-h">We said it. <mark>Here’s the proof.</mark></h2>
@@ -261,22 +301,22 @@ def library_page(vids: list) -> str:
 
 def related(v: dict, vids: list) -> list:
     others = [o for o in vids if o["id"] != v["id"] and o["answer"]]
-    return sorted(others, key=lambda o: -len(set(o["topics"]) & set(v["topics"])))[:4]  # stable: the newest first among equals
+    return sorted(others, key=lambda o: -len(set(o["topics"]) & set(v["topics"])))[:7]  # stable: the newest first among equals
 
 
 def video_page(v: dict, vids: list) -> str:
     path, yt = f"v/{v['slug']}.html", f"https://www.youtube.com/shorts/{v['id']}"
     tags = "".join(f'<li><a href="../library.html?t={t}">{e(TOPICS[t])}</a></li>' for t in v["topics"])
-    if v["sources"]:
-        src = '<h2>Where the figures <mark>come from</mark></h2><ul class="src">' + "".join(f'<li><p>{e(s["claim"])}</p><a href="{e(s["url"])}" target="_blank" rel="noopener">{e(site_name(s["url"]))}<span aria-hidden="true"> ↗</span></a></li>' for s in v["sources"]) + "</ul>"
-    else:
-        src = '<h2>Where the figures <mark>come from</mark></h2><p class="src-none">This Short is older than our rule of saving a source with every figure, so there is no list here yet. If something looks wrong, <a href="' + yt + '" target="_blank" rel="noopener">tell us in its comments</a>.</p>'
-    said = f'<details class="said"><summary>Read the whole narration</summary><p>{e(" ".join(v["said"]))}</p></details>' if v["said"] else ""
+    note = "" if v["sources"] else f'<p class="src-none">This Short is older than our rule of saving a source with every figure, so it has no list of them. If something looks wrong, <a href="{yt}" target="_blank" rel="noopener">tell us in its comments</a>.</p>'
+    src = "" if note else '<section class="proof" aria-labelledby="src-h"><div class="wrap"><h2 id="src-h">Where the figures <mark>come from</mark></h2><ul class="pr">' + "".join(f'<li><p>{e(s["claim"])}</p><a class="pr-s" href="{e(s["url"])}" target="_blank" rel="noopener">{e(site_name(s["url"]))}<span aria-hidden="true"> ↗</span></a></li>' for s in v["sources"]) + "</ul></div></section>"
+    said = ('<h2 id="said-h">Word <mark>for word</mark></h2><ol class="lines">' + "".join(f"<li>{e(x)}</li>" for x in v["said"]) + "</ol>") if v["said"] else ""
+    said = f'<section class="said"{" aria-labelledby=" + chr(34) + "said-h" + chr(34) if said else ""}><div class="wrap">{said}{note}</div></section>' if said or note else ""
     schema = json.dumps({"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"], "description": v["answer"], "thumbnailUrl": f"{SITE}assets/covers/{v['id']}.webp", "uploadDate": v["date"], "url": yt}, ensure_ascii=False).replace("<", "\\u003c")
     body = f'''  <article>
-  <section class="ans"><div class="ans-rays" aria-hidden="true"></div>
+  <section class="ans room">
     <div class="wrap ans-in">
       <a class="ans-cover" href="{yt}" target="_blank" rel="noopener" aria-label="Watch it on YouTube"><img src="../assets/covers/{v["id"]}.webp" alt="Cover of the Short: {e(v["title"])}" width="360" height="640" fetchpriority="high"><span class="play">{icon("ui-play", "../")}</span></a>
+      {part(PART_OF[min(v["topics"] or ["build"], key=lambda t: t in ("fixes", "games", "history", "decode"))], "../", "ans-part", True)}
       <div class="ans-copy">
         <h1>{e(v["title"])}</h1>
         <p class="answer">{e(v["answer"])}</p>
@@ -285,9 +325,9 @@ def video_page(v: dict, vids: list) -> str:
       </div>
     </div>
   </section>
-  <section class="more-of"><div class="wrap">{src}{said}</div></section>
+  {said}{src}
   </article>
-  <section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Keep <mark>going</mark></h2><ul class="grid g4">{"".join(f"<li>{card(o, '../')}</li>" for o in related(v, vids))}</ul></div></section>'''
+  <section class="rel room" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Same <mark>shelf</mark></h2></div><div class="row"><div class="row-x"><ul>{"".join(f"<li>{card(o, '../')}</li>" for o in related(v, vids))}</ul></div></div></section>'''
     return page(f"{v['title']} | Silicon Verdict", v["answer"] if len(v["answer"]) < 158 else v["answer"][:155].rsplit(" ", 1)[0] + "…", path, "../", body, '\n  <script src="../scroll.js?v=1" defer></script>\n  <script src="../short.js?v=1" defer></script>', f'\n  <script type="application/ld+json">{schema}</script>', f"assets/covers/{v['id']}.webp")
 
 

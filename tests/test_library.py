@@ -39,6 +39,15 @@ def test_the_feed_publishes_scheduled_shorts_and_never_the_skipped_ones():
     assert {v["id"]: v["public"] for v in lib["videos"]} == {"a": True, "b": True}
 
 
+def test_every_short_stands_on_one_shelf():
+    vids = [v for v in bl.load()["videos"] if v["public"]] + [{"id": "odd", "topics": []}]
+    placed = [v["id"] for _, _, vs in bl.shelves(vids) for v in vs]
+    assert sorted(placed) == sorted(v["id"] for v in vids)
+    for name in [*bl.PART_OF.values(), *(p for _, p, _ in bl.shelves(vids))]:
+        assert (BASE / "docs" / "assets" / "parts" / f"{name}.webp").is_file()
+    assert set(bl.PART_OF) == set(bl.TOPICS) == {t for _, ts, _ in bl.SHELVES for t in ts}
+
+
 def test_texts_are_escaped():
     v = {"id": "a", "slug": "a", "title": "<b>&", "series": "", "date": "2027-01-05", "topics": ["cpu"], "answer": "</script><i>", "sources": [{"claim": "<x>", "url": "https://a.example/?a=1&b=2", "quote": ""}], "said": ["<u>"]}
     page = bl.video_page(v, [v])
