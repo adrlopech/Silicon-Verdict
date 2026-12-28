@@ -3152,6 +3152,7 @@
   {
    "id": "stutter",
    "label": "Games stutter",
+   "short": "Stutter",
    "object": "monitor",
    "act": "shake",
    "head": "Make every frame arrive on time",
@@ -3169,6 +3170,7 @@
   {
    "id": "fps",
    "label": "Good parts, low FPS",
+   "short": "Low FPS",
    "object": "gpu",
    "act": "idle",
    "head": "Find what is holding the card back",
@@ -3186,6 +3188,7 @@
   {
    "id": "slow",
    "label": "Windows feels slow",
+   "short": "Slow PC",
    "object": "ssd",
    "act": "slow",
    "head": "Free things first",
@@ -3204,6 +3207,7 @@
   {
    "id": "hot",
    "label": "Hot and loud",
+   "short": "Hot",
    "object": "dust",
    "act": "heat",
    "head": "Let the heat out",
@@ -3221,6 +3225,7 @@
   {
    "id": "dead",
    "label": "It won’t start",
+   "short": "Dead",
    "object": "power",
    "act": "dead",
    "head": "Before you return anything",
@@ -3237,6 +3242,7 @@
   {
    "id": "hz",
    "label": "144 Hz looks like 60",
+   "short": "Stuck at 60",
    "object": "monitor",
    "act": "slow",
    "head": "Windows may still be on 60",
@@ -3254,6 +3260,7 @@
   {
    "id": "aim",
    "label": "My aim feels off",
+   "short": "Bad aim",
    "object": "mouse",
    "act": "drift",
    "head": "Turn off mouse acceleration",
@@ -3269,6 +3276,7 @@
   {
    "id": "wifi",
    "label": "Wi-Fi drops or lags",
+   "short": "Wi-Fi",
    "object": "router",
    "act": "pulse",
    "head": "Help the signal reach you",
@@ -3287,6 +3295,7 @@
   {
    "id": "ram",
    "label": "Memory runs slow",
+   "short": "Slow RAM",
    "object": "ram",
    "act": "slow",
    "head": "You may already own the speed",
@@ -3304,6 +3313,7 @@
   {
    "id": "disk",
    "label": "My new drive is smaller",
+   "short": "Lost space",
    "object": "hdd",
    "act": "slow",
    "head": "Nothing is missing",
@@ -3320,6 +3330,7 @@
   {
    "id": "phone",
    "label": "Phone hot or drained",
+   "short": "Battery",
    "object": "phone",
    "act": "heat",
    "head": "Protect the battery",
@@ -3337,6 +3348,7 @@
   {
    "id": "calls",
    "label": "Headphones awful in calls",
+   "short": "Bad mic",
    "object": "headset",
    "act": "shake",
    "head": "Use another microphone",

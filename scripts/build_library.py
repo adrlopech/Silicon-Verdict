@@ -331,16 +331,38 @@ def video_page(v: dict, vids: list) -> str:
     return page(f"{v['title']} | Silicon Verdict", v["answer"] if len(v["answer"]) < 158 else v["answer"][:155].rsplit(" ", 1)[0] + "…", path, "../", body, '\n  <script src="../scroll.js?v=1" defer></script>\n  <script src="../short.js?v=1" defer></script>', f'\n  <script type="application/ld+json">{schema}</script>', f"assets/covers/{v['id']}.webp")
 
 
+# What hurts, drawn: the pin on each part of the desk (24 x 24, strokes of 2.4 unless the shape says otherwise). The name only shows on hover, so the desk stays a picture.
+PINS = {
+    "stutter": '<path d="M2 14h4l2-8 3 13 3-9 2 4h6"/>',
+    "fps": '<path d="M3.5 18a9.5 9.5 0 1 1 17 0"/><path d="M12 15 6.5 11"/><circle cx="12" cy="15" r="1.4"/>',
+    "slow": '<path d="M6 3h12M6 21h12M7.5 3c0 5 9 6 9 9s-9 4-9 9M16.5 3c0 5-9 6-9 9s9 4 9 9"/>',
+    "hot": '<path fill="currentColor" stroke="none" d="M12.5 1.500c.8 4-4.8 6-4.8 0 0 0-3.7 4.2-3.7 10.300a8 8 0 0 0 16 0c0-4.6-3.5-7-7.5-10.300Zm-.4 18.300a3.3 3.3 0 0 1-3.3-3.400c0-2.2 2-3 2.9-5.4 2.2 1.5 3.7 3.2 3.7 5.400a3.3 3.3 0 0 1-3.3 3.400Z"/>',
+    "dead": '<path d="M12 3v8M7 6a8 8 0 1 0 10 0"/>',
+    "hz": '<text x="12" y="17.5" text-anchor="middle" fill="currentColor" stroke="none" font-size="16" font-weight="800">60</text>',
+    "aim": '<circle cx="12" cy="12" r="7"/><path d="M12 1.500v5M12 17.500v5M1.5 12h5M17.5 12h5"/>',
+    "wifi": '<path d="M2.5 9.500a14 14 0 0 1 19 0M6 13.500a9 9 0 0 1 12 0M9.5 17a4 4 0 0 1 5 0M4 21 20 3"/>',
+    "ram": '<path d="m5 5 7 6 7-6M5 13l7 6 7-6"/>',
+    "disk": '<path d="M10.5 4a8.5 8.5 0 1 0 9.5 9.500h-9.500Z"/><path stroke-dasharray="2.6 2.6" d="M14.5 2.500a8 8 0 0 1 7 7h-7Z"/>',
+    "phone": '<rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 10.500v3M5.5 10.500v3"/>',
+    "calls": '<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.500V21M4 21 20 3"/>',
+}
+
+
+def pin(symptom: str) -> str:
+    shape = PINS.get(symptom, '<path d="M12 4v10M12 19v.5"/>')
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{shape}</svg>'
+
+
 def fix_block(symptoms: list, vids: list) -> str:
-    """The desk of "Where does it hurt?": for each symptom its part, the tag that names it and its repair ticket. A symptom shows up once one of its Shorts is public."""
+    """The desk of "Where does it hurt?": for each symptom its part, the pin that draws what hurts and its repair ticket. A symptom shows up once one of its Shorts is public."""
     by = {v["id"]: v for v in vids if v["answer"]}
     live = [(s, [by[i] for i in s["videos"] if i in by][:3]) for s in symptoms]
     live = [(s, vs) for s, vs in live if vs]
     out = "\n      ".join(
-        f'<article class="tk" id="fx-{s["id"]}" data-id="{s["id"]}" data-act="{s["act"]}"><div class="part"><img src="assets/objects/{s["object"]}.svg" alt="" width="900" height="520"></div><button class="tag" type="button">{e(s["label"])}</button>'
+        f'<article class="tk" id="fx-{s["id"]}" data-id="{s["id"]}" data-act="{s["act"]}"><div class="part"><img src="assets/objects/{s["object"]}.svg" alt="" width="900" height="520"></div><button class="tag" type="button" aria-label="{e(s["label"])}">{pin(s["id"])}<span>{e(s.get("short") or s["label"])}</span></button>'
         f'<div class="ticket"><h2>{e(s["label"])}</h2><p class="tk-head">{e(s["head"])}</p><ul class="tk-do">{"".join(f"<li><label><input type=checkbox><span>{e(x)}</span></label></li>" for x in s["steps"])}</ul>'
         f'<p class="stamp" aria-live="polite"></p><ul class="tk-v">{"".join(f"<li>{card(v, str())}</li>" for v in vs)}</ul></div></article>' for s, vs in live)
-    dock = "".join(f'<button type="button" data-to="{s["id"]}" aria-label="{e(s["label"])}"><img src="assets/objects/{s["object"]}.svg" alt="" width="900" height="520"><span>{e(s["label"])}</span></button>' for s, _ in live)
+    dock = "".join(f'<button type="button" data-to="{s["id"]}" aria-label="{e(s["label"])}"><img src="assets/objects/{s["object"]}.svg" alt="" width="900" height="520">{pin(s["id"])}<span>{e(s.get("short") or s["label"])}</span></button>' for s, _ in live)
     return f'{out}\n      <div class="dock" role="group" aria-label="Go to a part"><button type="button" data-to="">Whole desk</button>{dock}</div>'
 
 
