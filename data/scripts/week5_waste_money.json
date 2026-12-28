@@ -1,0 +1,142 @@
+{
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "topic": "Five PC parts gamers overpay for: power supply, RAM speed, PCIe 5.0 SSD, motherboard and flagship CPU",
+ "screen_title": "Wasted money",
+ "title": "Top 5 PC Parts Gamers Waste Money On #siliconverdict #pcbuild #gamingpc",
+ "description": "Five upgrades that cost more and add almost no frames, with the tests behind each one, and where that money should go instead.",
+ "tags": [
+  "pcbuild",
+  "gamingpc",
+  "pcparts",
+  "budgetpc",
+  "cpu",
+  "motherboard",
+  "buyingguide"
+ ],
+ "pinned_comment": "Bigger CPU or bigger GPU? Reply with one word.",
+ "format": "top5",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "Wasted money",
+   "narration": "Gamers waste money on PC parts that add almost no frames.",
+   "durationInFrames": 90
+  },
+  {
+   "type": "rank",
+   "text": "1000 watt power supply",
+   "narration": "A thousand watts? Nvidia asks for that with an RTX 5090. An RTX 5070 needs 650.",
+   "durationInFrames": 90,
+   "accentText": "too many watts",
+   "value": 5,
+   "kicker": "top 5",
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/ https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+   "evidence": "Required System Power (W) (5) 1000 | Required System Power (W) (5) 750 650"
+  },
+  {
+   "type": "rank",
+   "text": "The fastest RAM",
+   "narration": "On a Ryzen 9800X3D, the fastest RAM kit beat the slowest by only 2 percent.",
+   "durationInFrames": 90,
+   "accentText": "2% faster",
+   "value": 4,
+   "kicker": "top 5",
+   "source": "https://www.tweaktown.com/news/113687/tests-show-ryzen-7-9800x3d-gains-only-2-percent-more-performance-in-games-jumping-from-ddr5-4800-to-ddr5-8000/index.html",
+   "evidence": "found the fastest-performing kits on average performed only 2% better than the slowest kits"
+  },
+  {
+   "type": "rank",
+   "text": "PCIe 5.0 SSD",
+   "narration": "The fastest PCIe 5.0 drive loaded one game about five seconds sooner than a slow PCIe 3.0.",
+   "durationInFrames": 90,
+   "accentText": "5 seconds",
+   "value": 3,
+   "kicker": "top 5",
+   "source": "https://www.techspot.com/review/3023-pcie-5-vs-pcie-4-ssd-gaming/",
+   "evidence": "The fastest PCIe 5.0 drive, the Z540, loaded the game 15% faster than the slowest PCIe 3.0 drive, saving about five seconds"
+  },
+  {
+   "type": "card",
+   "text": "One sip of coffee",
+   "narration": "One sip of coffee, then. And the last one is the one most people miss.",
+   "durationInFrames": 90,
+   "accentText": "per loading screen"
+  },
+  {
+   "type": "rank",
+   "text": "Fancy motherboard",
+   "narration": "A Ryzen 7800X3D on a budget board stayed within around 3 percent of a 259 dollar one.",
+   "durationInFrames": 90,
+   "accentText": "same frames",
+   "value": 2,
+   "kicker": "top 5",
+   "source": "https://tomshardware.com/news/amd-7800x3d-runs-on-a620",
+   "evidence": "The delta was around 3%, so the difference isn't visible | The former's power delivery system flaunts a 14+2+1 design and retails for $259"
+  },
+  {
+   "type": "rank",
+   "text": "The flagship processor",
+   "narration": "The Ryzen 9 9950X3D was priced 200 dollars above the 9800X3D. In games, they practically tie.",
+   "durationInFrames": 90,
+   "accentText": "$200 more",
+   "value": 1,
+   "kicker": "top 5",
+   "source": "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d-vs-amd-ryzen-7-9800x3d-faceoff",
+   "evidence": "the Ryzen 9 9950X3D commands a $200 higher price point"
+  },
+  {
+   "type": "counter",
+   "text": "9800X3D average",
+   "narration": "Tom's Hardware measured 195 frames per second on the cheaper chip, and 194 on the flagship.",
+   "durationInFrames": 90,
+   "accentText": "vs 194",
+   "value": 195,
+   "unit": "FPS",
+   "source": "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d-vs-amd-ryzen-7-9800x3d-faceoff",
+   "evidence": "with an average of 195.5 FPS versus 194.8 FPS"
+  },
+  {
+   "type": "list",
+   "text": "When it does pay",
+   "narration": "Those extra cores do pay off if you render video, compile code or stream all day.",
+   "durationInFrames": 90,
+   "items": [
+    "Rendering video",
+    "Compiling code",
+    "Heavy streaming"
+   ]
+  },
+  {
+   "type": "card",
+   "text": "Where frames live",
+   "narration": "In most games, the frames live in the graphics card. That is where the savings belong.",
+   "durationInFrames": 90,
+   "accentText": "the graphics card"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "I'd go smaller",
+   "narration": "Honestly, I'd buy the smaller processor and the bigger graphics card every single time.",
+   "durationInFrames": 90,
+   "accentText": "buy more GPU"
+  },
+  {
+   "type": "outro",
+   "text": "Put it in the GPU",
+   "narration": "Silicon verdict: put the savings in the graphics card. Bigger CPU or bigger GPU?",
+   "durationInFrames": 90,
+   "items": [
+    "Bigger CPU",
+    "Bigger GPU"
+   ]
+  }
+ ],
+ "cover": {
+  "text": "5 PC parts",
+  "mark": "Wasted money",
+  "object": "receipt",
+  "bad": true,
+  "badge": "$200 extra"
+ }
+}

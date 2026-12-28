@@ -1,0 +1,149 @@
+{
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "topic": "Gaming laptop vs desktop with the same RTX 5070 name: cores, power, memory and speed",
+ "screen_title": "Laptop or desktop?",
+ "title": "Gaming Laptop or Desktop? The RTX 5070 Is Not the Same #siliconverdict #gaminglaptop #pcgaming",
+ "description": "The RTX 5070 in a laptop and the one in a desktop share a name, not a chip. Cores, power, memory and a benchmark, and when the laptop is still the right buy.",
+ "tags": [
+  "gaminglaptop",
+  "gamingpc",
+  "rtx5070",
+  "laptop",
+  "pcgaming",
+  "graphicscard",
+  "buyingguide"
+ ],
+ "pinned_comment": "Laptop or desktop? Reply with one word.",
+ "format": "versus",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "Same name, different card",
+   "narration": "Gaming laptop or desktop? The RTX 5070 inside is not the same card.",
+   "durationInFrames": 90
+  },
+  {
+   "type": "versus",
+   "text": "Cores",
+   "narration": "The laptop RTX 5070 has 4608 cores. The desktop one has 6144, a third more, under the same name.",
+   "durationInFrames": 160,
+   "accentText": "same name",
+   "left": "Laptop",
+   "right": "Desktop",
+   "leftValue": 4608,
+   "rightValue": 6144,
+   "unit": "cores",
+   "kicker": "round 1",
+   "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/ https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+   "evidence": "NVIDIA CUDA Cores 10496 7680 5888 4608 3328 2560 | NVIDIA CUDA ® Cores 8960 6144"
+  },
+  {
+   "type": "card",
+   "text": "Read the small print",
+   "narration": "The box only adds two small words, laptop GPU. But the real twist comes in a moment.",
+   "durationInFrames": 90,
+   "accentText": "laptop GPU"
+  },
+  {
+   "type": "versus",
+   "text": "Maximum power",
+   "narration": "The laptop chip gets 100 watts at most. The desktop card may use 250, and more power means more frames.",
+   "durationInFrames": 160,
+   "accentText": "watts",
+   "left": "Laptop",
+   "right": "Desktop",
+   "leftValue": 100,
+   "rightValue": 250,
+   "unit": "W",
+   "kicker": "round 2",
+   "winner": "right",
+   "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/ https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+   "evidence": "GPU Subsystem Power (W) 95 - 150 W 80 - 150 W 60 - 115 W 50 - 100 W | Total Graphics Power (W) 300 250"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Some get half",
+   "narration": "A thin laptop may give that same graphics card only 50 watts, so look for that number first.",
+   "durationInFrames": 90,
+   "accentText": "just 50 watts",
+   "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/",
+   "evidence": "GPU Subsystem Power (W) 95 - 150 W 80 - 150 W 60 - 115 W 50 - 100 W"
+  },
+  {
+   "type": "versus",
+   "text": "Video memory",
+   "narration": "The original laptop version has 8 gigabytes of video memory. The desktop card has 12.",
+   "durationInFrames": 160,
+   "accentText": "gigabytes",
+   "left": "Laptop",
+   "right": "Desktop",
+   "leftValue": 8,
+   "rightValue": 12,
+   "unit": "GB",
+   "kicker": "round 3",
+   "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/ https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+   "evidence": "Standard Memory Configuration 24 GB GDDR7 16 GB GDDR7 12 GB GDDR7 12 GB GDDR7 8 GB GDDR7 | Standard Memory Config 16 GB GDDR7 12 GB GDDR7"
+  },
+  {
+   "type": "card",
+   "text": "A 12 GB laptop exists",
+   "narration": "In 2026 Nvidia added a laptop version with 12 gigabytes, so read the label twice.",
+   "durationInFrames": 90,
+   "accentText": "read the label",
+   "source": "https://www.tomsguide.com/computing/gaming-laptops/nvidia-rtx-5070-laptop-gpu-officially-has-12gb-of-vram-and-its-about-time",
+   "evidence": "Nvidia has officially announced the GeForce RTX 5070 laptop GPU with 12GB of GDDR7 memory | News By Tony Polanco Published 28 April 2026"
+  },
+  {
+   "type": "versus",
+   "text": "PassMark score",
+   "narration": "In PassMark, the laptop averages 19,000 points. The desktop card scores 29,000, about half as much again.",
+   "durationInFrames": 160,
+   "accentText": "points",
+   "left": "Laptop",
+   "right": "Desktop",
+   "leftValue": 19000,
+   "rightValue": 29000,
+   "unit": "pts",
+   "kicker": "round 4",
+   "source": "https://technical.city/en/gpu/GeForce-RTX-5070-vs-GeForce-RTX-5070-mobile",
+   "evidence": "RTX 5070 28689 +49.4% | RTX 5070 Mobile 19203"
+  },
+  {
+   "type": "card",
+   "text": "What the price includes",
+   "narration": "Now the twist: the laptop's price includes the screen, the keyboard and the battery. The tower's doesn't.",
+   "durationInFrames": 90,
+   "accentText": "screen included"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Desktop wins,",
+   "narration": "I'd take the desktop, because you can upgrade one part at a time. A laptop, you mostly replace.",
+   "durationInFrames": 90,
+   "accentText": "unless you travel"
+  },
+  {
+   "type": "outro",
+   "text": "Desktop, unless you travel",
+   "narration": "Silicon verdict: desktop, unless you really travel with it. Laptop or desktop?",
+   "durationInFrames": 90,
+   "items": [
+    "Laptop",
+    "Desktop"
+   ]
+  }
+ ],
+ "cover": {
+  "text": "RTX 5070",
+  "mark": "Not the same",
+  "pair": [
+   "Laptop",
+   "Desktop"
+  ],
+  "pairObjects": [
+   "gpu",
+   "tower"
+  ]
+ }
+}

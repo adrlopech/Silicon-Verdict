@@ -1,0 +1,148 @@
+{
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "topic": "What would happen if you never turned off your PC: old timers, memory leaks, updates and electricity",
+ "screen_title": "Never turned off",
+ "title": "What If You Never Turned Off Your PC? #siliconverdict #pcgaming #windows",
+ "description": "Old Windows could freeze after 49.7 days. Today the cost is different: electricity, leaking memory and updates that never finish. Even a Boeing 787 had this problem.",
+ "tags": [
+  "windows",
+  "pctips",
+  "pcgaming",
+  "whatif",
+  "sleepmode",
+  "computer",
+  "techfacts"
+ ],
+ "pinned_comment": "Sleep or shut down? Reply with one word.",
+ "format": "whatif",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "Never turned off",
+   "narration": "What if you never turned off your PC? Windows used to have an answer: it froze.",
+   "durationInFrames": 90,
+   "kicker": "what if"
+  },
+  {
+   "type": "counter",
+   "text": "Windows 95 froze after",
+   "narration": "Windows 95 could stop responding after 49 days, because a timer ran out of numbers.",
+   "durationInFrames": 90,
+   "accentText": "this long",
+   "value": 49,
+   "unit": "days",
+   "source": "https://www.cnet.com/culture/windows-may-crash-after-49-7-days/",
+   "evidence": "After exactly 49.7 days of continuous operation, your Windows 95-based computer may stop responding"
+  },
+  {
+   "type": "card",
+   "text": "Fixed long ago",
+   "narration": "Modern Windows fixed that one. But the real twist comes in a moment, inside an airplane.",
+   "durationInFrames": 90,
+   "accentText": "mostly"
+  },
+  {
+   "type": "counter",
+   "text": "Idle, doing nothing",
+   "narration": "Your first problem is the bill. One older desktop drew 102 watts doing nothing.",
+   "durationInFrames": 90,
+   "accentText": "all day",
+   "value": 102,
+   "unit": "W",
+   "source": "https://blogs.windows.com/windowsexperience/2011/09/28/measuring-and-reducing-your-pcs-electricity-cost/",
+   "evidence": "I checked the load and measured 102 watts"
+  },
+  {
+   "type": "card",
+   "text": "A pricey wallpaper",
+   "narration": "At American prices, that is about 160 dollars a year to display a wallpaper.",
+   "durationInFrames": 90,
+   "accentText": "$160 a year",
+   "source": "own: 102 W x 8,760 h = 893 kWh, at 18.3 cents per kWh (EIA average for July 2026, quoted by bgr.com) = 163 dollars"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Memory leaks",
+   "narration": "Then memory leaks. Some programs forget to give memory back, a little more each day.",
+   "durationInFrames": 90,
+   "accentText": "away slowly"
+  },
+  {
+   "type": "list",
+   "text": "Updates get stuck",
+   "narration": "Updates pile up too, because many of them only finish when you restart.",
+   "durationInFrames": 90,
+   "items": [
+    "Downloaded",
+    "Waiting for a restart",
+    "Not protecting you yet"
+   ]
+  },
+  {
+   "type": "counter",
+   "text": "Boeing 787 left on",
+   "narration": "And the airplane? A Boeing 787 left powered for 248 days could lose all its electricity.",
+   "durationInFrames": 90,
+   "accentText": "in a row",
+   "value": 248,
+   "unit": "days",
+   "source": "https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthiness-directives-the-boeing-company-airplanes",
+   "evidence": "a Model 787 airplane that has been powered continuously for 248 days can lose all alternating current (AC) electrical power"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "The first official fix:",
+   "narration": "A counter overflowed, just like Windows. The first official fix was turning it off and on again.",
+   "durationInFrames": 90,
+   "accentText": "off and on"
+  },
+  {
+   "type": "counter",
+   "text": "The same PC asleep",
+   "narration": "Back home, sleep is the answer. That same desktop used only 4 watts asleep.",
+   "durationInFrames": 90,
+   "accentText": "almost nothing",
+   "value": 4,
+   "unit": "W",
+   "source": "https://blogs.windows.com/windowsexperience/2011/09/28/measuring-and-reducing-your-pcs-electricity-cost/",
+   "evidence": "in S3 the system consumes only 4 watts"
+  },
+  {
+   "type": "codeBlock",
+   "text": "Restart, not Shut down",
+   "narration": "One trap: with Fast Startup, Shut down saves part of Windows for later. Restart really starts fresh.",
+   "durationInFrames": 90,
+   "code": [
+    "Start > Power",
+    "Restart: a clean start",
+    "Shut down: not always"
+   ],
+   "cursor": "click"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "I'd let it sleep",
+   "narration": "I'd let it sleep every night, and hit restart once a week.",
+   "durationInFrames": 90,
+   "accentText": "restart weekly"
+  },
+  {
+   "type": "outro",
+   "text": "Sleep daily, restart weekly",
+   "narration": "Silicon verdict: sleep daily, restart weekly. Sleep or shut down?",
+   "durationInFrames": 90,
+   "items": [
+    "Sleep",
+    "Shut down"
+   ]
+  }
+ ],
+ "cover": {
+  "text": "Never turn off",
+  "mark": "your PC?",
+  "object": "power",
+  "act": true,
+  "badge": "49 days"
+ }
+}

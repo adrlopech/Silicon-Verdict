@@ -1,6 +1,344 @@
 {
  "videos": [
   {
+   "id": "f6t4dPbTfSM",
+   "slug": "what-refresh-rate-for-gaming",
+   "title": "What Refresh Rate Do You Need for Gaming?",
+   "series": "Tier List #15",
+   "date": "2027-01-02",
+   "public": false,
+   "topics": [
+    "screens",
+    "games"
+   ],
+   "answer": "144 Hz is enough for most players, and 165 or 180 Hz is just as good at the same price. In a 2026 study with 101 gamers, 360 Hz gave no significant advantage over 144 Hz. Choose 240 Hz only for competitive shooters on a PC that really reaches those frames.",
+   "sources": [
+    {
+     "claim": "360 hertz is B tier. In a study with 101 gamers, they did not perform clearly better on it than on 144.",
+     "url": "https://research.nvidia.com/publication/2026-06_monitor-refresh-rate-impacts-fps-video-gamers-perceptions-display-smoothness",
+     "quote": ""
+    },
+    {
+     "claim": "And the winner, 144 hertz. That same study points to it as the spot where more brings little. S tier.",
+     "url": "https://research.nvidia.com/publication/2026-06_monitor-refresh-rate-impacts-fps-video-gamers-perceptions-display-smoothness",
+     "quote": "highlighting 144Hz as a possible threshold beyond which further improvements yield marginal returns"
+    }
+   ],
+   "said": [
+    "What refresh rate do you need for gaming? More hertz stops helping sooner than you think.",
+    "60 hertz shows a new picture every 17 milliseconds. Fine for films, but fast games turn into a smear. F tier.",
+    "75 hertz sounds like an upgrade, but it saves about 3 milliseconds per picture. You would barely notice. D tier.",
+    "500 hertz is C tier: almost no game and almost no PC gives you 500 frames. Stay to the end, one number wins.",
+    "360 hertz is B tier. In a study with 101 gamers, they did not perform clearly better on it than on 144.",
+    "240 hertz is for people who take shooters seriously, with a PC that really makes 240 frames. A tier.",
+    "And the winner, 144 hertz. That same study points to it as the spot where more brings little. S tier.",
+    "See 165 or 180 on the box? Same family. If the price matches, take it.",
+    "Then check Windows, because a new monitor can sit at 60 until you change it.",
+    "I'd stop there and spend the rest on the graphics card. Hertz without frames is just a number.",
+    "Silicon verdict: 144 hertz is plenty. 144 or 240?"
+   ]
+  },
+  {
+   "id": "C0ZKixH6mzA",
+   "slug": "gaming-laptop-vs-desktop-rtx-5070",
+   "title": "Gaming Laptop or Desktop? The RTX 5070 Is Not the Same",
+   "series": "Spec Duel #15",
+   "date": "2027-01-02",
+   "public": false,
+   "topics": [
+    "gpu",
+    "build",
+    "games"
+   ],
+   "answer": "Buy the desktop unless you really travel with it. An RTX 5070 laptop has 4608 cores and up to 100 watts, against 6144 cores and 250 watts in the desktop card, which scores about half as much again in PassMark. The laptop's price does include the screen, keyboard and battery.",
+   "sources": [
+    {
+     "claim": "The laptop RTX 5070 has 4608 cores. The desktop one has 6144, a third more, under the same name.",
+     "url": "https://www.nvidia.com/en-us/geforce/laptops/compare/",
+     "quote": "NVIDIA CUDA Cores 10496 7680 5888 4608 3328 2560"
+    },
+    {
+     "claim": "The laptop RTX 5070 has 4608 cores. The desktop one has 6144, a third more, under the same name.",
+     "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+     "quote": "NVIDIA CUDA ® Cores 8960 6144"
+    },
+    {
+     "claim": "The laptop chip gets 100 watts at most. The desktop card may use 250, and more power means more frames.",
+     "url": "https://www.nvidia.com/en-us/geforce/laptops/compare/",
+     "quote": "GPU Subsystem Power (W) 95 - 150 W 80 - 150 W 60 - 115 W 50 - 100 W"
+    },
+    {
+     "claim": "The laptop chip gets 100 watts at most. The desktop card may use 250, and more power means more frames.",
+     "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+     "quote": "Total Graphics Power (W) 300 250"
+    },
+    {
+     "claim": "A thin laptop may give that same graphics card only 50 watts, so look for that number first.",
+     "url": "https://www.nvidia.com/en-us/geforce/laptops/compare/",
+     "quote": "GPU Subsystem Power (W) 95 - 150 W 80 - 150 W 60 - 115 W 50 - 100 W"
+    },
+    {
+     "claim": "The original laptop version has 8 gigabytes of video memory. The desktop card has 12.",
+     "url": "https://www.nvidia.com/en-us/geforce/laptops/compare/",
+     "quote": "Standard Memory Configuration 24 GB GDDR7 16 GB GDDR7 12 GB GDDR7 12 GB GDDR7 8 GB GDDR7"
+    },
+    {
+     "claim": "The original laptop version has 8 gigabytes of video memory. The desktop card has 12.",
+     "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+     "quote": "Standard Memory Config 16 GB GDDR7 12 GB GDDR7"
+    },
+    {
+     "claim": "In 2026 Nvidia added a laptop version with 12 gigabytes, so read the label twice.",
+     "url": "https://www.tomsguide.com/computing/gaming-laptops/nvidia-rtx-5070-laptop-gpu-officially-has-12gb-of-vram-and-its-about-time",
+     "quote": ""
+    },
+    {
+     "claim": "In PassMark, the laptop averages 19,000 points. The desktop card scores 29,000, about half as much again.",
+     "url": "https://technical.city/en/gpu/GeForce-RTX-5070-vs-GeForce-RTX-5070-mobile",
+     "quote": ""
+    }
+   ],
+   "said": [
+    "Gaming laptop or desktop? The RTX 5070 inside is not the same card.",
+    "The laptop RTX 5070 has 4608 cores. The desktop one has 6144, a third more, under the same name.",
+    "The box only adds two small words, laptop GPU. But the real twist comes in a moment.",
+    "The laptop chip gets 100 watts at most. The desktop card may use 250, and more power means more frames.",
+    "A thin laptop may give that same graphics card only 50 watts, so look for that number first.",
+    "The original laptop version has 8 gigabytes of video memory. The desktop card has 12.",
+    "In 2026 Nvidia added a laptop version with 12 gigabytes, so read the label twice.",
+    "In PassMark, the laptop averages 19,000 points. The desktop card scores 29,000, about half as much again.",
+    "Now the twist: the laptop's price includes the screen, the keyboard and the battery. The tower's doesn't.",
+    "I'd take the desktop, because you can upgrade one part at a time. A laptop, you mostly replace.",
+    "Silicon verdict: desktop, unless you really travel with it. Laptop or desktop?"
+   ]
+  },
+  {
+   "id": "k4bs5qPU5iM",
+   "slug": "zune-new-years-eve-bug",
+   "title": "The New Year's Eve Bug That Froze the Zune",
+   "series": "Tech Fails #2",
+   "date": "2026-12-31",
+   "public": false,
+   "topics": [
+    "history"
+   ],
+   "answer": "Microsoft's 30 GB Zune players froze on December 31, 2008 because of a leap year. Their clock code could not handle day 366 and looped all day. The official fix was to let the battery run out, wait until January 1 and charge the player again.",
+   "sources": [
+    {
+     "claim": "December 31, 2008. People woke up, and their music players were completely stuck.",
+     "url": "https://www.computerworld.com/article/1566846/zune-chokes-on-leap-year-bug.html",
+     "quote": ""
+    },
+    {
+     "claim": "2008 was a leap year, so that morning was day number 366.",
+     "url": "https://en.wikipedia.org/wiki/Zune_30",
+     "quote": ""
+    },
+    {
+     "claim": "The clock's code handled days above 366. On exactly 366, the loop never ended.",
+     "url": "https://en.wikipedia.org/wiki/Zune_30",
+     "quote": "because it was a leap year and the day count was 366, the loop was destined to continuously self-execute"
+    },
+    {
+     "claim": "It keeps happening. The year 2000 scare, the Zune in 2008, and Exchange email in 2022.",
+     "url": "https://en.wikipedia.org/wiki/Year_2000_problem",
+     "quote": "The total cost of the work done in preparation for Y2K"
+    },
+    {
+     "claim": "It keeps happening. The year 2000 scare, the Zune in 2008, and Exchange email in 2022.",
+     "url": "https://en.wikipedia.org/wiki/Zune_30",
+     "quote": "on December 31, 2008, Zune 30s froze"
+    },
+    {
+     "claim": "It keeps happening. The year 2000 scare, the Zune in 2008, and Exchange email in 2022.",
+     "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-exchange-year-2022-bug-in-fip-fs-breaks-email-delivery/",
+     "quote": "blocking email delivery with on-premise servers starting at midnight on January 1st, 2022"
+    },
+    {
+     "claim": "Preparing for the year 2000 likely cost over 300 billion dollars, and most things kept working.",
+     "url": "https://en.wikipedia.org/wiki/Year_2000_problem",
+     "quote": ""
+    },
+    {
+     "claim": "The next one has a date: January 19, 2038, when old clocks run out of seconds.",
+     "url": "https://en.wikipedia.org/wiki/Year_2038_problem",
+     "quote": "unable to represent times after 03:14:07 UTC on 19 January 2038"
+    }
+   ],
+   "said": [
+    "One New Year's Eve bug froze Microsoft's Zune players everywhere, on the same day.",
+    "December 31, 2008. People woke up, and their music players were completely stuck.",
+    "It wasn't a virus, it was the calendar. But the real twist comes in a moment.",
+    "2008 was a leap year, so that morning was day number 366.",
+    "The clock's code handled days above 366. On exactly 366, the loop never ended.",
+    "So the player kept counting all day and got nowhere. We have all had that Wednesday.",
+    "And the twist is Microsoft's official fix: let the battery die, wait for January, then recharge.",
+    "It keeps happening. The year 2000 scare, the Zune in 2008, and Exchange email in 2022.",
+    "In 2022, the new date was a number too big for its box, so mail stopped.",
+    "Preparing for the year 2000 likely cost over 300 billion dollars, and most things kept working.",
+    "The next one has a date: January 19, 2038, when old clocks run out of seconds.",
+    "My take: nobody was careless, they forgot one day. Testing the strange dates would have caught it.",
+    "Silicon verdict: always test the last day of the year. Zune or iPod?"
+   ]
+  },
+  {
+   "id": "C0QYc1pRjvw",
+   "slug": "pc-parts-not-worth-the-money",
+   "title": "Top 5 PC Parts Gamers Waste Money On",
+   "series": "",
+   "date": "2026-12-31",
+   "public": false,
+   "topics": [
+    "build",
+    "cpu",
+    "games"
+   ],
+   "answer": "Skip the oversized power supply, the fastest RAM, a PCIe 5.0 SSD, the fancy motherboard and the flagship processor. In the tests quoted here each one added few or no frames in games. Put that money into the graphics card, unless you render, compile or stream for hours.",
+   "sources": [
+    {
+     "claim": "A thousand watts? Nvidia asks for that with an RTX 5090. An RTX 5070 needs 650.",
+     "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+     "quote": "Required System Power (W) (5) 1000"
+    },
+    {
+     "claim": "A thousand watts? Nvidia asks for that with an RTX 5090. An RTX 5070 needs 650.",
+     "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+     "quote": "Required System Power (W) (5) 750 650"
+    },
+    {
+     "claim": "On a Ryzen 9800X3D, the fastest RAM kit beat the slowest by only 2 percent.",
+     "url": "https://www.tweaktown.com/news/113687/tests-show-ryzen-7-9800x3d-gains-only-2-percent-more-performance-in-games-jumping-from-ddr5-4800-to-ddr5-8000/index.html",
+     "quote": "found the fastest-performing kits on average performed only 2% better than the slowest kits"
+    },
+    {
+     "claim": "The fastest PCIe 5.0 drive loaded one game about five seconds sooner than a slow PCIe 3.0.",
+     "url": "https://www.techspot.com/review/3023-pcie-5-vs-pcie-4-ssd-gaming/",
+     "quote": "The fastest PCIe 5.0 drive, the Z540, loaded the game 15% faster than the slowest PCIe 3.0 drive, saving about five seconds"
+    },
+    {
+     "claim": "A Ryzen 7800X3D on a budget board stayed within around 3 percent of a 259 dollar one.",
+     "url": "https://tomshardware.com/news/amd-7800x3d-runs-on-a620",
+     "quote": ""
+    },
+    {
+     "claim": "The Ryzen 9 9950X3D was priced 200 dollars above the 9800X3D. In games, they practically tie.",
+     "url": "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d-vs-amd-ryzen-7-9800x3d-faceoff",
+     "quote": "the Ryzen 9 9950X3D commands a $200 higher price point"
+    },
+    {
+     "claim": "Tom's Hardware measured 195 frames per second on the cheaper chip, and 194 on the flagship.",
+     "url": "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d-vs-amd-ryzen-7-9800x3d-faceoff",
+     "quote": "with an average of 195.5 FPS versus 194.8 FPS"
+    }
+   ],
+   "said": [
+    "Gamers waste money on PC parts that add almost no frames.",
+    "A thousand watts? Nvidia asks for that with an RTX 5090. An RTX 5070 needs 650.",
+    "On a Ryzen 9800X3D, the fastest RAM kit beat the slowest by only 2 percent.",
+    "The fastest PCIe 5.0 drive loaded one game about five seconds sooner than a slow PCIe 3.0.",
+    "One sip of coffee, then. And the last one is the one most people miss.",
+    "A Ryzen 7800X3D on a budget board stayed within around 3 percent of a 259 dollar one.",
+    "The Ryzen 9 9950X3D was priced 200 dollars above the 9800X3D. In games, they practically tie.",
+    "Tom's Hardware measured 195 frames per second on the cheaper chip, and 194 on the flagship.",
+    "Those extra cores do pay off if you render video, compile code or stream all day.",
+    "In most games, the frames live in the graphics card. That is where the savings belong.",
+    "Honestly, I'd buy the smaller processor and the bigger graphics card every single time.",
+    "Silicon verdict: put the savings in the graphics card. Bigger CPU or bigger GPU?"
+   ]
+  },
+  {
+   "id": "pMRRTw8i1Y0",
+   "slug": "never-turn-off-your-pc",
+   "title": "What If You Never Turned Off Your PC?",
+   "series": "",
+   "date": "2026-12-29",
+   "public": false,
+   "topics": [
+    "fixes",
+    "history"
+   ],
+   "answer": "Nothing dramatic, but put it to sleep every night and restart it once a week. A PC left on wastes electricity, some programs slowly leak memory, and many updates only finish after a restart. Windows 95 could really freeze after 49.7 days, and modern Windows no longer does.",
+   "sources": [
+    {
+     "claim": "Windows 95 could stop responding after 49 days, because a timer ran out of numbers.",
+     "url": "https://www.cnet.com/culture/windows-may-crash-after-49-7-days/",
+     "quote": "After exactly 49.7 days of continuous operation, your Windows 95-based computer may stop responding"
+    },
+    {
+     "claim": "Your first problem is the bill. One older desktop drew 102 watts doing nothing.",
+     "url": "https://blogs.windows.com/windowsexperience/2011/09/28/measuring-and-reducing-your-pcs-electricity-cost/",
+     "quote": "I checked the load and measured 102 watts"
+    },
+    {
+     "claim": "And the airplane? A Boeing 787 left powered for 248 days could lose all its electricity.",
+     "url": "https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthiness-directives-the-boeing-company-airplanes",
+     "quote": "a Model 787 airplane that has been powered continuously for 248 days can lose all alternating current (AC) electrical power"
+    },
+    {
+     "claim": "Back home, sleep is the answer. That same desktop used only 4 watts asleep.",
+     "url": "https://blogs.windows.com/windowsexperience/2011/09/28/measuring-and-reducing-your-pcs-electricity-cost/",
+     "quote": "in S3 the system consumes only 4 watts"
+    }
+   ],
+   "said": [
+    "What if you never turned off your PC? Windows used to have an answer: it froze.",
+    "Windows 95 could stop responding after 49 days, because a timer ran out of numbers.",
+    "Modern Windows fixed that one. But the real twist comes in a moment, inside an airplane.",
+    "Your first problem is the bill. One older desktop drew 102 watts doing nothing.",
+    "At American prices, that is about 160 dollars a year to display a wallpaper.",
+    "Then memory leaks. Some programs forget to give memory back, a little more each day.",
+    "Updates pile up too, because many of them only finish when you restart.",
+    "And the airplane? A Boeing 787 left powered for 248 days could lose all its electricity.",
+    "A counter overflowed, just like Windows. The first official fix was turning it off and on again.",
+    "Back home, sleep is the answer. That same desktop used only 4 watts asleep.",
+    "One trap: with Fast Startup, Shut down saves part of Windows for later. Restart really starts fresh.",
+    "I'd let it sleep every night, and hit restart once a week.",
+    "Silicon verdict: sleep daily, restart weekly. Sleep or shut down?"
+   ]
+  },
+  {
+   "id": "6NhhX8mYWr4",
+   "slug": "high-ping-in-games",
+   "title": "High Ping in Games? Fix It in Your Router",
+   "series": "Fix It Now #8",
+   "date": "2026-12-29",
+   "public": false,
+   "topics": [
+    "fixes",
+    "internet",
+    "games"
+   ],
+   "answer": "Test your ping while something downloads. If it jumps, the queue is inside your router, not in your internet plan. Use a cable, turn on smart queue (SQM) in the router and set its limit a little below your real speed. If your router has no such menu, limit downloads inside Steam.",
+   "sources": [
+    {
+     "claim": "Under load, up to 25 milliseconds is healthy. Much more, and you have found your problem.",
+     "url": "https://www.bufferbloat.net/projects/bloat/wiki/What_can_I_do_about_Bufferbloat/",
+     "quote": "If the test shows latency below 15-25 msec, it means that bufferbloat is under control"
+    },
+    {
+     "claim": "Now plug in a cable. In one test, ping fell from 60 milliseconds to 16.",
+     "url": "https://www.howtogeek.com/217463/wi-fi-vs.-ethernet-how-much-better-is-a-wired-connection/",
+     "quote": "the average ping of the wired connection was 16 ms with a jitter of 7 ms. The Wi-Fi connection had an average ping of 60 ms"
+    }
+   ],
+   "said": [
+    "High ping in games? Buying faster internet usually won't fix it.",
+    "When somebody at home starts a download, your router makes your game wait behind it.",
+    "That queue is called bufferbloat. And the last fix is the one most people miss.",
+    "First, test it. Run a speed test that also shows your ping during the download.",
+    "Under load, up to 25 milliseconds is healthy. Much more, and you have found your problem.",
+    "Now plug in a cable. In one test, ping fell from 60 milliseconds to 16.",
+    "Yes, that ugly cable across the living room. It earns its place.",
+    "Next, open your router's page and look for smart queue, SQM or adaptive QoS. Turn it on.",
+    "Now small game packets slip past, and the big download waits its turn.",
+    "And the one people miss: set the limit there a little below your real speed.",
+    "It sounds backwards, but it keeps the queue in your router, where it can be managed.",
+    "No such menu in your router? Then limit the download speed inside Steam while you play.",
+    "I'd give up a slice of my speed for a steady ping, any day.",
+    "Silicon verdict: calm the queue before you pay for speed. Cable or Wi-Fi?"
+   ]
+  },
+  {
    "id": "nC9xcw6mGKY",
    "slug": "crowdstrike-update-crash",
    "title": "The Update That Crashed 8.5 Million PCs",
@@ -2859,7 +3197,8 @@
    "videos": [
     "rldNTM4Qof0",
     "kyO7gkJ8nv0",
-    "TAOdKk-3Zus"
+    "TAOdKk-3Zus",
+    "pMRRTw8i1Y0"
    ]
   },
   {
@@ -2939,6 +3278,7 @@
     "For games, plug in a cable."
    ],
    "videos": [
+    "6NhhX8mYWr4",
     "8D64QlXV0-I",
     "88-GH2SyLWA",
     "4WLj7BZ2pjY"

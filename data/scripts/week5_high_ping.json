@@ -1,0 +1,159 @@
+{
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "topic": "High ping in games while someone downloads: bufferbloat and how to fix it in the router",
+ "screen_title": "High ping",
+ "title": "High Ping in Games? Fix It in Your Router #siliconverdict #ping #pcgaming",
+ "description": "Ping that jumps when someone downloads is usually a queue inside your router, not slow internet. How to test it in a minute, and the setting that fixes it.",
+ "tags": [
+  "ping",
+  "highping",
+  "lag",
+  "pcgaming",
+  "bufferbloat",
+  "router",
+  "pctips"
+ ],
+ "pinned_comment": "Cable or Wi-Fi? Reply with one word.",
+ "format": "fix",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "High ping in games?",
+   "narration": "High ping in games? Buying faster internet usually won't fix it.",
+   "durationInFrames": 90
+  },
+  {
+   "type": "card",
+   "text": "Your game waits in line",
+   "narration": "When somebody at home starts a download, your router makes your game wait behind it.",
+   "durationInFrames": 90,
+   "accentText": "behind a download"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "It has a name:",
+   "narration": "That queue is called bufferbloat. And the last fix is the one most people miss.",
+   "durationInFrames": 90,
+   "accentText": "bufferbloat"
+  },
+  {
+   "type": "codeBlock",
+   "text": "Test it first",
+   "narration": "First, test it. Run a speed test that also shows your ping during the download.",
+   "durationInFrames": 90,
+   "code": [
+    "speed.cloudflare.com",
+    "1. Ping with nothing running",
+    "2. Ping during the download"
+   ],
+   "cursor": "click"
+  },
+  {
+   "type": "counter",
+   "text": "Healthy ping",
+   "narration": "Under load, up to 25 milliseconds is healthy. Much more, and you have found your problem.",
+   "durationInFrames": 90,
+   "accentText": "while downloading",
+   "value": 25,
+   "unit": "ms",
+   "source": "https://www.bufferbloat.net/projects/bloat/wiki/What_can_I_do_about_Bufferbloat/",
+   "evidence": "If the test shows latency below 15-25 msec, it means that bufferbloat is under control"
+  },
+  {
+   "type": "list",
+   "text": "Start with a cable",
+   "narration": "Now plug in a cable. In one test, ping fell from 60 milliseconds to 16.",
+   "durationInFrames": 90,
+   "items": [
+    "Wi-Fi: 60 ms",
+    "Cable: 16 ms",
+    "Steadier, too"
+   ],
+   "source": "https://www.howtogeek.com/217463/wi-fi-vs.-ethernet-how-much-better-is-a-wired-connection/",
+   "evidence": "the average ping of the wired connection was 16 ms with a jitter of 7 ms. The Wi-Fi connection had an average ping of 60 ms"
+  },
+  {
+   "type": "card",
+   "text": "The ugly cable",
+   "narration": "Yes, that ugly cable across the living room. It earns its place.",
+   "durationInFrames": 90,
+   "accentText": "earns its place"
+  },
+  {
+   "type": "codeBlock",
+   "text": "In your router",
+   "narration": "Next, open your router's page and look for smart queue, SQM or adaptive QoS. Turn it on.",
+   "durationInFrames": 90,
+   "code": [
+    "Router page > QoS",
+    "Smart Queue (SQM): On",
+    "Save and restart"
+   ],
+   "cursor": "click"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Your game goes first,",
+   "narration": "Now small game packets slip past, and the big download waits its turn.",
+   "durationInFrames": 90,
+   "accentText": "downloads wait"
+  },
+  {
+   "type": "ui",
+   "text": "The one people miss",
+   "narration": "And the one people miss: set the limit there a little below your real speed.",
+   "durationInFrames": 90,
+   "accentText": "90 Mbps",
+   "preset": "router",
+   "items": [
+    "Smart queue|On",
+    "Download limit|100 Mbps",
+    "Upload limit|20 Mbps"
+   ],
+   "value": 2
+  },
+  {
+   "type": "card",
+   "text": "Slower on purpose",
+   "narration": "It sounds backwards, but it keeps the queue in your router, where it can be managed.",
+   "durationInFrames": 90,
+   "accentText": "and it works"
+  },
+  {
+   "type": "list",
+   "text": "No such menu?",
+   "narration": "No such menu in your router? Then limit the download speed inside Steam while you play.",
+   "durationInFrames": 90,
+   "items": [
+    "Steam > Settings",
+    "Downloads",
+    "Limit download speed"
+   ]
+  },
+  {
+   "type": "textWithAccent",
+   "text": "I'd trade speed",
+   "narration": "I'd give up a slice of my speed for a steady ping, any day.",
+   "durationInFrames": 90,
+   "accentText": "for steady ping"
+  },
+  {
+   "type": "outro",
+   "text": "Calm the queue",
+   "narration": "Silicon verdict: calm the queue before you pay for speed. Cable or Wi-Fi?",
+   "durationInFrames": 90,
+   "items": [
+    "Cable",
+    "Wi-Fi"
+   ]
+  }
+ ],
+ "cover": {
+  "text": "High ping?",
+  "mark": "Not your internet",
+  "object": "router",
+  "bad": true,
+  "badge": "60 > 16 ms"
+ }
+}

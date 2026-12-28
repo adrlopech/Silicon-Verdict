@@ -1,0 +1,169 @@
+{
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "topic": "What refresh rate you need for gaming: every common Hz ranked from 60 to 500",
+ "screen_title": "How many Hz?",
+ "title": "What Refresh Rate Do You Need for Gaming? #siliconverdict #monitor #144hz",
+ "description": "60, 75, 144, 240, 360 and 500 Hz ranked for gaming, with a 2026 study of 101 players that shows where more hertz stops helping.",
+ "tags": [
+  "monitor",
+  "refreshrate",
+  "144hz",
+  "240hz",
+  "gamingmonitor",
+  "pcgaming",
+  "tierlist"
+ ],
+ "pinned_comment": "144 or 240 Hz? Reply with one number.",
+ "format": "tier",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "How many Hz?",
+   "narration": "What refresh rate do you need for gaming? More hertz stops helping sooner than you think.",
+   "durationInFrames": 90
+  },
+  {
+   "type": "tier",
+   "text": "Refresh rate for gaming",
+   "narration": "60 hertz shows a new picture every 17 milliseconds. Fine for films, but fast games turn into a smear. F tier.",
+   "durationInFrames": 150,
+   "accentText": "60 Hz",
+   "kicker": "tier list",
+   "items": [
+    "F|60 Hz"
+   ],
+   "value": 60,
+   "unit": "Hz",
+   "source": "own: 1000 ms divided by 60 is 16.7 ms"
+  },
+  {
+   "type": "tier",
+   "text": "Refresh rate for gaming",
+   "narration": "75 hertz sounds like an upgrade, but it saves about 3 milliseconds per picture. You would barely notice. D tier.",
+   "durationInFrames": 150,
+   "accentText": "75 Hz",
+   "kicker": "tier list",
+   "items": [
+    "F|60 Hz",
+    "D|75 Hz"
+   ],
+   "value": 75,
+   "unit": "Hz",
+   "source": "own: 16.7 ms at 60 Hz minus 13.3 ms at 75 Hz is 3.4 ms"
+  },
+  {
+   "type": "tier",
+   "text": "Refresh rate for gaming",
+   "narration": "500 hertz is C tier: almost no game and almost no PC gives you 500 frames. Stay to the end, one number wins.",
+   "durationInFrames": 150,
+   "accentText": "500 Hz",
+   "kicker": "tier list",
+   "items": [
+    "F|60 Hz",
+    "D|75 Hz",
+    "C|500 Hz"
+   ],
+   "value": 500,
+   "unit": "Hz"
+  },
+  {
+   "type": "tier",
+   "text": "Refresh rate for gaming",
+   "narration": "360 hertz is B tier. In a study with 101 gamers, they did not perform clearly better on it than on 144.",
+   "durationInFrames": 150,
+   "accentText": "360 Hz",
+   "kicker": "tier list",
+   "items": [
+    "F|60 Hz",
+    "D|75 Hz",
+    "C|500 Hz",
+    "B|360 Hz"
+   ],
+   "value": 360,
+   "unit": "Hz",
+   "source": "https://research.nvidia.com/publication/2026-06_monitor-refresh-rate-impacts-fps-video-gamers-perceptions-display-smoothness",
+   "evidence": "Gamers (N = 101) completed a custom FPS task across three refresh rate conditions | performance did not significantly differ between 144Hz and 360Hz conditions"
+  },
+  {
+   "type": "tier",
+   "text": "Refresh rate for gaming",
+   "narration": "240 hertz is for people who take shooters seriously, with a PC that really makes 240 frames. A tier.",
+   "durationInFrames": 150,
+   "accentText": "240 Hz",
+   "kicker": "tier list",
+   "items": [
+    "F|60 Hz",
+    "D|75 Hz",
+    "C|500 Hz",
+    "B|360 Hz",
+    "A|240 Hz"
+   ],
+   "value": 240,
+   "unit": "Hz"
+  },
+  {
+   "type": "tier",
+   "text": "Refresh rate for gaming",
+   "narration": "And the winner, 144 hertz. That same study points to it as the spot where more brings little. S tier.",
+   "durationInFrames": 150,
+   "accentText": "144 Hz",
+   "kicker": "tier list",
+   "items": [
+    "F|60 Hz",
+    "D|75 Hz",
+    "C|500 Hz",
+    "B|360 Hz",
+    "A|240 Hz",
+    "S|144 Hz"
+   ],
+   "value": 144,
+   "unit": "Hz",
+   "source": "https://research.nvidia.com/publication/2026-06_monitor-refresh-rate-impacts-fps-video-gamers-perceptions-display-smoothness",
+   "evidence": "highlighting 144Hz as a possible threshold beyond which further improvements yield marginal returns"
+  },
+  {
+   "type": "card",
+   "text": "165 or 180 Hz?",
+   "narration": "See 165 or 180 on the box? Same family. If the price matches, take it.",
+   "durationInFrames": 90,
+   "accentText": "same family",
+   "source": "own: neighbouring refresh rates of the same class as 144 Hz, a buying preference"
+  },
+  {
+   "type": "codeBlock",
+   "text": "Now switch it on",
+   "narration": "Then check Windows, because a new monitor can sit at 60 until you change it.",
+   "durationInFrames": 90,
+   "code": [
+    "Settings > System",
+    "Display > Advanced display",
+    "Refresh rate: 144 Hz"
+   ],
+   "cursor": "click"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "I'd stop at 144",
+   "narration": "I'd stop there and spend the rest on the graphics card. Hertz without frames is just a number.",
+   "durationInFrames": 90,
+   "accentText": "and buy frames"
+  },
+  {
+   "type": "outro",
+   "text": "144 Hz is plenty",
+   "narration": "Silicon verdict: 144 hertz is plenty. 144 or 240?",
+   "durationInFrames": 90,
+   "items": [
+    "144 Hz",
+    "240 Hz"
+   ]
+  }
+ ],
+ "cover": {
+  "text": "How many Hz",
+  "mark": "do you need?",
+  "object": "monitor",
+  "badge": "60 to 500"
+ }
+}

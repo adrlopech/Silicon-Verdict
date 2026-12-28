@@ -1,0 +1,154 @@
+{
+ "accent": "#00F0FF",
+ "kind": "curiosity",
+ "topic": "The leap-year bug that froze Microsoft's Zune 30 on New Year's Eve 2008",
+ "screen_title": "The New Year bug",
+ "title": "The New Year's Eve Bug That Froze the Zune #siliconverdict #zune #techfails",
+ "description": "On December 31, 2008, Microsoft's 30 GB Zune players froze on the same day. The cause was one loop and day 366, and the official fix was to wait.",
+ "tags": [
+  "zune",
+  "microsoft",
+  "techfails",
+  "newyearseve",
+  "techhistory",
+  "y2k",
+  "coding"
+ ],
+ "pinned_comment": "Zune or iPod? Reply with one word.",
+ "format": "fails",
+ "scenes": [
+  {
+   "type": "bigText",
+   "text": "Frozen at New Year",
+   "narration": "One New Year's Eve bug froze Microsoft's Zune players everywhere, on the same day.",
+   "durationInFrames": 90
+  },
+  {
+   "type": "card",
+   "text": "December 31, 2008",
+   "narration": "December 31, 2008. People woke up, and their music players were completely stuck.",
+   "durationInFrames": 90,
+   "accentText": "players frozen",
+   "source": "https://www.computerworld.com/article/1566846/zune-chokes-on-leap-year-bug.html",
+   "evidence": "That’s what owners of the devices discovered Wednesday morning when they awoke to find their players frozen and unworkable | Zune chokes on leap-year bug news Dec 31, 2008"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "Not a virus,",
+   "narration": "It wasn't a virus, it was the calendar. But the real twist comes in a moment.",
+   "durationInFrames": 90,
+   "accentText": "the calendar"
+  },
+  {
+   "type": "counter",
+   "text": "Day of the year",
+   "narration": "2008 was a leap year, so that morning was day number 366.",
+   "durationInFrames": 90,
+   "accentText": "leap year",
+   "value": 366,
+   "unit": "days",
+   "source": "https://en.wikipedia.org/wiki/Zune_30",
+   "evidence": "because it was a leap year and the day count was 366 | the issue is because 2008 is a leap year"
+  },
+  {
+   "type": "codeBlock",
+   "text": "The loop",
+   "narration": "The clock's code handled days above 366. On exactly 366, the loop never ended.",
+   "durationInFrames": 90,
+   "code": [
+    "while (days > 365)",
+    "  if (leap year)",
+    "    if (days > 366)",
+    "      days = days - 366",
+    "  // 366 is not > 366"
+   ],
+   "cursor": "click",
+   "source": "https://en.wikipedia.org/wiki/Zune_30",
+   "evidence": "because it was a leap year and the day count was 366, the loop was destined to continuously self-execute"
+  },
+  {
+   "type": "card",
+   "text": "Counting forever",
+   "narration": "So the player kept counting all day and got nowhere. We have all had that Wednesday.",
+   "durationInFrames": 90,
+   "accentText": "going nowhere"
+  },
+  {
+   "type": "list",
+   "text": "The official fix",
+   "narration": "And the twist is Microsoft's official fix: let the battery die, wait for January, then recharge.",
+   "durationInFrames": 90,
+   "items": [
+    "Let the battery die",
+    "Wait for January 1",
+    "Charge it, turn it on"
+   ]
+  },
+  {
+   "type": "timeline",
+   "text": "New Year keeps doing this",
+   "narration": "It keeps happening. The year 2000 scare, the Zune in 2008, and Exchange email in 2022.",
+   "durationInFrames": 140,
+   "accentText": "again and again",
+   "kicker": "new year bugs",
+   "items": [
+    "2000|The Y2K scare",
+    "2008|Zune 30 freezes",
+    "2022|Exchange mail stuck"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Year_2000_problem https://en.wikipedia.org/wiki/Zune_30 https://www.bleepingcomputer.com/news/microsoft/microsoft-exchange-year-2022-bug-in-fip-fs-breaks-email-delivery/",
+   "evidence": "The total cost of the work done in preparation for Y2K | on December 31, 2008, Zune 30s froze | blocking email delivery with on-premise servers starting at midnight on January 1st, 2022"
+  },
+  {
+   "type": "card",
+   "text": "Too big for its box",
+   "narration": "In 2022, the new date was a number too big for its box, so mail stopped.",
+   "durationInFrames": 90,
+   "accentText": "mail stopped"
+  },
+  {
+   "type": "counter",
+   "text": "Preparing for Y2K",
+   "narration": "Preparing for the year 2000 likely cost over 300 billion dollars, and most things kept working.",
+   "durationInFrames": 90,
+   "accentText": "one estimate",
+   "value": 300,
+   "unit": "B$",
+   "source": "https://en.wikipedia.org/wiki/Year_2000_problem",
+   "evidence": "The total cost of the work done in preparation for Y2K likely surpassed US$300 billion | From Wikipedia, the free encyclopedia"
+  },
+  {
+   "type": "card",
+   "text": "January 19, 2038",
+   "narration": "The next one has a date: January 19, 2038, when old clocks run out of seconds.",
+   "durationInFrames": 90,
+   "accentText": "next in line",
+   "source": "https://en.wikipedia.org/wiki/Year_2038_problem",
+   "evidence": "unable to represent times after 03:14:07 UTC on 19 January 2038"
+  },
+  {
+   "type": "textWithAccent",
+   "text": "One forgotten day",
+   "narration": "My take: nobody was careless, they forgot one day. Testing the strange dates would have caught it.",
+   "durationInFrames": 90,
+   "accentText": "test odd dates"
+  },
+  {
+   "type": "outro",
+   "text": "Always test day 366",
+   "narration": "Silicon verdict: always test the last day of the year. Zune or iPod?",
+   "durationInFrames": 90,
+   "items": [
+    "Zune",
+    "iPod"
+   ]
+  }
+ ],
+ "cover": {
+  "text": "Dec 31, 2008",
+  "mark": "Every Zune froze",
+  "object": "phone",
+  "bad": true,
+  "badge": "Day 366"
+ }
+}
