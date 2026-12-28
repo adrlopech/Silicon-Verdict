@@ -72,7 +72,7 @@
 }
 /* the looks: each button carries the colours of its world */
 .looks-ctl button::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 8px; border-radius: 50%; vertical-align: -4px; background: linear-gradient(135deg, var(--x, #fff) 50%, var(--y, #000) 50%); box-shadow: 0 0 0 2px rgba(255, 255, 255, .55); } .looks.light .looks-ctl button::before { box-shadow: 0 0 0 2px rgba(5, 7, 12, .35); }
-.next img[src*="case"] { margin-top: -12vw; width: 30vw; max-width: 460px; } @media (max-width: 820px) { .next img[src*="case"] { width: 74vw; margin-top: -30vw; } }
+@media (min-width: 821px) { .next img[src*="case"] { margin-top: -12vw; width: 30vw; max-width: 460px; } }
 @media (min-width: 821px) and (max-width: 1240px) and (min-height: 600px) { .fx .fm-real span { white-space: nowrap; } .fx .fm-real.prop img { height: auto; width: calc(var(--ph) * .24); } }
 @media (min-width: 821px) and (max-width: 1700px) { .looks-ctl button { padding: 0 9px; font-size: .92rem; } .looks-ctl button::before { width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; } }
 html:not(.fx) .show-h { white-space: normal; } html:not(.fx) .show-h mark { display: table; }
