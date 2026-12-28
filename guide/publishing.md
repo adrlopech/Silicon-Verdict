@@ -59,7 +59,7 @@ Per entry of `data/batches/latest.json` (`caption`, `hashtags`, `tiktok_copy`, `
 6. Check `/tiktokstudio/content`: the new posts show "16 nov, 20:00 (GMT+1) Madrid" style times (the list can take a few seconds to show the new post: reload).
 
 Speed: `browser_batch` runs almost a whole video in one call. Upload the video and the cover in **separate** batches (one call may carry 10 MB at most). `localStorage.tt_src` keeps the helper: `window.tt = eval(localStorage.getItem('tt_src'))`.
-Not every tag exists or means what it says: `#crowdstrike` is not offered and `#stutter` is about speech.
+Not every tag exists or means what it says: `#crowdstrike`, `#highping` and `#refreshrate` are not offered (use `#pcgaming`) and `#stutter` is about speech.
 
 A scheduled post cannot be edited (not even its cover): delete it and upload it again.
 
