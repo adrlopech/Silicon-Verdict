@@ -1,6 +1,6 @@
-/* The scroll-driven parts of the home page and of the pages that hold one part each (pipeline, formats, looks): what a page does not have is skipped. No dependencies, nothing from a third party, nothing stored.
+/* The scroll-driven parts of the home page and of formats.html (the ring of looks): what a page does not have is skipped. No dependencies, nothing from a third party, nothing stored.
    One loop reads the scroll position, eases it and moves: the stage (the PC flies apart, then a Short plays frame by frame inside the phone),
-   the numbers band, the rail of Shorts, the seven steps and the ring of looks. With reduced motion nothing here runs. */
+   the numbers band, the rail of Shorts and the ring of looks. With reduced motion nothing here runs. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
@@ -82,9 +82,6 @@
     scrollTo({ top: boxes.rail.top + clamp(x - vw * .2, 0, railX), behavior: 'instant' });
   });
 
-  /* 5 pipeline: the drawings move to the sticky side */
-  var side = $('.pipe-stage'), stps = $$('.stp'), ills = stps.map(function (s) { var c = $('.ill', s).cloneNode(true); if ($('[id]', c)) c.innerHTML = c.innerHTML.replace(/pg-(yt|tt)/g, 'st-$1'); if (s.classList.contains('is-gate')) c.classList.add('gate'); side.appendChild(c); return c; }), stepOn = -1, steps = $('.steps'), wire = $('.wire i'), mids = [];
-
   /* 9 vote */
   var vote = $('.vote'), ab = $$('.vote-ab b');
 
@@ -160,8 +157,7 @@
     else { railX = 0; track.style.transform = ''; }
     var w = looks ? lks[0].offsetWidth : 0; R = w / 2 / Math.tan(Math.PI / lks.length) * 1.12;
     lks.forEach(function (l, i) { l.style.transform = 'rotateY(' + (i * 360 / lks.length) + 'deg) translateZ(' + R + 'px)'; });
-    [['stage', stage], ['band', band], ['rail', rail], ['looks', looks], ['pipe', steps], ['vote', vote]].forEach(function (x) { if (!x[1]) return; var r = x[1].getBoundingClientRect(); boxes[x[0]] = { top: r.top + scrollY, h: r.height }; });
-    mids = stps.map(function (s) { var r = s.getBoundingClientRect(); return r.top + scrollY + r.height / 2; });
+    [['stage', stage], ['band', band], ['rail', rail], ['looks', looks], ['vote', vote]].forEach(function (x) { if (!x[1]) return; var r = x[1].getBoundingClientRect(); boxes[x[0]] = { top: r.top + scrollY, h: r.height }; });
     if (looks) { var rv = $('.ring-view').getBoundingClientRect(), pr = pin.getBoundingClientRect(); if (W.live) sizeWorld(); W.dirty = true; W.mid = pr.height ? (rv.top - pr.top + rv.height / 2) / pr.height : .5; }
     dirty = true; kick();
   }
@@ -182,9 +178,6 @@
     if (near(boxes.stage)) paintStage(prog(boxes.stage), mx, my);
     if (near(boxes.band)) bandIn.style.transform = 'translate3d(' + (-Math.max(0, y + vh - boxes.band.top) * .32) + 'px,0,0)';
     if (wide.matches && near(boxes.rail)) track.style.transform = 'translate3d(' + (-clamp(y - boxes.rail.top, 0, railX)) + 'px,0,0)';
-    if (near(boxes.pipe)) wire.style.transform = 'scaleY(' + clamp((y + vh * .62 - mids[0]) / (mids[6] - mids[0]), 0, 1) + ')';
-    var n = 0; mids.forEach(function (m, i) { if (m - y < vh * .82) n = i; });
-    if (n !== stepOn) { stepOn = n; stps.forEach(function (s, i) { s.classList.toggle('on', i === n); ills[i].classList.toggle('on', i === n); ills[i].classList.toggle('past', i < n); }); }
     if (near(boxes.vote)) { var v = 1 - ease(clamp((y + vh - boxes.vote.top - boxes.vote.h * .4) / (boxes.vote.h * .45), 0, 1)); ab.forEach(function (el, i) { el.style.translate = '0 ' + (v * (i ? 34 : 60)) + '%'; }); }
     if (near(boxes.looks)) paintLooks(prog(boxes.looks));
   }
