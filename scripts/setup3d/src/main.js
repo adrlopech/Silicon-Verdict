@@ -12,14 +12,14 @@ window.SVSetup = async function (canvas, ids, { narrow, still }) {
   if (document.fonts) await document.fonts.load('40px Anton', 'SV09').catch(() => {});
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 1.25; renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   const scene = new T.Scene(); scene.background = new T.Color(0x060a1a); scene.fog = new T.Fog(0x060a1a, 26, 60); const cam = new T.PerspectiveCamera(28, 1, .1, 90);
-  quality(narrow ? 2 : 3); await rest(); lights(scene, renderer, narrow, narrow); await rest(); await room(scene, narrow, rest); await rest(); const pc = await tower(rest), tx = narrow ? 1.25 : 3.85; pc.o.position.set(tx, 0, -.35); scene.add(pc.o);
+  quality(narrow ? 2 : 3); await rest(); lights(scene, renderer, narrow, narrow); await rest(); const { sign } = await room(scene, narrow, rest); await rest(); const pc = await tower(rest), tx = narrow ? 1.25 : 3.85; pc.o.position.set(tx, 0, -.35); scene.add(pc.o);
 
   // where every part lives, how it is turned there and where it goes when it is picked. `out` is added to its place; `dir` is where the camera looks from
   const inT = (x, y, z) => V(tx + x, y, z - .35), n = narrow, all = {
     fps: [P.gpu, inT(-.62, 2.12, .05), [0, 0, 0], V(-.2, .3, 3.4), V(-.35, .25, 1), [-.05, .06, 0]], ram: [P.ram, inT(-.02, 3.76, -.6), [0, Math.PI / 2, Math.PI / 2], V(.2, .1, 3.7), V(-.3, .3, 1), [.1, .05, 0], .68], slow: [P.ssd, inT(-1.0, 2.98, -.8), [0, 0, 0], V(.3, .2, 3.6), V(-.25, .4, 1), [-.2, 0, .06], .86],
     hot: [P.dustyFan, inT(1.62, 2.97, -.72), [0, 0, 0], V(-.5, .1, 3.9), V(-.3, .2, 1), [0, 0, 0]], disk: [P.hdd, inT(1.2, .87, .42), [0, 0, 0], V(-.2, 1.1, 2.9), V(-.3, .35, 1), [-.1, .05, 0]], dead: [P.psu, inT(-1.3, .86, .55), [0, 0, 0], V(.2, 1.1, 2.7), V(-.4, .3, 1), [-.05, .1, 0], .95],
     stutter: [() => P.monitor(n ? 3.35 : 4.35), n ? V(-2.7, 4.15, -.9) : V(-4.55, 0, -.95), [0, n ? .1 : .14, 0], V(0, .1, .5), V(.12, .06, 1), [0, 0, 0]], hz: [() => P.monitor(n ? 2.9 : 3.35, true), n ? V(-2.7, 0, -.75) : V(-.45, 0, -1.0), [0, n ? .1 : .0, 0], V(0, .1, .6), V(-.12, .08, 1), [0, 0, 0]],
-    wifi: [P.router, n ? V(2.35, 5.42, -.4) : V(-.35, 4.14, -2.3), [0, 0, 0], V(0, .1, 1.1), V(-.2, .42, 1), [0, .25, 0]], aim: [P.mouse, n ? V(-1.75, .03, 2.2) : V(-.45, .03, 2.25), [0, 0, 0], V(0, .7, .4), V(.35, 1.0, .75), [.25, .35, 0], 1.12], phone: [P.phone, n ? V(-3.5, .86, 2.0) : V(-6.5, .89, 1.5), [0, n ? .2 : .3, 0], V(0, .3, .7), V(.2, .12, 1), [0, -.2, 0]],
+    wifi: [P.router, n ? V(2.35, 5.42, -.4) : V(-.2, 3.92, -2.3), [0, 0, 0], V(0, .1, 1.1), V(-.2, .42, 1), [0, .25, 0]], aim: [P.mouse, n ? V(-1.75, .03, 2.2) : V(-.45, .03, 2.25), [0, 0, 0], V(0, .7, .4), V(.35, 1.0, .75), [.25, .35, 0], 1.12], phone: [P.phone, n ? V(-3.5, .86, 2.0) : V(-6.5, .89, 1.5), [0, n ? .2 : .3, 0], V(0, .3, .7), V(.2, .12, 1), [0, -.2, 0]],
     calls: [P.headset, n ? V(-.25, 5.68, -.3) : V(7.1, 1.03, .9), [0, -.45, 0], V(0, .35, .6), V(-.3, .2, 1), [0, .5, 0], n ? .72 : 1],
   };
   const items = []; for (const id of ids) {
@@ -61,7 +61,7 @@ window.SVSetup = async function (canvas, ids, { narrow, still }) {
         it.o.quaternion.slerpQuaternions(it.hq, it.oq, e); if (e > .01) { it.o.rotateY(Math.sin(t * .8) * .24 * e); it.o.rotateX(Math.sin(t * .6) * .05 * e); it.o.position.y += Math.sin(t * 1.1) * .05 * e; } if (it.id === 'aim') { it.o.position.x += Math.sin(t * 1.9) * .22 * e; }
         it.tick(t, v > .5);
       });
-      pc.fans.forEach((x) => { x.spin.rotation.z = -t * 7; }); pc.door.rotation.y = -open * 1.9;
+      pc.fans.forEach((x) => { x.spin.rotation.z = -t * 7; }); sign.tick(still ? 0 : t); pc.door.rotation.y = -open * 1.9;
       cam.position.copy(cur.p); const calm = 1 - near; cam.position.x += mx * (.9 * calm + .25); cam.position.y -= my * (.5 * calm + .15); cam.lookAt(cur.t); cam.setViewOffset(W, H, cur.s[0] * W, cur.s[1] * H, W, H); cam.updateMatrixWorld();
       const top = items.reduce((m, x) => (x && x.pull > m.pull ? x : m), { pull: -1 });
       if (moving || shadow > 0) { renderer.shadowMap.needsUpdate = true; shadow--; }

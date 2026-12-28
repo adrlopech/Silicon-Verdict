@@ -100,8 +100,8 @@ export function router() {
   const g = group(); put(g, box(2.1, .3, 1.0, .1), M.black, 0, -.2, 0); put(g, box(1.7, .05, .7, .02), M.steel, 0, -.05, 0); for (let i = 0; i < 9; i++) put(g, box(.9, .02, .03, .005), M.soft, 0, -.02, -.28 + i * .07);
   const legs = [-.9, -.42, .42, .9]; legs.forEach((x, i) => { const a = group(g, x, -.12, -.42); a.rotation.z = -x * .16; put(a, cyl(.05, .16, 16), M.steel, 0, .05, 0); put(a, box(.1, 1.05, .06, .03), M.black, 0, .62, 0); });
   const leds = []; for (let i = 0; i < 6; i++) leds.push(live(put(g, box(.1, .04, .03, .01), glow(i === 5 ? C.yellow : C.cyan, 2), -.5 + i * .2, -.2, .5)));
-  const waves = [.45, .75, 1.05].map((r) => { const m = put(g, new T.TorusGeometry(r, .028, 8, 40, 1.5), new T.MeshBasicMaterial({ color: C.cyan, transparent: true, blending: T.AdditiveBlending, depthWrite: false }), 0, .35, 0, 0, 0, Math.PI / 2 - .75); m.castShadow = m.receiveShadow = false; return live(m); }); bake(g);
-  return { o: g, w: 2.4, h: 1.9, tick: (t) => { const c = t % 2.4; waves.forEach((m, i) => { m.material.opacity = Math.max(0, Math.min(1, 1.3 - Math.abs(c - .4 - i * .38) * 2)) * (t % 7 > 5.6 ? .12 : 1); }); leds.forEach((l, i) => { l.material.emissiveIntensity = Math.sin(t * (5 + i * 1.7)) > -.3 ? 2.4 : .15; }); } };
+  bake(g);
+  return { o: g, w: 2.4, h: 1.9, tick: (t) => { leds.forEach((l, i) => { l.material.emissiveIntensity = Math.sin(t * (5 + i * 1.7)) > -.3 ? 2.4 : .15; }); } };
 }
 export function mouse() { // lies on the desk: its top looks up (+y)
   const g = group(), geo = new T.SphereGeometry(1, 56, 32), p = geo.attributes.position;

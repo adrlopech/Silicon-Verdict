@@ -113,7 +113,7 @@
   (function () {
     if (!tall.matches || (navigator.connection && navigator.connection.saveData) || /[?&]flat\b/.test(location.search)) return;
     var ok = false; try { ok = !!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); } catch (e) { /* the flat desk stays */ } if (!ok) return;
-    deep = true; fix.classList.add('deep'); var js = document.createElement('script'); js.src = 'setup3d.js?v=73071fe6'; js.onload = build; js.onerror = flat; document.head.appendChild(js);
+    deep = true; fix.classList.add('deep'); var js = document.createElement('script'); js.src = 'setup3d.js?v=1741f663'; js.onload = build; js.onerror = flat; document.head.appendChild(js);
   })();
   S.pin('.fix', function (p, a, now) {
     here = now; if (!tall.matches) { if (last) { last = ''; lens.removeAttribute('transform'); $$('[style]').forEach(function (el) { el.removeAttribute('style'); }); } return; }
