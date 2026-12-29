@@ -252,7 +252,7 @@
    "title": "What If You Never Turned Off Your PC?",
    "series": "",
    "date": "2026-12-29",
-   "public": false,
+   "public": true,
    "topics": [
     "fixes",
     "history"
@@ -302,7 +302,7 @@
    "title": "High Ping in Games? Fix It in Your Router",
    "series": "Fix It Now #8",
    "date": "2026-12-29",
-   "public": false,
+   "public": true,
    "topics": [
     "fixes",
     "internet",
